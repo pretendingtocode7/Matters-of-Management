@@ -665,15 +665,23 @@ def collab():
             ),
             section(
                 [
-                    h("Why a peer group"),
-                    p("HR leaders in accounting firms are often a team of one or two, reporting to partners who have never worked in HR. The questions they face are specific to firms: partner compensation, busy-season burnout, campus recruiting, performance management for people who are also owners."),
-                    p("The Collab brings those leaders together to compare notes, share what is working and solve problems with peers who face the same ones."),
-                    h("Who it is for"),
-                    p("HR directors, chief people officers, talent leaders and firm administrators who own the people function in a CPA firm."),
+                    columns(
+                        [
+                            [
+                                h("Why a peer group"),
+                                p("HR leaders in accounting firms are often a team of one or two, reporting to partners who have never worked in HR. The questions they face are specific to firms: partner compensation, busy-season burnout, campus recruiting, performance management for people who are also owners."),
+                                p("The Collab brings those leaders together to compare notes, share what is working and solve problems with peers who face the same ones."),
+                                h("Who it is for", 3),
+                                p("HR directors, chief people officers, talent leaders and firm administrators who own the people function in a CPA firm."),
+                            ],
+                            [image("{{theme}}/assets/images/peer-circle.svg", "Five figures with raised arms standing together in an arc", "mom-illustration")],
+                        ],
+                        "mom-with-art",
+                        ["56%", "44%"],
+                    ),
                     todo("Confirm the final name (Collab or Cohort), who it is for, how often it meets and whether sessions stay free. Add each new session under Speaking in the WordPress menu and choose “People Leaders Collab session” as the type."),
                 ],
                 "mom-band-olive",
-                width="46rem",
             ),
             cta("Questions about", "the Collab?", "Tell us about your role and your firm, and we will be in touch.", "Get in touch ↗"),
         ]
