@@ -8,7 +8,7 @@
  * Author:            Matters of Management
  * License:           GPL-2.0-or-later
  * Text Domain:       mom-core
- * Update URI:        https://github.com/pretendingtocode7/matters-of-management
+ * Update URI:        https://github.com/pretendingtocode7/Matters-of-Management
  *
  * @package MomCore
  */
@@ -25,7 +25,7 @@ define( 'MOM_CORE_DIR', plugin_dir_path( __FILE__ ) );
  * For a private repository also define MOM_GITHUB_TOKEN with a read-only token.
  */
 if ( ! defined( 'MOM_GITHUB_REPO' ) ) {
-	define( 'MOM_GITHUB_REPO', 'pretendingtocode7/matters-of-management' );
+	define( 'MOM_GITHUB_REPO', 'pretendingtocode7/Matters-of-Management' );
 }
 
 require_once MOM_CORE_DIR . 'includes/post-types.php';
