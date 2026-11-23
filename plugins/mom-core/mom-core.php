@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Matters of Management Core
  * Description:       Speaking engagements, published works, partner network, contact form and one-time site setup for the Matters of Management website.
- * Version:           1.3.2
+ * Version:           1.3.3
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Matters of Management
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MOM_CORE_VERSION', '1.3.2' );
+define( 'MOM_CORE_VERSION', '1.3.3' );
 define( 'MOM_CORE_FILE', __FILE__ );
 define( 'MOM_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
