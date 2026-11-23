@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.4.5
+Version: 1.4.6
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1319,4 +1319,45 @@ mark.has-inline-color {
 
 .mom-panel .mom-contact-form {
 	margin-top: 1rem;
+}
+
+/* ---------- Menu dropdowns ---------- */
+
+.mom-nav .wp-block-navigation__submenu-container {
+	min-width: 15rem;
+	padding: 0.4rem;
+	border: 1px solid var(--mom-line);
+	border-radius: 0.5rem 0.5rem 1.25rem 0.5rem;
+	background: var(--mom-paper);
+	box-shadow: 0 16px 34px -22px rgba(38, 40, 35, 0.55);
+}
+
+.mom-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.55rem 0.8rem;
+	border-radius: 0.35rem;
+}
+
+.mom-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+	background: var(--mom-sage);
+	text-decoration: none;
+}
+
+.mom-nav .wp-block-navigation__submenu-icon {
+	margin-left: 0.2rem;
+}
+
+/* The full menu needs room. Below this width it becomes the menu button. */
+@media (max-width: 960px) {
+	.mom-nav .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none;
+	}
+
+	.mom-nav .wp-block-navigation__responsive-container-open {
+		display: flex;
+	}
+}
+
+.mom-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	border: 0;
+	box-shadow: none;
 }

@@ -19,11 +19,23 @@ $mom_link = static fn( string $path ): string => esc_url( home_url( $path ) );
 <!-- /wp:image -->
 
 <!-- wp:navigation {"overlayMenu":"mobile","className":"mom-nav","layout":{"type":"flex","justifyContent":"right"}} -->
-<!-- wp:navigation-link {"label":"Services","url":"<?php echo $mom_link( '/services/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-submenu {"label":"Services","url":"<?php echo $mom_link( '/services/' ); // phpcs:ignore ?>","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"All services","url":"<?php echo $mom_link( '/services/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"AI readiness assessment","url":"<?php echo $mom_link( '/ai-assessment/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
 <!-- wp:navigation-link {"label":"Who We Serve","url":"<?php echo $mom_link( '/who-we-serve/' ); // phpcs:ignore ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"About","url":"<?php echo $mom_link( '/about/' ); // phpcs:ignore ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Events","url":"<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Insights","url":"<?php echo $mom_link( '/thought-leadership/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-submenu {"label":"About","url":"<?php echo $mom_link( '/about/' ); // phpcs:ignore ?>","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"About Rachel","url":"<?php echo $mom_link( '/about/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Partner network","url":"<?php echo $mom_link( '/partner-network/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-submenu {"label":"Events","url":"<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"Events \u0026 speaking","url":"<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"People Leaders Collab","url":"<?php echo $mom_link( '/people-leaders-collab/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-submenu {"label":"Insights","url":"<?php echo $mom_link( '/thought-leadership/' ); // phpcs:ignore ?>","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"Articles","url":"<?php echo $mom_link( '/insights/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Published works","url":"<?php echo $mom_link( '/published-works/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
 <!-- wp:navigation-link {"label":"Let\u2019s Talk","url":"<?php echo $mom_link( '/contact/' ); // phpcs:ignore ?>","kind":"custom","className":"mom-nav__cta"} /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group --></header>
