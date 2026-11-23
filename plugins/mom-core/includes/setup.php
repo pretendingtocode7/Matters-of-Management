@@ -186,6 +186,47 @@ function mom_run_setup(): void {
 		$seeded['onedegree-podcast'] = 1;
 	}
 
+	if ( empty( $seeded['book-accounting-for-times'] ) ) {
+		$book_id = wp_insert_post(
+			array(
+				'post_type'    => 'mom_work',
+				'post_status'  => 'publish',
+				'post_title'   => 'Accounting For Times: Evolve or Dissolve',
+				'post_excerpt' => 'A book on change in the accounting profession, co-written with Dr. Jessica Leigh Levin.',
+				'meta_input'   => array(
+					'_mom_work_url' => 'https://evolveordissolve.work/',
+				),
+			)
+		);
+		if ( $book_id && ! is_wp_error( $book_id ) ) {
+			wp_set_object_terms( $book_id, 'Books', 'mom_work_type' );
+			$report[] = 'Added the book "Accounting For Times: Evolve or Dissolve" under Published works.';
+		}
+		$seeded['book-accounting-for-times'] = 1;
+	}
+
+	// The first copy of one starter article gave the book title loosely. Correct it if the article is untouched.
+	if ( empty( $seeded['fix-book-title'] ) ) {
+		$loose   = 'In the book Accounting for Times, Evolve or Dissolve,';
+		$matches = get_posts(
+			array(
+				'post_type'   => 'post',
+				'post_status' => 'any',
+				'title'       => 'Is your vision for change in focus?',
+				'numberposts' => 1,
+			)
+		);
+		if ( $matches && $matches[0]->post_date_gmt === $matches[0]->post_modified_gmt && str_contains( $matches[0]->post_content, $loose ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $matches[0]->ID,
+					'post_content' => wp_slash( str_replace( $loose, 'In the book <a href="https://evolveordissolve.work/">Accounting For Times: Evolve or Dissolve</a>,', $matches[0]->post_content ) ),
+				)
+			);
+		}
+		$seeded['fix-book-title'] = 1;
+	}
+
 	// Starter Insights articles. A draft is one that still needs something from the owner before it goes live.
 	$articles = array(
 		'post-business-development' => array(
