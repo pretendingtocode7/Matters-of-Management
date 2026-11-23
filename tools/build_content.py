@@ -282,14 +282,24 @@ def home():
                         h("A fresh perspective<br>on what’s next."),
                         p("Perspectives on leadership, talent, culture, and growth, grounded in the realities of professional services.", "mom-lede"),
                         latest_posts(3),
-                        buttons(("Read insights ↗", "/thought-leadership/", True), ("Published works", "/published-works/", True)),
+                        buttons(("Read insights ↗", "/thought-leadership/", True)),
                     ],
-                    [group([], "mom-feature__mark mom-icon mom-icon--book")],
+                    [
+                        group(
+                            [
+                                eyebrow("Published works"),
+                                h("Books, articles and features", 3),
+                                p("Including Rachel’s contribution to the IPA HR report."),
+                                buttons(("See published works ↗", "/published-works/", False)),
+                            ],
+                            "mom-panel mom-panel--olive",
+                        )
+                    ],
                 ],
-                "mom-feature",
-                ["70%", "30%"],
+                "mom-with-art",
+                ["56%", "44%"],
             )
-        ],
+        ]
     )
 
     founder = section(

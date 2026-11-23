@@ -127,6 +127,15 @@ function mom_run_setup(): void {
 		$report[] = 'Filled in the location, phone and public email under Settings.';
 	}
 
+	// Add the founder's LinkedIn profile once, if the owner has not set a link.
+	$settings = get_option( 'mom_settings' );
+	if ( is_array( $settings ) && empty( $settings['linkedin_url'] ) && ! get_option( 'mom_linkedin_seeded' ) ) {
+		$settings['linkedin_url'] = 'https://www.linkedin.com/in/workplace-architect/';
+		update_option( 'mom_settings', $settings );
+		$report[] = 'Added the LinkedIn link under Settings.';
+	}
+	update_option( 'mom_linkedin_seeded', 1, false );
+
 	foreach ( array( 'Books', 'Articles', 'Features and interviews', 'Reports' ) as $type ) {
 		if ( ! term_exists( $type, 'mom_work_type' ) ) {
 			wp_insert_term( $type, 'mom_work_type' );
