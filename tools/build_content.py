@@ -236,8 +236,17 @@ def home():
 
     plan = section(
         [
-            h("The business plan needs a people plan."),
-            p("Growth asks leaders to align, teams to adapt, and people practices to keep pace. We connect those pieces, from strategic direction to the everyday work of making change stick."),
+            columns(
+                [
+                    [
+                        h("The business plan needs a people plan."),
+                        p("Growth asks leaders to align, teams to adapt, and people practices to keep pace. We connect those pieces, from strategic direction to the everyday work of making change stick."),
+                    ],
+                    [image("{{theme}}/assets/images/people-growth.svg", "Three abstract figures with raised arms, each taller than the last", "mom-illustration")],
+                ],
+                "mom-split",
+                ["54%", "46%"],
+            )
         ],
         "mom-band-ink mom-statement",
     )
@@ -283,6 +292,25 @@ def home():
         ],
     )
 
+    founder = section(
+        [
+            columns(
+                [
+                    [image("{{theme}}/assets/images/rachel-anevski.jpg", "Rachel Anevski, founder and CEO of Matters of Management", "mom-portrait")],
+                    [
+                        eyebrow("Meet the founder"),
+                        h("Rachel Anevski"),
+                        p("Rachel has spent more than 20 years helping CPA firms hire, develop and keep the people their plans depend on. She founded Matters of Management to give firm leaders a partner who understands both the business and the people side of growth.", "mom-lede"),
+                        buttons(("About Rachel \u2197", "/about/", False), ("Invite Rachel to speak", "/speaking/", True)),
+                    ],
+                ],
+                "mom-founder",
+                ["34%", "66%"],
+            )
+        ],
+        "mom-band-cream",
+    )
+
     duo = section(
         [
             columns(
@@ -302,8 +330,7 @@ def home():
                 ],
                 "mom-duo",
             )
-        ],
-        "mom-band-cream",
+        ]
     )
 
     ai = section(
@@ -320,7 +347,7 @@ def home():
         ]
     )
 
-    return join([hero, plan, support, insights, duo, ai, cta()])
+    return join([hero, plan, support, insights, founder, duo, ai, cta()])
 
 
 def about():
@@ -333,36 +360,54 @@ def about():
             ),
             section(
                 [
-                    h("Why we exist"),
-                    p("Firm leaders are trained as accountants, lawyers, advisors and engineers. Few were trained to hire well, develop leaders, manage change or build a culture people want to stay in. Yet those are the things that decide whether a strategic plan succeeds."),
-                    p("We bring that missing discipline. Sometimes we act as a firm’s fractional HR leader. Sometimes we coach its partners, facilitate its retreat or guide a major change. In every case the work starts from the firm’s business goals and works back to the people decisions that support them."),
-                    h("How we work"),
-                    ul(
+                    columns(
                         [
-                            "<strong>Strategy first.</strong> Every engagement begins with what the firm is trying to achieve, then identifies the people work that goal depends on.",
-                            "<strong>Inside the firm, alongside its leaders.</strong> We work with partners, HR teams and rising leaders directly, in the flow of the firm’s real decisions.",
-                            "<strong>Built to last after we leave.</strong> We transfer skills and set up routines so progress continues without us.",
-                            "<strong>Candid.</strong> Partners hear what they need to hear, delivered with respect and a plan.",
-                        ]
-                    ),
-                ],
-                width="46rem",
+                            [
+                                h("Why we exist"),
+                                p("Firm leaders are trained as accountants, lawyers, advisors and engineers. Few were trained to hire well, develop leaders, manage change or build a culture people want to stay in. Yet those are the things that decide whether a strategic plan succeeds."),
+                                p("We bring that missing discipline. Sometimes we act as a firm’s fractional HR leader. Sometimes we coach its partners, facilitate its retreat or guide a major change. In every case the work starts from the firm’s business goals and works back to the people decisions that support them."),
+                            ],
+                            [image("{{theme}}/assets/images/strategy-to-people.svg", "A compass linked by a dotted path to three figures with raised arms", "mom-illustration")],
+                        ],
+                        "mom-with-art",
+                        ["56%", "44%"],
+                    )
+                ]
             ),
             section(
                 [
-                    group(
+                    h("How we work"),
+                    columns(
                         [
+                            [group([h("Strategy first", 3), p("Every engagement begins with what the firm is trying to achieve, then identifies the people work that goal depends on.")], "mom-card mom-icon mom-icon--compass")],
+                            [group([h("Inside the firm", 3), p("We work with partners, HR teams and rising leaders directly, in the flow of the firm’s real decisions.")], "mom-card mom-icon mom-icon--people")],
+                            [group([h("Built to last", 3), p("We transfer skills and set up routines so progress continues after we leave.")], "mom-card mom-icon mom-icon--growth")],
+                            [group([h("Candid", 3), p("Partners hear what they need to hear, delivered with respect and a plan.")], "mom-card mom-icon mom-icon--chat")],
+                        ],
+                        "mom-cards",
+                    ),
+                ],
+                "mom-band-cream",
+            ),
+            section(
+                [
+                    columns(
+                        [
+                            [image("{{theme}}/assets/images/rachel-anevski.jpg", "Rachel Anevski, founder and CEO of Matters of Management", "mom-portrait")],
+                            [
                             eyebrow("Founder"),
                             h("Rachel Anevski, MAOB, PHR, SHRM-CP"),
                             p("Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms.", "mom-lede"),
                             p("She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
-                            todo("Confirm or replace this bio. Add a headshot, career history, education, books and anything personal you want visitors to know. The two paragraphs above are drawn from Rachel’s public AICPA speaker profile."),
+                            todo("Confirm or replace this bio. Add career history, education, books and anything personal you want visitors to know. The two paragraphs above are drawn from Rachel’s public AICPA speaker profile."),
                             buttons(("Invite Rachel to speak ↗", "/speaking/", False), ("Read her published work", "/published-works/", True)),
+                            ],
                         ],
+                        "mom-founder",
+                        ["34%", "66%"],
                     )
                 ],
                 "mom-band-olive",
-                width="52rem",
             ),
             cta(),
         ]
