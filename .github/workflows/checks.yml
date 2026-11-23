@@ -1,0 +1,45 @@
+name: Security and code checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Every Monday, so new rules and newly reported issues are caught even when nothing has changed.
+    - cron: "17 9 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["8.1", "8.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+          coverage: none
+      - name: PHP syntax
+        run: find plugins themes -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install checkers
+        run: composer install --no-interaction --no-progress
+      - name: Security sniffs (escaping, sanitizing, nonces, SQL, PHP compatibility)
+        run: vendor/bin/phpcs
+      - name: Known vulnerabilities in development tools
+        run: composer audit
+
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Starter page content is up to date
+        run: |
+          python3 tools/build_content.py
+          git diff --exit-code plugins/mom-core/content
+      - name: Versions agree
+        run: python3 tools/check_versions.py

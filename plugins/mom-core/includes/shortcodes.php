@@ -1,0 +1,322 @@
+<?php
+/**
+ * Front-end lists. Each one is placed on a page with a Shortcode block.
+ *
+ * [mom_events]            Upcoming and past speaking engagements.
+ * [mom_works]             Published works grouped by type.
+ * [mom_partners]          Partner network.
+ * [mom_assessment_link]   Button to the AI assessment tool.
+ * [mom_contact_details]   Email, phone and LinkedIn from Settings.
+ *
+ * @package MomCore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Today's date in the site time zone.
+ */
+function mom_today(): string {
+	return wp_date( 'Y-m-d' );
+}
+
+/**
+ * Query engagements on one side of today.
+ *
+ * @param string $when  "upcoming" or "past".
+ * @param int    $limit Maximum number, -1 for all.
+ * @return WP_Post[]
+ */
+function mom_get_events( string $when, int $limit = -1 ): array {
+	$today    = mom_today();
+	$upcoming = 'upcoming' === $when;
+
+	// An engagement counts as upcoming until its end date (or its date) has passed.
+	$query = new WP_Query(
+		array(
+			'post_type'      => 'mom_event',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'no_found_rows'  => true,
+			'meta_key'       => '_mom_event_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small list.
+			'orderby'        => 'meta_value',
+			'order'          => $upcoming ? 'ASC' : 'DESC',
+		)
+	);
+
+	$events = array_filter(
+		$query->posts,
+		static function ( WP_Post $event ) use ( $today, $upcoming ): bool {
+			$start = (string) get_post_meta( $event->ID, '_mom_event_date', true );
+			$end   = (string) get_post_meta( $event->ID, '_mom_event_end_date', true );
+			$last  = ( $end && $end > $start ) ? $end : $start;
+			if ( '' === $last ) {
+				return false;
+			}
+			return $upcoming ? $last >= $today : $last < $today;
+		}
+	);
+
+	return $limit > 0 ? array_slice( array_values( $events ), 0, $limit ) : array_values( $events );
+}
+
+/**
+ * One engagement as a list item.
+ *
+ * @param WP_Post $event Engagement.
+ */
+function mom_render_event( WP_Post $event ): string {
+	$start    = (string) get_post_meta( $event->ID, '_mom_event_date', true );
+	$end      = (string) get_post_meta( $event->ID, '_mom_event_end_date', true );
+	$session  = (string) get_post_meta( $event->ID, '_mom_event_session', true );
+	$location = (string) get_post_meta( $event->ID, '_mom_event_location', true );
+	$url      = (string) get_post_meta( $event->ID, '_mom_event_url', true );
+	$start_ts = strtotime( $start . ' 12:00:00' );
+
+	$range = wp_date( 'F j, Y', $start_ts );
+	if ( $end && $end > $start ) {
+		$end_ts = strtotime( $end . ' 12:00:00' );
+		$range  = wp_date( 'Y-m', $start_ts ) === wp_date( 'Y-m', $end_ts )
+			? wp_date( 'F j', $start_ts ) . '–' . wp_date( 'j, Y', $end_ts )
+			: wp_date( 'F j', $start_ts ) . ' – ' . wp_date( 'F j, Y', $end_ts );
+	}
+
+	$title = esc_html( get_the_title( $event ) );
+	if ( $url ) {
+		$title = sprintf( '<a href="%s" rel="noopener">%s</a>', esc_url( $url ), $title );
+	}
+
+	$out  = '<li class="mom-event">';
+	$out .= sprintf(
+		'<time class="mom-event__date" datetime="%1$s"><span class="mom-event__month">%2$s</span><span class="mom-event__day">%3$s</span><span class="mom-event__year">%4$s</span></time>',
+		esc_attr( $start ),
+		esc_html( wp_date( 'M', $start_ts ) ),
+		esc_html( wp_date( 'j', $start_ts ) ),
+		esc_html( wp_date( 'Y', $start_ts ) )
+	);
+	$out .= '<div class="mom-event__body">';
+	$out .= '<h3 class="mom-event__title">' . $title . '</h3>';
+	if ( $session ) {
+		$out .= '<p class="mom-event__session">' . esc_html( $session ) . '</p>';
+	}
+	$meta = array_filter( array( $range, $location ) );
+	$out .= '<p class="mom-event__meta">' . esc_html( implode( ', ', $meta ) ) . '</p>';
+	$out .= '</div></li>';
+
+	return $out;
+}
+
+add_shortcode(
+	'mom_events',
+	static function ( $atts ): string {
+		$atts = shortcode_atts(
+			array(
+				'show'  => 'all',
+				'limit' => '0',
+			),
+			$atts,
+			'mom_events'
+		);
+		$show  = in_array( $atts['show'], array( 'all', 'upcoming', 'past' ), true ) ? $atts['show'] : 'all';
+		$limit = absint( $atts['limit'] );
+		$out   = '<div class="mom-events">';
+
+		if ( 'past' !== $show ) {
+			$upcoming = mom_get_events( 'upcoming', $limit ? $limit : -1 );
+			if ( $upcoming ) {
+				$out .= '<ol class="mom-event-list">' . implode( '', array_map( 'mom_render_event', $upcoming ) ) . '</ol>';
+			} else {
+				$out .= '<p class="mom-empty">No public engagements are on the calendar right now. New dates are added here as soon as they are confirmed.</p>';
+			}
+		}
+
+		if ( 'upcoming' !== $show ) {
+			$past = mom_get_events( 'past', $limit ? $limit : 12 );
+			if ( $past ) {
+				if ( 'all' === $show ) {
+					$out .= '<h2 class="mom-events__past-heading">Past engagements</h2>';
+				}
+				$out .= '<ol class="mom-event-list mom-event-list--past">' . implode( '', array_map( 'mom_render_event', $past ) ) . '</ol>';
+			} elseif ( 'past' === $show ) {
+				$out .= '<p class="mom-empty">Past engagements will be listed here.</p>';
+			}
+		}
+
+		return $out . '</div>';
+	}
+);
+
+add_shortcode(
+	'mom_works',
+	static function (): string {
+		$works = get_posts(
+			array(
+				'post_type'   => 'mom_work',
+				'post_status' => 'publish',
+				'numberposts' => -1,
+				'orderby'     => 'title',
+				'order'       => 'ASC',
+			)
+		);
+		if ( ! $works ) {
+			return '<p class="mom-empty">Books, articles and features are being added to this page.</p>';
+		}
+
+		$groups = array();
+		foreach ( $works as $work ) {
+			$terms = get_the_terms( $work, 'mom_work_type' );
+			$type  = ( is_array( $terms ) && $terms ) ? $terms[0]->name : 'Other';
+			$groups[ $type ][] = $work;
+		}
+
+		// Fixed order for the standard types, then anything custom alphabetically.
+		$order = array( 'Books', 'Articles', 'Features and interviews', 'Reports' );
+		uksort(
+			$groups,
+			static function ( string $a, string $b ) use ( $order ): int {
+				$ia = array_search( $a, $order, true );
+				$ib = array_search( $b, $order, true );
+				$ia = false === $ia ? 99 : $ia;
+				$ib = false === $ib ? 99 : $ib;
+				return $ia === $ib ? strcasecmp( $a, $b ) : $ia <=> $ib;
+			}
+		);
+
+		$out = '<div class="mom-works">';
+		foreach ( $groups as $type => $items ) {
+			usort(
+				$items,
+				static fn( WP_Post $a, WP_Post $b ): int => strcmp(
+					(string) get_post_meta( $b->ID, '_mom_work_year', true ),
+					(string) get_post_meta( $a->ID, '_mom_work_year', true )
+				)
+			);
+			$out .= '<section class="mom-works__group"><h2 class="mom-works__type">' . esc_html( $type ) . '</h2><ul class="mom-work-list">';
+			foreach ( $items as $work ) {
+				$url    = (string) get_post_meta( $work->ID, '_mom_work_url', true );
+				$source = (string) get_post_meta( $work->ID, '_mom_work_source', true );
+				$year   = (string) get_post_meta( $work->ID, '_mom_work_year', true );
+				$title  = esc_html( get_the_title( $work ) );
+				if ( $url ) {
+					$title = sprintf( '<a href="%s" rel="noopener">%s</a>', esc_url( $url ), $title );
+				}
+				$out .= '<li class="mom-work">';
+				if ( has_post_thumbnail( $work ) ) {
+					$out .= get_the_post_thumbnail( $work, 'medium', array( 'class' => 'mom-work__cover' ) );
+				}
+				$out .= '<div class="mom-work__body"><h3 class="mom-work__title">' . $title . '</h3>';
+				$meta = array_filter( array( $source, $year ) );
+				if ( $meta ) {
+					$out .= '<p class="mom-work__meta">' . esc_html( implode( ', ', $meta ) ) . '</p>';
+				}
+				if ( has_excerpt( $work ) ) {
+					$out .= '<p class="mom-work__summary">' . esc_html( get_the_excerpt( $work ) ) . '</p>';
+				}
+				$out .= '</div></li>';
+			}
+			$out .= '</ul></section>';
+		}
+		return $out . '</div>';
+	}
+);
+
+add_shortcode(
+	'mom_partners',
+	static function (): string {
+		$partners = get_posts(
+			array(
+				'post_type'   => 'mom_partner',
+				'post_status' => 'publish',
+				'numberposts' => -1,
+				'orderby'     => 'title',
+				'order'       => 'ASC',
+			)
+		);
+		if ( ! $partners ) {
+			return '<p class="mom-empty">Partner profiles are being added to this page.</p>';
+		}
+
+		$out = '<ul class="mom-partner-list">';
+		foreach ( $partners as $partner ) {
+			$url       = (string) get_post_meta( $partner->ID, '_mom_partner_url', true );
+			$specialty = (string) get_post_meta( $partner->ID, '_mom_partner_specialty', true );
+			$out      .= '<li class="mom-partner">';
+			if ( has_post_thumbnail( $partner ) ) {
+				$out .= get_the_post_thumbnail( $partner, 'medium', array( 'class' => 'mom-partner__logo' ) );
+			}
+			if ( $specialty ) {
+				$out .= '<p class="mom-partner__specialty">' . esc_html( $specialty ) . '</p>';
+			}
+			$out .= '<h3 class="mom-partner__name">' . esc_html( get_the_title( $partner ) ) . '</h3>';
+			if ( has_excerpt( $partner ) ) {
+				$out .= '<p class="mom-partner__summary">' . esc_html( get_the_excerpt( $partner ) ) . '</p>';
+			}
+			if ( $url ) {
+				$host = wp_parse_url( $url, PHP_URL_HOST );
+				$out .= sprintf(
+					'<p class="mom-partner__link"><a href="%s" rel="noopener">%s</a></p>',
+					esc_url( $url ),
+					esc_html( $host ? preg_replace( '/^www\./', '', $host ) : 'Visit website' )
+				);
+			}
+			$out .= '</li>';
+		}
+		return $out . '</ul>';
+	}
+);
+
+add_shortcode(
+	'mom_assessment_link',
+	static function ( $atts ): string {
+		$atts = shortcode_atts( array( 'text' => 'Take the AI assessment' ), $atts, 'mom_assessment_link' );
+		$url  = mom_setting( 'assessment_url' );
+		if ( '' === $url ) {
+			return '<p class="mom-coming-soon">The assessment opens soon. <a href="' . esc_url( home_url( '/contact/' ) ) . '">Ask to be told when it does</a>.</p>';
+		}
+		return sprintf(
+			'<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="%s" rel="noopener">%s</a></div></div>',
+			esc_url( $url ),
+			esc_html( $atts['text'] )
+		);
+	}
+);
+
+add_shortcode(
+	'mom_contact_details',
+	static function (): string {
+		$email    = mom_setting( 'public_email' );
+		$phone    = mom_setting( 'phone' );
+		$linkedin = mom_setting( 'linkedin_url' );
+		$items    = array();
+
+		if ( $email ) {
+			$safe    = antispambot( $email );
+			$items[] = '<li><span class="mom-contact__label">Email</span> <a href="' . esc_url( 'mailto:' . $safe ) . '">' . esc_html( $safe ) . '</a></li>';
+		}
+		if ( $phone ) {
+			$items[] = '<li><span class="mom-contact__label">Phone</span> <a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>';
+		}
+		if ( $linkedin ) {
+			$items[] = '<li><span class="mom-contact__label">LinkedIn</span> <a href="' . esc_url( $linkedin ) . '" rel="noopener">Connect on LinkedIn</a></li>';
+		}
+
+		return $items ? '<ul class="mom-contact-details">' . implode( '', $items ) . '</ul>' : '';
+	}
+);
+
+/*
+ * WordPress only expands shortcodes in page content. This makes the shortcodes
+ * above also work in the header, footer and other theme templates. It is
+ * limited to this plugin's own shortcodes.
+ */
+add_filter(
+	'render_block_core/shortcode',
+	static function ( $html ) {
+		if ( ! is_string( $html ) || ! str_contains( $html, '[mom_' ) ) {
+			return $html;
+		}
+		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form' );
+		$regex = get_shortcode_regex( $tags );
+		return (string) preg_replace_callback( "/$regex/", 'do_shortcode_tag', shortcode_unautop( $html ) );
+	}
+);

@@ -1,0 +1,853 @@
+/*
+Theme Name: Matters of Management
+Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 6.8
+Requires PHP: 8.1
+Author: Matters of Management
+License: GPL-2.0-or-later
+Text Domain: matters-of-management
+Update URI: https://github.com/pretendingtocode7/matters-of-management
+*/
+
+/* Colours, fonts and sizes live in theme.json. This file holds layout and the
+   components that the editor cannot express on its own. */
+
+:root {
+	--mom-ink: var(--wp--preset--color--ink);
+	--mom-gold: var(--wp--preset--color--gold);
+	--mom-paper: var(--wp--preset--color--paper);
+	--mom-mist: var(--wp--preset--color--mist);
+	--mom-moss: var(--wp--preset--color--moss);
+	--mom-stone: var(--wp--preset--color--stone);
+	--mom-display: var(--wp--preset--font-family--display);
+	--mom-section: var(--wp--preset--spacing--50);
+	/* The leaf: the wing shape from the logo, used for the hero image and nowhere small. */
+	--mom-leaf: 0 62% 0 62% / 0 54% 0 54%;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+a {
+	text-decoration-color: var(--mom-gold);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	text-decoration-color: currentColor;
+}
+
+:where(a, button, input, textarea, summary):focus-visible {
+	outline: 3px solid var(--mom-ink);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 6px var(--mom-gold);
+}
+
+h1, h2, h3, h4 {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+/* ---------- Header ---------- */
+
+.mom-header {
+	padding-block: 1.1rem;
+	border-bottom: 1px solid color-mix(in srgb, var(--mom-ink) 12%, transparent);
+}
+
+.mom-header__row {
+	gap: 2rem;
+	align-items: center;
+}
+
+.mom-logo {
+	margin: 0;
+	flex: none;
+}
+
+.mom-logo img {
+	display: block;
+	width: auto;
+	height: 3rem;
+}
+
+.mom-nav {
+	gap: 0.25rem 1.5rem;
+}
+
+.mom-nav .wp-block-navigation-item__content {
+	padding-block: 0.35rem;
+}
+
+.mom-nav .wp-block-navigation-item__content:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--mom-gold);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.35em;
+}
+
+.mom-nav .mom-nav__cta > .wp-block-navigation-item__content {
+	padding: 0.5rem 1.15rem;
+	border-radius: 999px;
+	background: var(--mom-ink);
+	color: var(--mom-paper);
+}
+
+.mom-nav .mom-nav__cta > .wp-block-navigation-item__content:hover {
+	background: var(--mom-gold);
+	color: var(--mom-ink);
+	text-decoration: none;
+}
+
+.mom-nav .wp-block-navigation__submenu-container {
+	min-width: 14rem;
+	padding: 0.5rem;
+	border: 1px solid color-mix(in srgb, var(--mom-ink) 15%, transparent);
+	border-radius: 0.5rem;
+	box-shadow: 0 12px 30px -18px var(--mom-ink);
+}
+
+/* The full menu needs room; below this width it collapses to the menu button. */
+@media (max-width: 1180px) {
+	.mom-nav .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none;
+	}
+
+	.mom-nav .wp-block-navigation__responsive-container-open {
+		display: flex;
+	}
+}
+
+@media (min-width: 1181px) {
+	.mom-nav .wp-block-navigation__responsive-container-open {
+		display: none;
+	}
+}
+
+.mom-nav .wp-block-navigation__responsive-container.is-menu-open {
+	padding: 1.5rem;
+	font-size: 1.25rem;
+}
+
+/* ---------- Page frames ---------- */
+
+.mom-main {
+	margin-block: 0;
+}
+
+.mom-main--landing .wp-block-post-content > * {
+	margin-block: 0;
+}
+
+.mom-main--plain {
+	padding-block: var(--mom-section);
+}
+
+.mom-section {
+	padding-block: var(--mom-section);
+}
+
+.mom-section--tight {
+	padding-block: calc(var(--mom-section) * 0.6);
+}
+
+.mom-band-mist {
+	background: var(--mom-mist);
+}
+
+.mom-band-ink {
+	background: var(--mom-ink);
+	color: var(--mom-paper);
+}
+
+.mom-band-ink a {
+	color: var(--mom-paper);
+}
+
+.mom-band-ink .wp-block-button:not(.is-style-outline) .wp-block-button__link,
+.mom-band-gold .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	background: var(--mom-gold);
+	border-color: var(--mom-gold);
+	color: var(--mom-ink);
+}
+
+.mom-band-gold {
+	background: var(--mom-gold);
+	color: var(--mom-ink);
+}
+
+.mom-band-gold a {
+	text-decoration-color: var(--mom-ink);
+}
+
+.mom-band-gold .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	background: var(--mom-ink);
+	border-color: var(--mom-ink);
+	color: var(--mom-paper);
+}
+
+/* Narrow text inside a wider column stays on the column's left edge. The
+   editor centres anything with a max-width, so the left margin is set to the
+   same gutter the column itself has. --mom-col is the column width. */
+.mom-lede {
+	max-width: 38rem;
+	margin-left: max(0px, calc((100% - var(--mom-col, 100%)) / 2)) !important;
+	margin-right: auto !important;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.5;
+}
+
+.mom-col-wide {
+	--mom-col: 72rem;
+}
+
+.mom-col-mid {
+	--mom-col: 52rem;
+}
+
+.mom-col-text {
+	--mom-col: 46rem;
+}
+
+.wp-block-column,
+.mom-audience-primary {
+	--mom-col: 100%;
+}
+
+.mom-kicker {
+	margin-bottom: 0.75rem;
+	font-family: var(--mom-display);
+	font-size: 1rem;
+	font-weight: 500;
+	color: var(--mom-moss);
+}
+
+.mom-band-ink .mom-kicker {
+	color: var(--mom-gold);
+}
+
+.mom-measure {
+	max-width: 44rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.wp-block-button__link {
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	background: var(--mom-gold);
+	border-color: var(--mom-gold);
+	color: var(--mom-ink);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	padding: 0.7rem 1.4rem;
+	background: transparent;
+	border: 2px solid currentColor;
+	color: inherit;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var(--mom-ink);
+	border-color: var(--mom-ink);
+	color: var(--mom-paper);
+}
+
+.mom-band-ink .wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var(--mom-paper);
+	border-color: var(--mom-paper);
+	color: var(--mom-ink);
+}
+
+/* ---------- Home hero ---------- */
+
+.mom-hero {
+	padding-block: clamp(2.5rem, 6vw, 5rem) var(--mom-section);
+	overflow: clip;
+}
+
+.mom-hero__cols {
+	align-items: center;
+	gap: clamp(2rem, 5vw, 5rem);
+}
+
+.mom-hero h1 {
+	margin-bottom: 1.5rem;
+}
+
+.mom-hero .wp-block-buttons {
+	margin-top: 2rem;
+}
+
+.mom-leaf {
+	position: relative;
+	margin: 0;
+	isolation: isolate;
+}
+
+.mom-leaf::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--mom-gold);
+	border-radius: var(--mom-leaf);
+	transform: translate(-1.25rem, 1.25rem);
+}
+
+.mom-leaf img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 5 / 6;
+	object-fit: cover;
+	border-radius: var(--mom-leaf);
+}
+
+/* ---------- Inner page hero ---------- */
+
+.mom-page-hero {
+	position: relative;
+	padding-block: clamp(3rem, 8vw, 6.5rem);
+	background: var(--mom-mist);
+	overflow: clip;
+}
+
+.mom-page-hero::after {
+	content: "";
+	position: absolute;
+	right: -6rem;
+	bottom: -9rem;
+	width: clamp(14rem, 30vw, 26rem);
+	aspect-ratio: 5 / 6;
+	background: var(--mom-gold);
+	border-radius: var(--mom-leaf);
+}
+
+.mom-page-hero > * {
+	position: relative;
+	z-index: 1;
+}
+
+.mom-page-hero h1 {
+	max-width: 17ch;
+	margin-left: max(0px, calc((100% - var(--mom-col, 100%)) / 2)) !important;
+	margin-right: auto !important;
+	font-size: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+.mom-page-hero .mom-lede {
+	max-width: 34rem;
+}
+
+@media (max-width: 600px) {
+	.mom-page-hero::after {
+		display: none;
+	}
+}
+
+/* ---------- Pillars (home) ---------- */
+
+.mom-pillars {
+	gap: clamp(1.5rem, 3vw, 3rem);
+	margin-top: 2.5rem;
+}
+
+.mom-pillars > .wp-block-column {
+	padding-top: 1.25rem;
+	border-top: 4px solid var(--mom-ink);
+}
+
+.mom-pillars > .wp-block-column:nth-child(2) {
+	border-top-color: var(--mom-gold);
+}
+
+.mom-pillars > .wp-block-column:nth-child(3) {
+	border-top-color: var(--mom-moss);
+}
+
+.mom-pillars h3 {
+	font-size: 1.75rem;
+}
+
+.mom-plain-list {
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-family: var(--mom-display);
+}
+
+.mom-plain-list li {
+	padding-block: 0.55rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* ---------- Services ---------- */
+
+.mom-service-group {
+	gap: clamp(1.5rem, 4vw, 4rem);
+	padding-block: clamp(2.5rem, 5vw, 4rem);
+	border-top: 4px solid var(--mom-ink);
+}
+
+.mom-service-group--leadership {
+	border-top-color: var(--mom-gold);
+}
+
+.mom-service-group--growth {
+	border-top-color: var(--mom-moss);
+}
+
+.mom-service-group h2 {
+	margin-bottom: 0.75rem;
+}
+
+.mom-service {
+	padding-block: 1.25rem;
+	border-top: 1px solid color-mix(in srgb, var(--mom-ink) 18%, transparent);
+}
+
+.mom-service:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.mom-service h3 {
+	margin-bottom: 0.4rem;
+}
+
+.mom-service p {
+	margin-top: 0;
+}
+
+/* ---------- Audiences ---------- */
+
+.mom-audience-primary > * {
+	max-width: 40rem;
+	margin-left: 0 !important;
+	margin-right: auto !important;
+}
+
+.mom-audience-primary h2 {
+	max-width: 18ch;
+	font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.mom-audiences {
+	gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.mom-audiences > .wp-block-column {
+	padding-top: 1.25rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* ---------- Placeholder notes for the site owner ---------- */
+
+.mom-todo {
+	padding: 0.85rem 1.1rem;
+	border: 2px dashed var(--mom-moss);
+	border-radius: 0.5rem;
+	background: #fff;
+	color: var(--mom-ink);
+	font-family: var(--mom-display);
+	font-size: 0.95rem;
+	line-height: 1.45;
+}
+
+.mom-todo::before {
+	content: "To fill in: ";
+	font-weight: 600;
+}
+
+/* ---------- Speaking engagements ---------- */
+
+.mom-event-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mom-event {
+	display: grid;
+	grid-template-columns: 5.5rem 1fr;
+	gap: 1.5rem;
+	align-items: start;
+	padding-block: 1.5rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.mom-event:last-child {
+	border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.mom-event__date {
+	display: grid;
+	justify-items: center;
+	padding: 0.6rem 0.5rem;
+	border-radius: 0.5rem;
+	background: var(--mom-gold);
+	color: var(--mom-ink);
+	font-family: var(--mom-display);
+	line-height: 1.1;
+}
+
+.mom-event__month {
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+
+.mom-event__day {
+	font-size: 2rem;
+	font-weight: 700;
+}
+
+.mom-event__year {
+	font-size: 0.85rem;
+}
+
+.mom-event__title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.mom-event__session,
+.mom-event__meta {
+	margin: 0.3rem 0 0;
+}
+
+.mom-event__meta {
+	font-family: var(--mom-display);
+	font-size: 1rem;
+	opacity: 0.8;
+}
+
+.mom-event-list--past .mom-event__date {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+	color: inherit;
+}
+
+.mom-events__past-heading {
+	margin-top: 3.5rem;
+}
+
+.mom-empty,
+.mom-coming-soon {
+	padding: 1.25rem 1.5rem;
+	border-left: 4px solid var(--mom-gold);
+	background: color-mix(in srgb, var(--mom-gold) 12%, transparent);
+}
+
+/* ---------- Published works and partners ---------- */
+
+.mom-works__group + .mom-works__group {
+	margin-top: 3.5rem;
+}
+
+.mom-work-list,
+.mom-partner-list {
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mom-work {
+	display: flex;
+	gap: 1.5rem;
+	padding-block: 1.5rem;
+	border-top: 1px solid color-mix(in srgb, var(--mom-ink) 18%, transparent);
+}
+
+.mom-work__cover {
+	flex: none;
+	width: 6.5rem;
+	height: auto;
+	align-self: start;
+	border-radius: 0.25rem;
+}
+
+.mom-work__title,
+.mom-partner__name {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.mom-work__meta,
+.mom-partner__specialty {
+	margin: 0.3rem 0 0;
+	font-family: var(--mom-display);
+	font-size: 1rem;
+	color: var(--mom-stone);
+}
+
+.mom-work__summary,
+.mom-partner__summary {
+	margin: 0.6rem 0 0;
+}
+
+.mom-partner-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+	gap: 2.5rem;
+}
+
+.mom-partner {
+	padding-top: 1.25rem;
+	border-top: 4px solid var(--mom-ink);
+}
+
+.mom-partner__logo {
+	display: block;
+	width: auto;
+	max-width: 10rem;
+	height: auto;
+	max-height: 4rem;
+	margin-bottom: 1rem;
+	object-fit: contain;
+}
+
+.mom-partner__specialty {
+	margin: 0 0 0.3rem;
+}
+
+.mom-partner__link {
+	margin: 0.75rem 0 0;
+	font-family: var(--mom-display);
+}
+
+/* ---------- Insights lists ---------- */
+
+.mom-post-list,
+.wp-block-latest-posts.mom-latest {
+	margin: 2rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mom-post-list > li,
+.wp-block-latest-posts.mom-latest > li {
+	margin: 0;
+	padding-block: 1.75rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.mom-post-list .wp-block-post-date,
+.wp-block-latest-posts.mom-latest time,
+.mom-article__date {
+	font-family: var(--mom-display);
+	font-size: 0.95rem;
+	color: var(--mom-stone);
+}
+
+.mom-post-list .wp-block-post-title {
+	margin-block: 0.3rem 0.5rem;
+	font-size: 1.75rem;
+}
+
+.mom-post-list .wp-block-post-title a,
+.wp-block-latest-posts.mom-latest > li > a {
+	text-decoration: none;
+}
+
+.mom-post-list .wp-block-post-title a:hover,
+.wp-block-latest-posts.mom-latest > li > a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--mom-gold);
+}
+
+.wp-block-latest-posts.mom-latest > li > a {
+	display: block;
+	font-family: var(--mom-display);
+	font-size: 1.5rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.mom-article .wp-block-post-featured-image img {
+	border-radius: 0.5rem;
+}
+
+.mom-article__back {
+	margin-top: 3rem;
+	font-family: var(--mom-display);
+}
+
+/* ---------- Contact ---------- */
+
+.mom-contact-form form {
+	display: grid;
+	gap: 1.1rem;
+}
+
+.mom-field {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0;
+}
+
+.mom-field label {
+	font-family: var(--mom-display);
+	font-weight: 500;
+}
+
+.mom-optional {
+	font-weight: 400;
+	color: var(--mom-stone);
+}
+
+.mom-field input,
+.mom-field textarea {
+	width: 100%;
+	padding: 0.75rem 0.9rem;
+	border: 1.5px solid var(--mom-ink);
+	border-radius: 0.4rem;
+	background: #fff;
+	color: var(--mom-ink);
+	font: inherit;
+}
+
+.mom-field button {
+	justify-self: start;
+	cursor: pointer;
+}
+
+.mom-field-extra {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.mom-form-notice {
+	margin: 0 0 1.5rem;
+	padding: 1rem 1.25rem;
+	border-left: 4px solid var(--mom-moss);
+	background: var(--mom-mist);
+}
+
+.mom-form-notice--error {
+	border-left-color: #a4262c;
+	background: #fbeceb;
+}
+
+.mom-contact-details {
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mom-contact-details li {
+	padding-block: 0.6rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.mom-contact__label {
+	display: inline-block;
+	min-width: 5.5rem;
+	font-family: var(--mom-display);
+	font-weight: 500;
+}
+
+/* ---------- Footer ---------- */
+
+.mom-footer {
+	padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+	background: var(--mom-ink);
+	color: var(--mom-paper);
+	font-size: 1rem;
+}
+
+.mom-footer a {
+	color: var(--mom-paper);
+	text-decoration: none;
+}
+
+.mom-footer a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--mom-gold);
+}
+
+.mom-footer__name {
+	margin-bottom: 0.5rem;
+	font-family: var(--mom-display);
+	font-size: 1.5rem;
+	font-weight: 600;
+}
+
+.mom-footer__heading {
+	margin-bottom: 0.75rem;
+	font-size: 1rem;
+	font-weight: 500;
+	color: var(--mom-gold);
+}
+
+.mom-footer__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-family: var(--mom-display);
+}
+
+.mom-footer__list li {
+	padding-block: 0.3rem;
+}
+
+.mom-footer__legal {
+	margin-top: 3rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid color-mix(in srgb, var(--mom-paper) 25%, transparent);
+	font-family: var(--mom-display);
+	font-size: 0.9rem;
+	opacity: 0.75;
+}
+
+.mom-footer .mom-contact-details li:first-child {
+	border-top: 0;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 781px) {
+	.mom-logo img {
+		height: 2.4rem;
+	}
+
+	.mom-leaf {
+		max-width: 22rem;
+		margin-inline: 1.25rem auto;
+	}
+
+	.mom-event {
+		grid-template-columns: 4.5rem 1fr;
+		gap: 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ---------- Two-column splits ---------- */
+
+.mom-split {
+	gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* Header, page and footer sit flush against each other. */
+.wp-site-blocks > * {
+	margin-block: 0;
+}
