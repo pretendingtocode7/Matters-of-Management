@@ -406,9 +406,9 @@ def about():
                             [image("{{theme}}/assets/images/rachel-anevski.jpg", "Rachel Anevski, founder and CEO of Matters of Management", "mom-portrait")],
                             [
                             eyebrow("Founder"),
-                            h("Dr. Rachel Anevski, PHR, SHRM-CP"),
+                            h("Dr. Rachel Anevski, DBA, PHR, SHRM-CP"),
                             p("Dr. Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms.", "mom-lede"),
-                            p("She holds a doctorate in business with a concentration in organizational leadership and is co-author, with Dr. Jessica Leigh Levin, of <a href=\"https://evolveordissolve.work/\">Accounting For Times: Evolve or Dissolve</a>. She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
+                            p("She holds a doctorate in business with a concentration in organizational leadership and is co-author, with Dr. Jessica Levin, of <a href=\"https://evolveordissolve.work/\">Accounting For Times: Evolve or Dissolve</a>, a book on the history of accounting and law firms and what their survival requires next. She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
                             todo("Confirm or replace this bio. Add career history, other books and anything personal you want visitors to know. The two paragraphs above are drawn from Rachel’s public AICPA speaker profile."),
                             buttons(("Invite Rachel to speak ↗", "/speaking/", False), ("Read her published work", "/published-works/", True)),
                             ],

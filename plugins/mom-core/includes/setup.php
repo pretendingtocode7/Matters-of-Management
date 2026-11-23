@@ -192,9 +192,10 @@ function mom_run_setup(): void {
 				'post_type'    => 'mom_work',
 				'post_status'  => 'publish',
 				'post_title'   => 'Accounting For Times: Evolve or Dissolve',
-				'post_excerpt' => 'A book on change in the accounting profession, co-written with Dr. Jessica Leigh Levin.',
+				'post_excerpt' => MOM_BOOK_SUMMARY,
 				'meta_input'   => array(
-					'_mom_work_url' => 'https://evolveordissolve.work/',
+					'_mom_work_url'    => 'https://a.co/d/0ePGfGtR',
+					'_mom_work_source' => 'Co-written with Dr. Jessica Levin, DBA, CAE, CMP',
 				),
 			)
 		);
@@ -203,6 +204,40 @@ function mom_run_setup(): void {
 			$report[] = 'Added the book "Accounting For Times: Evolve or Dissolve" under Published works.';
 		}
 		$seeded['book-accounting-for-times'] = 1;
+	}
+
+	// Fuller book details: summary, co-author credit, Amazon link and cover. Only fields nobody has changed are touched.
+	if ( empty( $seeded['book-details'] ) ) {
+		$books = get_posts(
+			array(
+				'post_type'   => 'mom_work',
+				'post_status' => 'any',
+				'title'       => 'Accounting For Times: Evolve or Dissolve',
+				'numberposts' => 1,
+			)
+		);
+		if ( $books ) {
+			$book = $books[0];
+			if ( 'A book on change in the accounting profession, co-written with Dr. Jessica Leigh Levin.' === $book->post_excerpt ) {
+				wp_update_post(
+					array(
+						'ID'           => $book->ID,
+						'post_excerpt' => MOM_BOOK_SUMMARY,
+					)
+				);
+			}
+			if ( 'https://evolveordissolve.work/' === get_post_meta( $book->ID, '_mom_work_url', true ) ) {
+				update_post_meta( $book->ID, '_mom_work_url', 'https://a.co/d/0ePGfGtR' );
+			}
+			if ( '' === (string) get_post_meta( $book->ID, '_mom_work_source', true ) ) {
+				update_post_meta( $book->ID, '_mom_work_source', 'Co-written with Dr. Jessica Levin, DBA, CAE, CMP' );
+			}
+			if ( ! has_post_thumbnail( $book ) ) {
+				mom_attach_book_cover( $book->ID );
+			}
+			$report[] = 'Filled in the book summary, co-author, Amazon link and cover under Published works.';
+		}
+		$seeded['book-details'] = 1;
 	}
 
 	// The first copy of one starter article gave the book title loosely. Correct it if the article is untouched.
@@ -278,6 +313,37 @@ function mom_run_setup(): void {
 		),
 		false
 	);
+}
+
+const MOM_BOOK_SUMMARY = 'Charts the history of accounting and law firms and makes the case for what survival requires next, drawing on two doctoral studies and two decades in professional services. It covers the talent crisis, culture as infrastructure, transformational leadership, and independence and succession. Also available as an audiobook on Audible.';
+
+/**
+ * Fetch the book cover from the authors' own site and set it as the entry's image.
+ * If the download fails the entry simply has no cover; one can be added by hand.
+ *
+ * @param int $book_id Published-work post ID.
+ */
+function mom_attach_book_cover( int $book_id ): void {
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	// Never let a slow download hold up wp-admin for long.
+	$quick = static fn(): int => 15;
+	add_filter( 'http_request_timeout', $quick );
+
+	$cover_id = media_sideload_image(
+		'https://sevendegrees.co/wp-content/uploads/2024/07/Accounting-for-Times-Evolve-or-Dissolve-e1722528678179.jpg',
+		$book_id,
+		'Cover of Accounting For Times: Evolve or Dissolve',
+		'id'
+	);
+	remove_filter( 'http_request_timeout', $quick );
+
+	if ( $cover_id && ! is_wp_error( $cover_id ) ) {
+		set_post_thumbnail( $book_id, (int) $cover_id );
+		update_post_meta( (int) $cover_id, '_wp_attachment_image_alt', 'Cover of Accounting For Times: Evolve or Dissolve' );
+	}
 }
 
 /**
