@@ -43,8 +43,9 @@ Custom code is not covered by anyone else's security team. The checks above catc
 ### Releasing a new version
 
 1. Change the version number in three places to the same value: the header and `MOM_CORE_VERSION` in `plugins/mom-core/mom-core.php`, and the header of `themes/matters-of-management/style.css`.
-2. Commit, then tag and push: `git tag v1.0.1 && git push origin main --tags`.
-3. The Release workflow builds `mom-core.zip` and `matters-of-management.zip` and publishes them. Sites pick the update up within six hours, or at once from **Dashboard → Updates → Check again**.
+2. Commit and push to `main`.
+3. On GitHub, open **Actions → Release → Run workflow**. It builds `mom-core.zip` and `matters-of-management.zip` and publishes them as release `v<version>`. Pushing a tag such as `v1.0.1` does the same thing.
+4. Sites pick the update up within six hours, or at once from **Dashboard → Updates → Check again**.
 
 ### If this repository is private
 
