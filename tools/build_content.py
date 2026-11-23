@@ -14,7 +14,7 @@ import pathlib
 from html import escape
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "plugins" / "mom-core" / "content"
-WIDE = "72rem"
+WIDE = "70rem"
 
 
 def attrs(d):
@@ -82,10 +82,12 @@ def group(inner, c="", tag="div", full=False, width=None):
         a["align"] = "full"
     if c:
         a["className"] = c
-    layout = {"type": "constrained"}
-    if width:
-        layout["contentSize"] = width
-    a["layout"] = layout
+    # Sections centre their content in a column; inner groups just stack.
+    if full or width:
+        layout = {"type": "constrained"}
+        if width:
+            layout["contentSize"] = width
+        a["layout"] = layout
     return (
         f"<!-- wp:group{attrs(a)} -->\n"
         f'<{tag} class="{cls("wp-block-group", "alignfull" if full else "", c)}">{join(inner)}</{tag}>\n'
@@ -93,7 +95,7 @@ def group(inner, c="", tag="div", full=False, width=None):
     )
 
 
-COL = {"72rem": "mom-col-wide", "52rem": "mom-col-mid", "46rem": "mom-col-text"}
+COL = {"70rem": "mom-col-wide", "52rem": "mom-col-mid", "46rem": "mom-col-text"}
 
 
 def section(inner, c="", width=WIDE):
@@ -133,52 +135,83 @@ def latest_posts(n=3):
     return f"<!-- wp:latest-posts {json.dumps({'postsToShow': n, 'displayPostDate': True, 'className': 'mom-latest'}, separators=(',', ':'))} /-->"
 
 
-def page_hero(title, lede, kicker=""):
-    inner = [p(kicker, "mom-kicker") if kicker else "", h(title, 1), p(lede, "mom-lede")]
-    return group(inner, "mom-page-hero mom-col-wide", tag="section", full=True, width=WIDE)
+def gold(text):
+    return f'<mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-gold-color">{text}</mark>'
 
 
-def cta(title, text, button_text="Start a conversation", url="/contact/", band="mom-band-gold"):
-    return section([h(title), p(text, "mom-lede"), buttons((button_text, url, False))], band)
+def olive(text):
+    return f'<mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-olive-color">{text}</mark>'
+
+
+def eyebrow(text):
+    return p(text, "mom-eyebrow")
+
+
+def page_hero(title, lede, label=""):
+    card = group([eyebrow(label) if label else "", h(title, 1), p(lede, "mom-lede")], "mom-page-hero__card")
+    return group([card], "mom-page-hero mom-col-wide", tag="section", full=True, width=WIDE)
+
+
+def cta(line_one="Let’s talk about", line_two="what’s next.", text="A people challenge. A strategic initiative. A new stage of growth.<br>Start with what matters to your firm.", button_text="Start a conversation ↗", url="/contact/"):
+    return section(
+        [h(f"{line_one}<br>{olive(line_two)}"), p(text), buttons((button_text, url, False))],
+        "mom-cta",
+        width="46rem",
+    )
 
 
 # --------------------------------------------------------------------------
-# Services, grouped the way the positioning line groups them:
-# people, leadership, growth.
+# Services, in the four areas shown on the home page.
+# key: (name, icon, home-page blurb, services-page intro, [(title, anchor, text)])
 # --------------------------------------------------------------------------
 
 SERVICES = {
     "people": (
-        "People",
+        "People &amp; talent",
+        "people",
+        "Fractional HR, people strategy, and talent advisory aligned with your firm’s business goals.",
         "The day-to-day and long-range people work that keeps good professionals in the firm and doing their best work.",
         [
             ("Fractional HR", "fractional-hr", "Senior HR leadership for a set number of days each month. You get someone who knows professional-services firms running your people function, without adding a full-time executive."),
             ("People strategy", "people-strategy", "A plan for hiring, developing, rewarding and keeping people that follows from where the firm intends to go over the next three to five years."),
             ("HR and talent advisory", "hr-talent-advisory", "A sounding board for partners and HR leaders on the hard calls: a difficult exit, a compensation reset, a restructure, a role that keeps turning over."),
-            ("Cultural alignment", "cultural-alignment", "Finding the gaps between what the firm says it values and what people experience at their desks, then closing them. This matters most after a merger, a leadership change or fast growth."),
         ],
     ),
     "leadership": (
-        "Leadership",
+        "Leadership &amp; culture",
+        "compass",
+        "Coaching, leadership development, partner retreats, and cultural alignment.",
         "Building the judgment, habits and relationships that partners and rising leaders need to run a firm together.",
         [
             ("Leadership development and coaching", "leadership-development", "Programs for new managers through to managing partners, paired with one-to-one coaching so that what is learned in the room turns into changed behavior at work."),
             ("Partner retreats", "partner-retreats", "Retreats designed and facilitated around the decisions your partner group needs to make. Partners leave with agreements, owners and dates."),
-            ("Business development training", "business-development-training", "Practical training that helps technical professionals build relationships, spot opportunities and ask for the work in a way that fits who they are."),
+            ("Cultural alignment", "cultural-alignment", "Finding the gaps between what the firm says it values and what people experience at their desks, then closing them. This matters most after a merger, a leadership change or fast growth."),
         ],
     ),
     "growth": (
-        "Growth",
-        "Turning strategy into results by planning for the people side of every change the firm takes on.",
+        "Strategy &amp; growth",
+        "growth",
+        "Strategic planning, business development training, growth management, and value creation.",
+        "Setting direction and building the firm’s capacity to grow without outrunning its people.",
         [
-            ("AI strategy, integration and implementation", "ai-strategy", "AI planning that starts with people: which roles change, what skills are needed, how work is redesigned, and how to bring the team along so the tools get used."),
-            ("Change management and implementation", "change-management", "Structure and follow-through for new systems, new service lines, mergers and reorganizations, so the change holds after the launch meeting."),
-            ("Value creation", "value-creation", "Identifying where the firm can increase what it is worth to clients, to its people and to future owners, and building the capability to deliver it."),
-            ("Growth management", "growth-management", "Keeping capacity, leadership and culture in step with revenue, so that growth does not outrun the firm's ability to deliver."),
             ("Strategic planning", "strategic-planning", "A facilitated planning process that produces a short list of priorities, each with an owner, a timeline and the people plan it depends on."),
+            ("Business development training", "business-development-training", "Practical training that helps technical professionals build relationships, spot opportunities and ask for the work in a way that fits who they are."),
+            ("Growth management", "growth-management", "Keeping capacity, leadership and culture in step with revenue, so that growth does not outrun the firm’s ability to deliver."),
+            ("Value creation", "value-creation", "Identifying where the firm can increase what it is worth to clients, to its people and to future owners, and building the capability to deliver it."),
+        ],
+    ),
+    "change": (
+        "Change &amp; AI",
+        "spark",
+        "Practical implementation and AI integration that put people, roles, and adoption at the center.",
+        "Structure and follow-through for the changes a firm takes on, including the move to AI-supported work.",
+        [
+            ("Change management and implementation", "change-management", "Structure and follow-through for new systems, new service lines, mergers and reorganizations, so the change holds after the launch meeting."),
+            ("AI strategy, integration and implementation", "ai-strategy", "AI planning that starts with people: which roles change, what skills are needed, how work is redesigned, and how to bring the team along so the tools get used."),
         ],
     ),
 }
+ORDER = ("people", "leadership", "growth", "change")
 
 
 def home():
@@ -186,16 +219,14 @@ def home():
         [
             columns(
                 [
-                    [
-                        h("Your growth plan is only as strong as the people carrying it out.", 1),
-                        p("Matters of Management is a people, leadership and growth partner for professional-services firms, with deep roots in CPA firms. We connect business strategy to the people work it takes to deliver it.", "mom-lede"),
-                        buttons(("Start a conversation", "/contact/", False), ("See our services", "/services/", True)),
-                    ],
-                    [image("{{theme}}/assets/images/partnership.jpg", "Sculpture of two abstract figures, one gold and one charcoal, rising together with arms raised", "mom-leaf")],
+                    [group([eyebrow("People. Leadership. Growth."), h(f"Great firms grow through {gold('their people.')}", 1)], "mom-hero__card")],
+                    [image("{{theme}}/assets/images/partnership.jpg", "Sculpture of two abstract figures, one gold and one charcoal, rising together with arms raised", "mom-hero__image")],
                 ],
                 "mom-hero__cols",
-                ["58%", "42%"],
-            )
+                ["49%", "51%"],
+            ),
+            p("A people, leadership, and growth partner for professional-services firms. Built around the challenges of CPA firms. Focused on making progress happen.", "mom-lede"),
+            buttons(("Explore how we help ↗", "/services/", False)),
         ],
         "mom-hero mom-col-wide",
         tag="section",
@@ -203,102 +234,105 @@ def home():
         width=WIDE,
     )
 
-    pillar_cols = []
-    for key in ("people", "leadership", "growth"):
-        name, blurb, items = SERVICES[key]
-        pillar_cols.append(
-            [
-                h(name, 3),
-                p(blurb),
-                ul([f'<a href="/services/#{slug}">{title}</a>' for title, slug, _ in items], "mom-plain-list"),
-            ]
-        )
-    pillars = section(
+    plan = section(
         [
-            h("Three kinds of work, one partner"),
-            p("Most firms treat HR, leadership development and strategy as separate projects with separate advisors. We work across all three, because a strategy only succeeds when the right people are in place, well led and committed to it.", "mom-lede"),
-            columns(pillar_cols, "mom-pillars"),
-        ]
+            h("The business plan needs a people plan."),
+            p("Growth asks leaders to align, teams to adapt, and people practices to keep pace. We connect those pieces, from strategic direction to the everyday work of making change stick.", "mom-narrow"),
+        ],
+        "mom-section--tight mom-section--flush-top",
+    )
+
+    cards = []
+    for key in ORDER:
+        name, icon, blurb, _, items = SERVICES[key]
+        cards.append([group([h(f'<a href="/services/#{key}">{name}</a>', 3), p(blurb)], f"mom-card mom-icon mom-icon--{icon}")])
+    support = section(
+        [h("The support to move your firm forward."), columns(cards, "mom-cards")],
+        "mom-section--tight mom-section--flush-top",
     )
 
     audiences = section(
         [
-            group(
+            h("For firms built on expertise.", 3),
+            ul(
                 [
-                    p("Who we serve", "mom-kicker"),
-                    h("Built around how CPA firms work"),
-                    p("Partner structures, busy seasons, a tight talent pipeline and succession pressure shape every people decision in an accounting firm. We have spent years inside those realities, and the same experience carries to other partner-led firms.", "mom-lede"),
+                    '<a href="/who-we-serve/#cpa-firms">CPA &amp; accounting firms</a>',
+                    '<a href="/who-we-serve/#wealth-management">Wealth management &amp; RIAs</a>',
+                    '<a href="/who-we-serve/#law-firms">Law firms</a>',
+                    '<a href="/who-we-serve/#engineering-firms">Engineering firms</a>',
                 ],
-                "mom-audience-primary",
+                "mom-audience-row",
             ),
-            columns(
-                [
-                    [h("Wealth management and RIA firms", 3), p("Growing advisory teams that need structure, next-generation leaders and a plan for succession.")],
-                    [h("Law firms", 3), p("Partnerships working through talent retention, leadership transition and culture across practice groups.")],
-                    [h("Engineering firms", 3), p("Technical firms developing managers and rainmakers from a bench of strong individual contributors.")],
-                ],
-                "mom-audiences",
-            ),
-            buttons(("See who we serve", "/who-we-serve/", True)),
         ],
-        "mom-band-ink",
-    )
-
-    speaking = section(
-        [
-            columns(
-                [
-                    [
-                        h("Speaking"),
-                        p("Conference keynotes, association sessions and firm retreats on leadership, talent retention, culture and the people side of AI."),
-                        buttons(("Speaking topics and calendar", "/speaking/", True)),
-                    ],
-                    [shortcode('[mom_events show="upcoming" limit="3"]')],
-                ],
-                "mom-split",
-                ["38%", "62%"],
-            )
-        ]
-    )
-
-    assessment = section(
-        [
-            columns(
-                [
-                    [
-                        h("Is your firm ready for AI?"),
-                        p("The tools are the easy part. Our assessment looks at the people side: skills, roles, leadership and appetite for change, and shows you where to start."),
-                    ],
-                    [shortcode('[mom_assessment_link text="Take the AI assessment"]')],
-                ],
-                "mom-split",
-                ["62%", "38%"],
-            )
-        ],
-        "mom-band-mist mom-section--tight",
+        "mom-section--tight mom-section--flush-top",
     )
 
     insights = section(
         [
-            h("Insights"),
-            latest_posts(3),
-            buttons(("All insights", "/insights/", True)),
+            columns(
+                [
+                    [
+                        eyebrow("Insights &amp; published work"),
+                        h("A fresh perspective<br>on what’s next."),
+                        p("Perspectives on leadership, talent, culture, and growth, grounded in the realities of professional services.", "mom-lede"),
+                        latest_posts(3),
+                        buttons(("Read insights ↗", "/thought-leadership/", True), ("Published works", "/published-works/", True)),
+                    ],
+                    [group([], "mom-feature__mark mom-icon mom-icon--book")],
+                ],
+                "mom-feature",
+                ["70%", "30%"],
+            )
         ],
-        width="52rem",
+        "mom-ruled mom-section--flush-top",
     )
 
-    closing = cta(
-        "Tell us what your firm is working toward",
-        "A first conversation is about your goals and what is getting in the way. You will leave it with a clearer view of the people work ahead, whether or not we work together.",
+    duo = section(
+        [
+            columns(
+                [
+                    [
+                        group([], "mom-icon mom-icon--round mom-icon--people"),
+                        eyebrow("CPA People Leaders Collab"),
+                        h('<a href="/people-leaders-collab/">Better together.</a>'),
+                        p("A developing community for HR and people leaders to exchange perspectives, learn together, and work through the challenges unique to CPA firms."),
+                    ],
+                    [
+                        group([], "mom-icon mom-icon--round mom-icon--network"),
+                        eyebrow("Our partner network"),
+                        h('<a href="/partner-network/">Expertise that fits together.</a>'),
+                        p("Complementary fractional-service providers, connected around your firm’s priorities and a shared approach to growth."),
+                    ],
+                ],
+                "mom-duo",
+            )
+        ],
+        "mom-section--tight mom-section--flush-top",
     )
-    return join([hero, pillars, audiences, speaking, assessment, insights, closing])
+
+    ai = section(
+        [
+            group(
+                [
+                    eyebrow("Change &amp; AI readiness"),
+                    h("AI is a people decision, too."),
+                    p("Connect AI strategy with leadership alignment, changing roles, and new ways of working. Build readiness. Support adoption."),
+                    shortcode('[mom_assessment_link text="Take the AI assessment"]'),
+                ],
+                "mom-panel",
+            )
+        ],
+        "mom-section--tight",
+    )
+
+    return join([hero, plan, support, audiences, insights, duo, ai, cta()])
 
 
 def about():
     return join(
         [
             page_hero(
-                "People work, done by people who know firms",
+                "People work, done by people who know firms.",
                 "Matters of Management helps professional-services firms connect what the business wants to achieve with the people, leaders and culture needed to achieve it.",
                 "About",
             ),
@@ -306,12 +340,12 @@ def about():
                 [
                     h("Why we exist"),
                     p("Firm leaders are trained as accountants, lawyers, advisors and engineers. Few were trained to hire well, develop leaders, manage change or build a culture people want to stay in. Yet those are the things that decide whether a strategic plan succeeds."),
-                    p("We bring that missing discipline. Sometimes we act as a firm's fractional HR leader. Sometimes we coach its partners, facilitate its retreat or guide a major change. In every case the work starts from the firm's business goals and works back to the people decisions that support them."),
+                    p("We bring that missing discipline. Sometimes we act as a firm’s fractional HR leader. Sometimes we coach its partners, facilitate its retreat or guide a major change. In every case the work starts from the firm’s business goals and works back to the people decisions that support them."),
                     h("How we work"),
                     ul(
                         [
                             "<strong>Strategy first.</strong> Every engagement begins with what the firm is trying to achieve, then identifies the people work that goal depends on.",
-                            "<strong>Inside the firm, alongside its leaders.</strong> We work with partners, HR teams and rising leaders directly, in the flow of the firm's real decisions.",
+                            "<strong>Inside the firm, alongside its leaders.</strong> We work with partners, HR teams and rising leaders directly, in the flow of the firm’s real decisions.",
                             "<strong>Built to last after we leave.</strong> We transfer skills and set up routines so progress continues without us.",
                             "<strong>Candid.</strong> Partners hear what they need to hear, delivered with respect and a plan.",
                         ]
@@ -321,17 +355,22 @@ def about():
             ),
             section(
                 [
-                    p("Founder", "mom-kicker"),
-                    h("Rachel Anevski, MAOB, PHR, SHRM-CP"),
-                    p("Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms.", "mom-lede"),
-                    p("She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
-                    todo("Confirm or replace this bio. Add a headshot, career history, education, books and anything personal you want visitors to know. The two paragraphs above are drawn from Rachel's public AICPA speaker profile."),
-                    buttons(("Invite Rachel to speak", "/speaking/", False), ("Read her published work", "/published-works/", True)),
+                    group(
+                        [
+                            eyebrow("Founder"),
+                            h("Rachel Anevski, MAOB, PHR, SHRM-CP"),
+                            p("Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms.", "mom-lede"),
+                            p("She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
+                            todo("Confirm or replace this bio. Add a headshot, career history, education, books and anything personal you want visitors to know. The two paragraphs above are drawn from Rachel’s public AICPA speaker profile."),
+                            buttons(("Invite Rachel to speak ↗", "/speaking/", False), ("Read her published work", "/published-works/", True)),
+                        ],
+                        "mom-panel",
+                    )
                 ],
-                "mom-band-mist",
-                width="46rem",
+                "mom-section--flush-top",
+                width="52rem",
             ),
-            cta("See how we could work with your firm", "Start with a conversation about where the firm is headed and what is standing in the way."),
+            cta(),
         ]
     )
 
@@ -339,35 +378,46 @@ def about():
 def services():
     blocks = [
         page_hero(
-            "Services that connect strategy to people",
-            "Twelve services in three areas. Firms often start with one and add others as their needs change.",
+            "The support to move your firm forward.",
+            "Four areas of work that connect business strategy to the people work required to execute it. Firms often start with one and add others as their needs change.",
             "Services",
         )
     ]
     inner = []
-    for key in ("people", "leadership", "growth"):
-        name, blurb, items = SERVICES[key]
+    for key in ORDER:
+        name, icon, _, intro, items = SERVICES[key]
         svc = [group([h(title, 3, anchor=slug), p(text)], "mom-service") for title, slug, text in items]
-        inner.append(columns([[h(name), p(blurb)], svc], f"mom-service-group mom-service-group--{key}", ["34%", "66%"]))
+        inner.append(
+            columns(
+                [[group([h(name, anchor=key), p(intro)], f"mom-icon mom-icon--round mom-icon--{icon}")], [group(svc, "mom-service-list")]],
+                "mom-service-group",
+                ["34%", "66%"],
+            )
+        )
     blocks.append(section(inner))
     blocks.append(
         section(
             [
-                h("How an engagement starts"),
-                ul(
+                group(
                     [
-                        "<strong>A conversation.</strong> We talk through the firm's goals, its people and what has already been tried.",
-                        "<strong>A proposal.</strong> You receive a scope, a timeline and a fee in plain terms.",
-                        "<strong>The work.</strong> Engagements run as a monthly fractional arrangement, a defined project or a single facilitated session, depending on the need.",
-                    ]
-                ),
-                todo("Confirm how engagements are structured and priced (retainer, project, day rate) and adjust the three steps above."),
+                        eyebrow("Getting started"),
+                        h("How an engagement starts"),
+                        ul(
+                            [
+                                "<strong>A conversation.</strong> We talk through the firm’s goals, its people and what has already been tried.",
+                                "<strong>A proposal.</strong> You receive a scope, a timeline and a fee in plain terms.",
+                                "<strong>The work.</strong> Engagements run as a monthly fractional arrangement, a defined project or a single facilitated session, depending on the need.",
+                            ]
+                        ),
+                        todo("Confirm how engagements are structured and priced (retainer, project, day rate) and adjust the three steps above."),
+                    ],
+                    "mom-panel",
+                )
             ],
-            "mom-band-mist",
-            width="46rem",
+            "mom-section--flush-top",
         )
     )
-    blocks.append(cta("Not sure which service fits?", "Describe the situation and we will tell you where we would start."))
+    blocks.append(cta())
     return join(blocks)
 
 
@@ -375,7 +425,7 @@ def who_we_serve():
     return join(
         [
             page_hero(
-                "Partner-led firms where people are the product",
+                "For firms built on expertise.",
                 "Our deepest experience is in CPA firms. The same approach serves other professional-services firms that share their structure and their pressures.",
                 "Who we serve",
             ),
@@ -383,7 +433,7 @@ def who_we_serve():
                 [
                     columns(
                         [
-                            [h("CPA firms"), p("Our primary focus", "mom-kicker")],
+                            [eyebrow("Our primary focus"), h("CPA &amp; accounting firms", anchor="cpa-firms")],
                             [
                                 p("Accounting firms face a shrinking pipeline of graduates, retiring partners, private-equity interest, new advisory service lines and AI changing entry-level work, all at the same time. Each of those is a people question before it is anything else.", "mom-lede"),
                                 p("We work with firms from boutique practices to large regional firms on the issues that come up most:"),
@@ -391,14 +441,14 @@ def who_we_serve():
                                     [
                                         "Keeping managers and senior managers who are weighing whether partnership is worth it",
                                         "Preparing the next generation of partners and planning leadership succession",
-                                        "Building an HR function that can keep up with the firm's growth",
+                                        "Building an HR function that can keep up with the firm’s growth",
                                         "Integrating people and culture after a merger or acquisition",
                                         "Helping partners lead change, including the move to AI-supported work",
                                     ]
                                 ),
                             ],
                         ],
-                        "mom-service-group",
+                        "mom-split",
                         ["34%", "66%"],
                     )
                 ]
@@ -408,23 +458,28 @@ def who_we_serve():
                     h("Other firms we work with"),
                     columns(
                         [
-                            [h("Wealth management and RIA firms", 3), p("Advisory firms that have grown from a founder and a few advisors into a real organization, and now need roles, career paths, leadership depth and a succession plan clients can trust.")],
-                            [h("Law firms", 3), p("Partnerships dealing with associate retention, lateral integration, leadership transition and the cultural differences between practice groups and offices.")],
-                            [h("Engineering firms", 3), p("Technical firms that promote their best engineers into management and need those new leaders to coach, delegate, develop business and plan ahead.")],
+                            [h("Wealth management &amp; RIAs", 3, anchor="wealth-management"), p("Advisory firms that have grown from a founder and a few advisors into a real organization, and now need roles, career paths, leadership depth and a succession plan clients can trust.")],
+                            [h("Law firms", 3, anchor="law-firms"), p("Partnerships dealing with associate retention, lateral integration, leadership transition and the cultural differences between practice groups and offices.")],
+                            [h("Engineering firms", 3, anchor="engineering-firms"), p("Technical firms that promote their best engineers into management and need those new leaders to coach, delegate, develop business and plan ahead.")],
                         ],
-                        "mom-audiences",
+                        "mom-tiles",
                     ),
                 ],
-                "mom-band-ink",
+                "mom-ruled mom-section--flush-top",
             ),
             section(
                 [
-                    h("What these firms have in common"),
-                    p("Ownership sits with partners who also serve clients. Expertise walks out of the door every evening. Leaders are promoted for technical skill. Growth depends on developing people faster than the market can supply them. If that describes your firm, our work will fit."),
+                    group(
+                        [
+                            h("What these firms have in common"),
+                            p("Ownership sits with partners who also serve clients. Expertise walks out of the door every evening. Leaders are promoted for technical skill. Growth depends on developing people faster than the market can supply them. If that describes your firm, our work will fit."),
+                        ],
+                        "mom-panel",
+                    )
                 ],
-                width="46rem",
+                "mom-section--flush-top",
             ),
-            cta("Talk to us about your firm", "Tell us the size of the firm, where it is headed and what is keeping you up at night."),
+            cta(),
         ]
     )
 
@@ -433,36 +488,38 @@ def speaking():
     return join(
         [
             page_hero(
-                "Speaking",
+                "Events &amp; speaking",
                 "Keynotes, conference sessions and firm retreats that give leaders something they can use the following Monday.",
-            ),
-            section(
-                [
-                    h("Topics"),
-                    ul(
-                        [
-                            "<strong>Transformational leadership and talent retention.</strong> What leaders do that makes good people stay.",
-                            "<strong>Developing the next generation of firm leaders.</strong> Building partner-ready professionals on purpose.",
-                            "<strong>Fractional HR for CPA firms.</strong> When it makes sense, what it costs and what to expect.",
-                            "<strong>Firm culture and engagement.</strong> Closing the gap between stated values and daily experience.",
-                            "<strong>The people side of AI.</strong> Preparing roles, skills and leaders for AI-supported work.",
-                        ]
-                    ),
-                    todo("Confirm this topic list. The first four come from Rachel's public speaker profile and the fifth from the services list. Add session formats and lengths if you offer set options."),
-                ],
-                width="46rem",
+                "Events",
             ),
             section(
                 [h("Upcoming engagements"), shortcode("[mom_events]")],
-                "mom-band-mist",
                 width="52rem",
             ),
-            cta(
-                "Invite us to speak",
-                "Send the date, audience and theme, and we will reply with topic ideas and availability.",
-                "Request a speaker",
-                band="mom-band-ink",
+            section(
+                [
+                    group(
+                        [
+                            eyebrow("Topics"),
+                            h("What we speak about"),
+                            ul(
+                                [
+                                    "<strong>Transformational leadership and talent retention.</strong> What leaders do that makes good people stay.",
+                                    "<strong>Developing the next generation of firm leaders.</strong> Building partner-ready professionals on purpose.",
+                                    "<strong>Fractional HR for CPA firms.</strong> When it makes sense, what it costs and what to expect.",
+                                    "<strong>Firm culture and engagement.</strong> Closing the gap between stated values and daily experience.",
+                                    "<strong>The people side of AI.</strong> Preparing roles, skills and leaders for AI-supported work.",
+                                ]
+                            ),
+                            todo("Confirm this topic list. The first four come from Rachel’s public speaker profile and the fifth from the services list. Add session formats and lengths if you offer set options."),
+                        ],
+                        "mom-panel",
+                    )
+                ],
+                "mom-section--flush-top",
+                width="52rem",
             ),
+            cta("Invite us", "to speak.", "Send the date, audience and theme, and we will reply with topic ideas and availability.", "Request a speaker ↗"),
         ]
     )
 
@@ -471,8 +528,9 @@ def thought_leadership():
     return join(
         [
             page_hero(
-                "Thought leadership",
-                "Articles, books and features on leading people in professional-services firms.",
+                "A fresh perspective on what’s next.",
+                "Perspectives on leadership, talent, culture, and growth, grounded in the realities of professional services.",
+                "Insights &amp; published work",
             ),
             section(
                 [
@@ -482,12 +540,18 @@ def thought_leadership():
                                 h("Insights"),
                                 p("Short, practical articles on people, leadership and growth."),
                                 latest_posts(4),
-                                buttons(("All insights", "/insights/", True)),
+                                buttons(("All insights ↗", "/insights/", True)),
                             ],
                             [
-                                h("Published works"),
-                                p("Books, authored articles and features in industry publications, including the IPA HR report."),
-                                buttons(("See published works", "/published-works/", True)),
+                                group(
+                                    [
+                                        eyebrow("Published works"),
+                                        h("Books, articles and features", 3),
+                                        p("Including Rachel’s contribution to the IPA HR report."),
+                                        buttons(("See published works ↗", "/published-works/", False)),
+                                    ],
+                                    "mom-panel",
+                                ),
                                 todo('"Insights" is a working name for the articles section. To rename it, change the page title under Pages and the menu labels in Appearance → Editor.'),
                             ],
                         ],
@@ -506,7 +570,7 @@ def published_works():
             page_hero(
                 "Published works",
                 "Books, authored articles and features in industry publications.",
-                "Thought leadership",
+                "Insights &amp; published work",
             ),
             section(
                 [
@@ -523,9 +587,9 @@ def collab():
     return join(
         [
             page_hero(
-                "CPA HR People Leaders Collab",
-                "A peer group for the people who lead HR and talent in CPA firms.",
-                "Community",
+                "Better together.",
+                "A developing community for HR and people leaders to exchange perspectives, learn together, and work through the challenges unique to CPA firms.",
+                "CPA People Leaders Collab",
             ),
             section(
                 [
@@ -547,7 +611,7 @@ def collab():
                 ],
                 width="46rem",
             ),
-            cta("Ask about joining", "Tell us about your role and your firm, and we will send details on the next group.", "Express interest"),
+            cta("Ask about", "joining.", "Tell us about your role and your firm, and we will send details on the next group.", "Express interest ↗"),
         ]
     )
 
@@ -556,9 +620,9 @@ def partner_network():
     return join(
         [
             page_hero(
-                "Partner network",
-                "Trusted fractional-service providers we introduce to clients when a need falls outside our own work.",
-                "Community",
+                "Expertise that fits together.",
+                "Complementary fractional-service providers, connected around your firm’s priorities and a shared approach to growth.",
+                "Our partner network",
             ),
             section(
                 [
@@ -567,12 +631,7 @@ def partner_network():
                     todo("Add each provider under Partner network in the WordPress menu: name, specialty, short description, website and logo."),
                 ]
             ),
-            cta(
-                "Work with professional-services firms too?",
-                "If you provide fractional services to firms and share our approach, we would like to hear from you.",
-                "Get in touch",
-                band="mom-band-mist",
-            ),
+            cta("Work with firms", "like ours do?", "If you provide fractional services to professional-services firms and share our approach, we would like to hear from you.", "Get in touch ↗"),
         ]
     )
 
@@ -581,12 +640,13 @@ def ai_assessment():
     return join(
         [
             page_hero(
-                "AI readiness assessment",
-                "Find out how prepared your people, leaders and culture are for AI-supported work.",
+                "AI is a people decision, too.",
+                "Connect AI strategy with leadership alignment, changing roles, and new ways of working. Build readiness. Support adoption.",
+                "Change &amp; AI readiness",
             ),
             section(
                 [
-                    h("What it looks at"),
+                    h("What the assessment looks at"),
                     p("Most AI assessments score technology and data. Ours looks at the things that decide whether a firm gets value from the tools it buys:"),
                     ul(
                         [
@@ -597,11 +657,11 @@ def ai_assessment():
                         ]
                     ),
                     shortcode('[mom_assessment_link text="Start the assessment"]'),
-                    todo("Paste the assessment tool's address in Settings → Matters of Management and the button above will link to it. Confirm the four areas match what the tool measures, and say how long it takes and what the result looks like."),
+                    todo("Paste the assessment tool’s address in Settings → Matters of Management and the button above will link to it. Confirm the four areas match what the tool measures, and say how long it takes and what the result looks like."),
                 ],
                 width="46rem",
             ),
-            cta("Prefer to talk it through?", "We can walk your leadership team through the same questions in a working session."),
+            cta(),
         ]
     )
 
@@ -610,9 +670,9 @@ def contact():
     return join(
         [
             page_hero(
-                "Start a conversation",
-                "Tell us a little about your firm and what you are working on. We will reply personally.",
-                "Contact",
+                "Let’s talk about what’s next.",
+                "A people challenge. A strategic initiative. A new stage of growth. Start with what matters to your firm.",
+                "Let’s talk",
             ),
             section(
                 [
@@ -620,17 +680,21 @@ def contact():
                         [
                             [h("Send a message"), shortcode("[mom_contact_form]")],
                             [
-                                h("Other ways to connect"),
-                                shortcode("[mom_contact_details]"),
-                                ul(
+                                group(
                                     [
-                                        '<a href="/speaking/">Invite us to speak</a>',
-                                        '<a href="/people-leaders-collab/">Ask about the People Leaders Collab</a>',
-                                        '<a href="/ai-assessment/">Take the AI assessment</a>',
+                                        eyebrow("Other ways to connect"),
+                                        shortcode("[mom_contact_details]"),
+                                        ul(
+                                            [
+                                                '<a href="/speaking/">Invite us to speak</a>',
+                                                '<a href="/people-leaders-collab/">Ask about the People Leaders Collab</a>',
+                                                '<a href="/ai-assessment/">Take the AI assessment</a>',
+                                            ],
+                                            "mom-plain-list",
+                                        ),
                                     ],
-                                    "mom-plain-list",
-                                ),
-                                todo("Add the public email address, phone number and LinkedIn link in Settings → Matters of Management. They appear here and in the footer."),
+                                    "mom-panel",
+                                )
                             ],
                         ],
                         "mom-split",

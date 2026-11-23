@@ -41,15 +41,17 @@ function mom_run_setup(): void {
 	$theme_path = wp_make_link_relative( get_theme_root_uri( 'matters-of-management' ) . '/matters-of-management' );
 
 	foreach ( mom_seed_pages() as $slug => $page ) {
-		$existing = get_page_by_path( $slug, OBJECT, 'page' );
-		if ( $existing ) {
-			$report[] = sprintf( 'Kept existing page "%s" (/%s/).', $existing->post_title, $slug );
-			continue;
-		}
-
 		$file    = MOM_CORE_DIR . 'content/' . $slug . '.html';
 		$content = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled file.
 		$content = str_replace( '{{theme}}', $theme_path, $content );
+
+		$existing = get_page_by_path( $slug, OBJECT, 'page' );
+		if ( $existing ) {
+			$report[] = mom_refresh_seeded_page( $existing, $content )
+				? sprintf( 'Updated "%s" (/%s/) to the current starter content. It had not been edited.', $existing->post_title, $slug )
+				: sprintf( 'Kept existing page "%s" (/%s/).', $existing->post_title, $slug );
+			continue;
+		}
 
 		$page_id = wp_insert_post(
 			array(
@@ -66,9 +68,12 @@ function mom_run_setup(): void {
 			true
 		);
 
-		$report[] = is_wp_error( $page_id )
-			? sprintf( 'Could not create "%s": %s', $page['title'], $page_id->get_error_message() )
-			: sprintf( 'Created page "%s" (/%s/).', $page['title'], $slug );
+		if ( is_wp_error( $page_id ) ) {
+			$report[] = sprintf( 'Could not create "%s": %s', $page['title'], $page_id->get_error_message() );
+			continue;
+		}
+		update_post_meta( $page_id, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page_id ) ) );
+		$report[] = sprintf( 'Created page "%s" (/%s/).', $page['title'], $slug );
 	}
 
 	// Home page and Insights page, unless a static front page is already chosen.
@@ -109,6 +114,19 @@ function mom_run_setup(): void {
 		}
 	}
 
+	// Contact details shown in the footer, until the owner sets their own.
+	if ( false === get_option( 'mom_settings' ) ) {
+		update_option(
+			'mom_settings',
+			array(
+				'address'      => 'Wayne, NJ 07470',
+				'phone'        => '201-446-1236',
+				'public_email' => 'info@mattersofmanagement.com',
+			)
+		);
+		$report[] = 'Filled in the location, phone and public email under Settings.';
+	}
+
 	foreach ( array( 'Books', 'Articles', 'Features and interviews', 'Reports' ) as $type ) {
 		if ( ! term_exists( $type, 'mom_work_type' ) ) {
 			wp_insert_term( $type, 'mom_work_type' );
@@ -124,6 +142,58 @@ function mom_run_setup(): void {
 		false
 	);
 }
+
+/**
+ * Replace a starter page with newer starter content, but only if nobody has edited it.
+ *
+ * A page counts as untouched when its content still matches what setup last
+ * wrote (or, for pages made by version 1.0.0, when it has never been saved since).
+ *
+ * @param WP_Post $page    Existing page.
+ * @param string  $content New starter content.
+ * @return bool Whether the page was updated.
+ */
+function mom_refresh_seeded_page( WP_Post $page, string $content ): bool {
+	$seeded = (string) get_post_meta( $page->ID, '_mom_seeded', true );
+	if ( '' === $seeded || MOM_CORE_VERSION === $seeded || '' === trim( $content ) ) {
+		return false;
+	}
+
+	$hash      = (string) get_post_meta( $page->ID, '_mom_seed_hash', true );
+	$untouched = '' !== $hash
+		? md5( $page->post_content ) === $hash
+		: $page->post_date_gmt === $page->post_modified_gmt;
+	if ( ! $untouched ) {
+		return false;
+	}
+
+	$result = wp_update_post(
+		array(
+			'ID'           => $page->ID,
+			'post_content' => wp_slash( $content ),
+		),
+		true
+	);
+	if ( is_wp_error( $result ) ) {
+		return false;
+	}
+
+	update_post_meta( $page->ID, '_mom_seeded', MOM_CORE_VERSION );
+	update_post_meta( $page->ID, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page->ID ) ) );
+	return true;
+}
+
+// After the plugin files are updated, bring untouched starter pages up to date.
+add_action(
+	'admin_init',
+	static function (): void {
+		if ( MOM_CORE_VERSION === get_option( 'mom_core_version' ) || ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+			return;
+		}
+		update_option( 'mom_core_version', MOM_CORE_VERSION );
+		mom_run_setup();
+	}
+);
 
 /**
  * Print the last setup report on the settings screen.

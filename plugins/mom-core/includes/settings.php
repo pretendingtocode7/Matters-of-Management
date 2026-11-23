@@ -24,6 +24,11 @@ function mom_setting_fields(): array {
 			'type'  => 'email',
 			'help'  => 'Shown on the Contact page and in the footer. Leave empty to show none.',
 		),
+		'address'        => array(
+			'label' => 'Location',
+			'type'  => 'text',
+			'help'  => 'Town and state shown in the footer, for example "Wayne, NJ 07470".',
+		),
 		'phone'          => array(
 			'label' => 'Phone',
 			'type'  => 'text',

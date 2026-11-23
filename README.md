@@ -58,4 +58,4 @@ Never commit the token. If the repository is renamed or moved, also set `define(
 
 ## Third-party assets
 
-Outfit and Source Serif 4 are licensed under the SIL Open Font License 1.1.
+Inter is licensed under the SIL Open Font License 1.1.

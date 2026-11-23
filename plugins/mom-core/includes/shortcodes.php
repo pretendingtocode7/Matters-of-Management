@@ -284,20 +284,24 @@ add_shortcode(
 add_shortcode(
 	'mom_contact_details',
 	static function (): string {
+		$address  = mom_setting( 'address' );
 		$email    = mom_setting( 'public_email' );
 		$phone    = mom_setting( 'phone' );
 		$linkedin = mom_setting( 'linkedin_url' );
 		$items    = array();
 
-		if ( $email ) {
-			$safe    = antispambot( $email );
-			$items[] = '<li><span class="mom-contact__label">Email</span> <a href="' . esc_url( 'mailto:' . $safe ) . '">' . esc_html( $safe ) . '</a></li>';
+		if ( $address ) {
+			$items[] = '<li>' . esc_html( $address ) . '</li>';
 		}
 		if ( $phone ) {
-			$items[] = '<li><span class="mom-contact__label">Phone</span> <a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>';
+			$items[] = '<li><span class="mom-contact__label">T:</span> <a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>';
+		}
+		if ( $email ) {
+			$safe    = antispambot( $email );
+			$items[] = '<li><span class="mom-contact__label">E:</span> <a href="' . esc_url( 'mailto:' . $safe ) . '">' . esc_html( $safe ) . '</a></li>';
 		}
 		if ( $linkedin ) {
-			$items[] = '<li><span class="mom-contact__label">LinkedIn</span> <a href="' . esc_url( $linkedin ) . '" rel="noopener">Connect on LinkedIn</a></li>';
+			$items[] = '<li><a href="' . esc_url( $linkedin ) . '" rel="noopener">Connect on LinkedIn</a></li>';
 		}
 
 		return $items ? '<ul class="mom-contact-details">' . implode( '', $items ) . '</ul>' : '';
