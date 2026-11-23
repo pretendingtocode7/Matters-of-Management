@@ -196,6 +196,7 @@ function mom_run_setup(): void {
 				'meta_input'   => array(
 					'_mom_work_url'    => 'https://a.co/d/0ePGfGtR',
 					'_mom_work_source' => 'Co-written with Dr. Jessica Levin, DBA, CAE, CMP',
+					'_mom_work_year'   => '2024',
 				),
 			)
 		);
@@ -238,6 +239,22 @@ function mom_run_setup(): void {
 			$report[] = 'Filled in the book summary, co-author, Amazon link and cover under Published works.';
 		}
 		$seeded['book-details'] = 1;
+	}
+
+	if ( empty( $seeded['book-year'] ) ) {
+		$books = get_posts(
+			array(
+				'post_type'   => 'mom_work',
+				'post_status' => 'any',
+				'title'       => 'Accounting For Times: Evolve or Dissolve',
+				'numberposts' => 1,
+			)
+		);
+		if ( $books && '' === (string) get_post_meta( $books[0]->ID, '_mom_work_year', true ) ) {
+			update_post_meta( $books[0]->ID, '_mom_work_year', '2024' );
+			$report[] = 'Set the book\'s publication year to 2024.';
+		}
+		$seeded['book-year'] = 1;
 	}
 
 	// The first copy of one starter article gave the book title loosely. Correct it if the article is untouched.
