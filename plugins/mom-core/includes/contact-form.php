@@ -1,6 +1,6 @@
 <?php
 /**
- * Contact form: [mom_contact_form].
+ * Contact form: [mom_contact_form]. Collab sign-up form: [mom_signup_form].
  *
  * Messages are emailed and never stored in the database. Spam is limited with
  * a hidden field, a signed time stamp and a per-visitor hourly limit, so no
@@ -79,6 +79,64 @@ add_shortcode(
 	}
 );
 
+add_shortcode(
+	'mom_signup_form',
+	static function (): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only status flag.
+		$status   = isset( $_GET['mom_contact'] ) ? sanitize_key( wp_unslash( $_GET['mom_contact'] ) ) : '';
+		$messages = array(
+			'sent'    => array( 'success', 'Thank you. You are on the list, and we will email your registration details.' ),
+			'invalid' => array( 'error', 'Please add your name, a valid email address and your firm, then send again.' ),
+			'limit'   => array( 'error', 'Several sign-ups have been sent from this connection in the last hour. Please try again later.' ),
+			'failed'  => array( 'error', 'Your sign-up could not be sent. Please try again in a few minutes.' ),
+		);
+
+		$out = '<div class="mom-contact-form" id="sign-up">';
+		if ( isset( $messages[ $status ] ) ) {
+			$out .= sprintf( '<p class="mom-form-notice mom-form-notice--%s" role="status">%s</p>', esc_attr( $messages[ $status ][0] ), esc_html( $messages[ $status ][1] ) );
+			if ( 'sent' === $status ) {
+				return $out . '</div>';
+			}
+		}
+
+		$out .= '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		$out .= '<input type="hidden" name="action" value="mom_contact" />';
+		$out .= '<input type="hidden" name="mom_form" value="signup" />';
+		$out .= '<input type="hidden" name="mom_token" value="' . esc_attr( mom_contact_token() ) . '" />';
+
+		$sessions = mom_get_events( 'upcoming', -1, 'collab' );
+		if ( $sessions ) {
+			$out .= '<p class="mom-field"><label for="mom-session">Session</label><select id="mom-session" name="mom_session">';
+			foreach ( $sessions as $session ) {
+				$out .= sprintf( '<option value="%d">%s</option>', $session->ID, esc_html( mom_session_label( $session ) ) );
+			}
+			$out .= '<option value="0">Keep me posted on future sessions</option></select></p>';
+		}
+
+		$out .= '<p class="mom-field"><label for="mom-name">Name</label><input type="text" id="mom-name" name="mom_name" required maxlength="100" autocomplete="name" /></p>';
+		$out .= '<p class="mom-field"><label for="mom-email">Work email</label><input type="email" id="mom-email" name="mom_email" required maxlength="150" autocomplete="email" /></p>';
+		$out .= '<p class="mom-field"><label for="mom-firm">Firm</label><input type="text" id="mom-firm" name="mom_firm" required maxlength="150" autocomplete="organization" /></p>';
+		$out .= '<p class="mom-field"><label for="mom-role">Your role <span class="mom-optional">(optional)</span></label><input type="text" id="mom-role" name="mom_role" maxlength="150" autocomplete="organization-title" /></p>';
+		$out .= '<p class="mom-field-extra" aria-hidden="true"><label for="mom-website">Leave this field empty</label><input type="text" id="mom-website" name="mom_website" tabindex="-1" autocomplete="off" /></p>';
+		$out .= '<p class="mom-field"><button type="submit" class="wp-block-button__link wp-element-button">Sign up</button></p>';
+		$out .= '</form></div>';
+
+		return $out;
+	}
+);
+
+/**
+ * "December 1, 2026, 1:00 pm ET: Session title" for the sign-up form and the email.
+ *
+ * @param WP_Post $session Collab session.
+ */
+function mom_session_label( WP_Post $session ): string {
+	$date  = (string) get_post_meta( $session->ID, '_mom_event_date', true );
+	$time  = (string) get_post_meta( $session->ID, '_mom_event_time', true );
+	$parts = array_filter( array( $date ? wp_date( 'F j, Y', strtotime( $date . ' 12:00:00' ) ) : '', $time ) );
+	return implode( ', ', $parts ) . ': ' . get_the_title( $session );
+}
+
 /**
  * Read one posted text field.
  *
@@ -103,8 +161,11 @@ function mom_contact_field( string $key, int $max, bool $textarea = false ): str
 function mom_handle_contact(): void {
 	$back = wp_get_referer();
 	$back = $back ? $back : home_url( '/contact/' );
-	$done = static function ( string $status ) use ( $back ): void {
-		wp_safe_redirect( add_query_arg( 'mom_contact', $status, remove_query_arg( 'mom_contact', $back ) ) . '#contact-form' );
+
+	$is_signup = 'signup' === mom_contact_field( 'mom_form', 20 );
+	$anchor    = $is_signup ? '#sign-up' : '#contact-form';
+	$done      = static function ( string $status ) use ( $back, $anchor ): void {
+		wp_safe_redirect( add_query_arg( 'mom_contact', $status, remove_query_arg( 'mom_contact', $back ) ) . $anchor );
 		exit;
 	};
 
@@ -120,8 +181,21 @@ function mom_handle_contact(): void {
 	$firm    = mom_contact_field( 'mom_firm', 150 );
 	$message = mom_contact_field( 'mom_message', 5000, true );
 
-	if ( '' === $name || '' === $message || ! is_email( $email ) ) {
+	$missing = $is_signup ? '' === $firm : '' === $message;
+	if ( '' === $name || $missing || ! is_email( $email ) ) {
 		$done( 'invalid' );
+	}
+
+	// Sign-ups name a session. Only a published Collab session is accepted; anything else means "future sessions".
+	$role    = '';
+	$session = 'Future sessions';
+	if ( $is_signup ) {
+		$role       = mom_contact_field( 'mom_role', 150 );
+		$session_id = absint( mom_contact_field( 'mom_session', 20 ) );
+		$post       = $session_id ? get_post( $session_id ) : null;
+		if ( $post && 'mom_event' === $post->post_type && 'publish' === $post->post_status && 'collab' === get_post_meta( $post->ID, '_mom_event_kind', true ) ) {
+			$session = mom_session_label( $post );
+		}
 	}
 
 	// Per-visitor limit. Only a hash of the address is kept, and only for an hour.
@@ -138,8 +212,13 @@ function mom_handle_contact(): void {
 
 	// Names go into mail headers, so strip anything that could start a new header.
 	$header_name = trim( preg_replace( '/[^\p{L}\p{N} .\'-]/u', '', $name ) );
-	$subject     = sprintf( 'Website enquiry from %s', $header_name ? $header_name : 'a visitor' );
-	$body        = "Name: {$name}\nEmail: {$email}\n" . ( $firm ? "Firm: {$firm}\n" : '' ) . "\n{$message}\n\n--\nSent from the contact form at " . home_url( '/' );
+	if ( $is_signup ) {
+		$subject = sprintf( 'People Leaders Collab sign-up from %s', $header_name ? $header_name : 'a visitor' );
+		$body    = "Session: {$session}\nName: {$name}\nEmail: {$email}\nFirm: {$firm}\n" . ( $role ? "Role: {$role}\n" : '' ) . "\n--\nSent from the sign-up form at " . home_url( '/people-leaders-collab/' );
+	} else {
+		$subject = sprintf( 'Website enquiry from %s', $header_name ? $header_name : 'a visitor' );
+		$body    = "Name: {$name}\nEmail: {$email}\n" . ( $firm ? "Firm: {$firm}\n" : '' ) . "\n{$message}\n\n--\nSent from the contact form at " . home_url( '/' );
+	}
 	$headers     = array( sprintf( 'Reply-To: %s <%s>', $header_name ? $header_name : 'Website visitor', $email ) );
 
 	$done( wp_mail( $to, $subject, $body, $headers ) ? 'sent' : 'failed' );

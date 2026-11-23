@@ -92,7 +92,7 @@ add_action( 'init', 'mom_register_post_types' );
 /**
  * Field definitions used by the meta boxes and the front-end lists.
  *
- * @return array<string, array<string, array{label:string,type:string,help:string,sanitize:callable}>>
+ * @return array<string, array<string, array{label:string,type:string,help:string,sanitize:callable,options?:array<string,string>}>>
  */
 function mom_meta_fields(): array {
 	return array(
@@ -108,6 +108,22 @@ function mom_meta_fields(): array {
 				'type'     => 'date',
 				'help'     => '',
 				'sanitize' => 'mom_sanitize_date',
+			),
+			'_mom_event_time'     => array(
+				'label'    => 'Time',
+				'type'     => 'text',
+				'help'     => 'For example "1:00 pm ET". Optional.',
+				'sanitize' => 'sanitize_text_field',
+			),
+			'_mom_event_kind'     => array(
+				'label'    => 'Type of event',
+				'type'     => 'select',
+				'options'  => array(
+					''       => 'Speaking engagement',
+					'collab' => 'People Leaders Collab session',
+				),
+				'help'     => 'Collab sessions are listed on the People Leaders Collab page with a sign-up link. Everything is listed on the Events page.',
+				'sanitize' => 'mom_sanitize_event_kind',
 			),
 			'_mom_event_session'  => array(
 				'label'    => 'Session or talk title',
@@ -174,6 +190,15 @@ function mom_sanitize_date( $value ): string {
 	$value = is_string( $value ) ? trim( $value ) : '';
 	$date  = DateTimeImmutable::createFromFormat( '!Y-m-d', $value );
 	return ( $date && $date->format( 'Y-m-d' ) === $value ) ? $value : '';
+}
+
+/**
+ * Accept only known event types.
+ *
+ * @param mixed $value Raw value.
+ */
+function mom_sanitize_event_kind( $value ): string {
+	return 'collab' === $value ? 'collab' : '';
 }
 
 /**

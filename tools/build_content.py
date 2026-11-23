@@ -195,7 +195,7 @@ SERVICES = {
         "Setting direction and building the firm’s capacity to grow without outrunning its people.",
         [
             ("Strategic planning", "strategic-planning", "A facilitated planning process that produces a short list of priorities, each with an owner, a timeline and the people plan it depends on."),
-            ("Business development training", "business-development-training", "Practical training that helps technical professionals build relationships, spot opportunities and ask for the work in a way that fits who they are."),
+            ("Business development training", "business-development-training", "Training in business development, cross-selling and negotiation, built around real client conversations tied to revenue goals. Technically strong professionals practice asking what is changing in a client’s business, introducing a colleague without a sales pitch, and following up when no deadline gives them a reason to call."),
             ("Growth management", "growth-management", "Keeping capacity, leadership and culture in step with revenue, so that growth does not outrun the firm’s ability to deliver."),
             ("Value creation", "value-creation", "Identifying where the firm can increase what it is worth to clients, to its people and to future owners, and building the capability to deliver it."),
         ],
@@ -309,7 +309,7 @@ def home():
                     [image("{{theme}}/assets/images/rachel-anevski.jpg", "Rachel Anevski, founder and CEO of Matters of Management", "mom-portrait")],
                     [
                         eyebrow("Meet the founder"),
-                        h("Rachel Anevski"),
+                        h("Dr. Rachel Anevski"),
                         p("Rachel has spent more than 20 years helping CPA firms hire, develop and keep the people their plans depend on. She founded Matters of Management to give firm leaders a partner who understands both the business and the people side of growth.", "mom-lede"),
                         buttons(("About Rachel \u2197", "/about/", False), ("Invite Rachel to speak", "/speaking/", True)),
                     ],
@@ -406,9 +406,9 @@ def about():
                             [image("{{theme}}/assets/images/rachel-anevski.jpg", "Rachel Anevski, founder and CEO of Matters of Management", "mom-portrait")],
                             [
                             eyebrow("Founder"),
-                            h("Rachel Anevski, MAOB, PHR, SHRM-CP"),
-                            p("Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms.", "mom-lede"),
-                            p("She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
+                            h("Dr. Rachel Anevski, PHR, SHRM-CP"),
+                            p("Dr. Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms.", "mom-lede"),
+                            p("She holds a doctorate in business with a concentration in organizational leadership. She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
                             todo("Confirm or replace this bio. Add career history, education, books and anything personal you want visitors to know. The two paragraphs above are drawn from Rachel’s public AICPA speaker profile."),
                             buttons(("Invite Rachel to speak ↗", "/speaking/", False), ("Read her published work", "/published-works/", True)),
                             ],
@@ -541,7 +541,7 @@ def speaking():
                 "Events",
             ),
             section(
-                [h("Upcoming engagements"), shortcode("[mom_events]")],
+                [h("Upcoming events"), shortcode("[mom_events]")],
                 width="52rem",
             ),
             section(
@@ -640,25 +640,42 @@ def collab():
             ),
             section(
                 [
+                    columns(
+                        [
+                            [
+                                h("Upcoming sessions"),
+                                p("Sessions are free and virtual. Sign up and we will send your registration."),
+                                shortcode('[mom_events kind="collab"]'),
+                            ],
+                            [
+                                group(
+                                    [
+                                        eyebrow("Sign up"),
+                                        h("Save your seat", 3),
+                                        shortcode("[mom_signup_form]"),
+                                    ],
+                                    "mom-panel",
+                                )
+                            ],
+                        ],
+                        "mom-split",
+                        ["56%", "44%"],
+                    )
+                ]
+            ),
+            section(
+                [
                     h("Why a peer group"),
                     p("HR leaders in accounting firms are often a team of one or two, reporting to partners who have never worked in HR. The questions they face are specific to firms: partner compensation, busy-season burnout, campus recruiting, performance management for people who are also owners."),
                     p("The Collab brings those leaders together to compare notes, share what is working and solve problems with peers who face the same ones."),
-                    h("What members get"),
-                    ul(
-                        [
-                            "Regular facilitated sessions with a small group of peers",
-                            "A confidential place to ask how other firms handle a situation",
-                            "Templates, benchmarks and examples shared by members",
-                            "Guest sessions on topics the group chooses",
-                        ]
-                    ),
-                    todo("Working title and placeholder program details. Confirm the final name (Collab or Cohort), who it is for, the meeting schedule, the cost, group size and how to apply."),
                     h("Who it is for"),
                     p("HR directors, chief people officers, talent leaders and firm administrators who own the people function in a CPA firm."),
+                    todo("Confirm the final name (Collab or Cohort), who it is for, how often it meets and whether sessions stay free. Add each new session under Speaking in the WordPress menu and choose “People Leaders Collab session” as the type."),
                 ],
+                "mom-band-olive",
                 width="46rem",
             ),
-            cta("Ask about", "joining.", "Tell us about your role and your firm, and we will send details on the next group.", "Express interest ↗"),
+            cta("Questions about", "the Collab?", "Tell us about your role and your firm, and we will be in touch.", "Get in touch ↗"),
         ]
     )
 
@@ -753,6 +770,57 @@ def contact():
     )
 
 
+def post_business_development():
+    """Rachel's own LinkedIn post, supplied by the site owner, as the first Insights article."""
+    return join(
+        [
+            p("When was the last time you trained your staff in business development, cross-selling and negotiating skills?"),
+            p("If your firm has lofty organic growth goals, perhaps it’s time to add in a soft skills training designed specifically for real conversations tied to revenue goals that professional services executives are held accountable for."),
+            p("If your best client called tomorrow and asked for help outside your area of expertise, would you know who to bring into the conversation?"),
+            p("I like that question because it gets to the heart of business development in public accounting. You can be excellent at your work, have a client’s trust, and still miss the opportunity to help them with something your firm already does well."),
+            p("That’s where my business development training comes in. We practice the conversations that many technically strong professionals hesitate to start."),
+            ul(
+                [
+                    "How do you ask what’s changing in a client’s business when the meeting is supposed to be about their tax return?",
+                    "How do you introduce a colleague without making it feel like a sales pitch?",
+                    "How do you follow up when there’s no deadline giving you a reason to call?",
+                ]
+            ),
+            p("Imposter syndrome shows up here, too. “Who am I to ask about their growth plans?” is a thought even experienced professionals have. It’s easier to move past it once you’ve said the question out loud, heard how it lands, and tried it again."),
+            p("For an independent firm, that’s how relationship capital becomes a growth strategy. When clients know more of your people and see how your firm can help across their business, they have more reasons to call you first. That can lead to stronger retention, more work from existing clients, and more referrals."),
+            p('If this is something you would like to explore for your team, please <a href="/contact/">reach out</a>.'),
+        ]
+    )
+
+
+def post_vision_for_change():
+    """Rachel's own LinkedIn post, supplied by the site owner."""
+    return join(
+        [
+            p('In the book Accounting for Times, Evolve or Dissolve, <a href="https://www.linkedin.com/in/jessicalevin/">Dr. Jessica Leigh Levin, CMP, CAE, DES</a> and I write “If you aren’t changing, you’re dying”. We wrote that in 2019 or so, in a cafe with masks on deep in covid and before the woosa of PE &amp; AI were really at our doorstep.'),
+            p("If we had to re-write it now, we may have said, “You will undoubtedly face change, what is your plan or your vision for it?” My mother always said, hindsight is 20/20, so I wanted to make sure we put it out there. There are exit strategies, partnership strategies, growth strategies and so forth. But a change strategy? Hmmm, that may be new to some, and what might that look like?"),
+            p('<a href="https://www.linkedin.com/in/chelseasummers620/">Chelsea Summers</a> and I often kvetch about the order of actual change as we sit on our “virtual” park bench and people (firm) watch. Even the data supports a backwards order of things in terms of change and the retention of people (still one of the biggest and most costly problems to solve).'),
+            p("Firms are ready to invest millions in less proven solutions (a quick fix, a new way, a shiny new AI product). We do this rather than increase our investment in people. Turns out, on average, L&amp;D budgets allocate approximately $2,500 per person per year for training. YIKES!"),
+            p("It would behoove us as a profession of people serving, lifelong learners, that we look ahead and continue to change with precision and alongside an improvement mindset, with a bite size appetite for change, a menu of options and increased allocation set aside for investing in the people."),
+        ]
+    )
+
+
+def post_whatever_it_takes():
+    """Rachel's own LinkedIn post, supplied by the site owner. Saved as a draft: it refers to a download."""
+    return join(
+        [
+            p("My doctoral journey led to a degree in business with a concentration in organizational leadership. Recently, I was asked if I was certified in “Change Management”. My knee jerk reaction was no. My response today would be different."),
+            p("My path in education was very personal. Having quit high school at 17, this accomplishment reminds me that no two paths look the same. I moved 12x before I was 20, went to three different high schools, and even the bachelor degree took three colleges before I found my just right fit. Completing the doctorate for me was a straight line, a finished product and a dream. I did it for me."),
+            p("So now, I’ve enrolled in a Change Management certification program. One part rebellion, one part maybe that’s what others need me to check the box for. Whatever it takes!"),
+            p("But as I move through the coursework towards this certification I am starkly reminded of all the change management curriculum and 900 level coursework I have already completed. I assure you the doctoral detail in change management was significantly more in-depth than this certification curriculum."),
+            p("When I say “whatever it takes” I mean it. I will actually do whatever it takes to help the profession move ahead, even if it means reliving, relearning and reminding. It’s the mission that drives me, one person and one firm at a time. If it takes genius: collateral, leveraging theory, education, experience and proof of concept. Overcome the odds, I will. We will."),
+            p("The profession has been AI-ing all over the place and coming back to the “hows”. So I coworked this chart for you to download. It’s an easy to use CPA firm change management roadmap to guide the managing partner or AI committee, the CIO, marketer, CGO or CHRO. It applies theory using academic support. It can be applied to real world use cases based upon Kotter’s theory. If applied, any bit of AI you institute will undoubtedly have high adoption, ROI, and likely retain more employees, making the entire firm more profitable."),
+            p("There is always a reason."),
+        ]
+    )
+
+
 PAGES = {
     "home": home,
     "about": about,
@@ -766,6 +834,10 @@ PAGES = {
     "partner-network": partner_network,
     "ai-assessment": ai_assessment,
     "contact": contact,
+    # Starter articles are saved alongside the pages with a "post-" prefix.
+    "post-business-development": post_business_development,
+    "post-vision-for-change": post_vision_for_change,
+    "post-whatever-it-takes": post_whatever_it_takes,
 }
 
 if __name__ == "__main__":

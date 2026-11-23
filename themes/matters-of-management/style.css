@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.3.3
+Version: 1.4.1
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1293,4 +1293,30 @@ mark.has-inline-color {
 .mom-panel h3 {
 	margin: 0 0 0.6rem;
 	font-size: 1.5rem;
+}
+
+/* ---------- Event sign-up ---------- */
+
+.mom-event__action {
+	margin: 0.85rem 0 0;
+}
+
+.mom-event__action .wp-block-button__link {
+	display: inline-block;
+	padding: 0.5rem 1rem;
+	font-size: 0.875rem;
+}
+
+.mom-field select {
+	width: 100%;
+	padding: 0.7rem 0.85rem;
+	border: 1px solid #b9bbae;
+	border-radius: 0.4rem;
+	background: var(--mom-paper);
+	color: var(--mom-ink);
+	font: inherit;
+}
+
+.mom-panel .mom-contact-form {
+	margin-top: 1rem;
 }

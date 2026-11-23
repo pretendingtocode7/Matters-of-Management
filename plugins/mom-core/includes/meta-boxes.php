@@ -29,6 +29,16 @@ function mom_render_meta_box( WP_Post $post ): void {
 	foreach ( $fields as $key => $field ) {
 		$id    = 'mom-field-' . sanitize_html_class( ltrim( $key, '_' ) );
 		$value = (string) get_post_meta( $post->ID, $key, true );
+		$help  = $field['help'] ? '<p class="description">' . esc_html( $field['help'] ) . '</p>' : '';
+
+		if ( 'select' === $field['type'] ) {
+			printf( '<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><select id="%1$s" name="%3$s">', esc_attr( $id ), esc_html( $field['label'] ), esc_attr( $key ) );
+			foreach ( $field['options'] ?? array() as $option => $label ) {
+				printf( '<option value="%s"%s>%s</option>', esc_attr( $option ), selected( $value, (string) $option, false ), esc_html( $label ) );
+			}
+			echo '</select>' . wp_kses_post( $help ) . '</td></tr>';
+			continue;
+		}
 		printf(
 			'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="%3$s" id="%1$s" name="%4$s" value="%5$s" class="regular-text" />%6$s</td></tr>',
 			esc_attr( $id ),
@@ -36,7 +46,7 @@ function mom_render_meta_box( WP_Post $post ): void {
 			esc_attr( $field['type'] ),
 			esc_attr( $key ),
 			esc_attr( $value ),
-			$field['help'] ? '<p class="description">' . esc_html( $field['help'] ) . '</p>' : ''
+			wp_kses_post( $help )
 		);
 	}
 	echo '</tbody></table>';

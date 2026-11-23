@@ -25,9 +25,10 @@ function mom_today(): string {
  *
  * @param string $when  "upcoming" or "past".
  * @param int    $limit Maximum number, -1 for all.
+ * @param string $kind  "all", "collab" or "speaking".
  * @return WP_Post[]
  */
-function mom_get_events( string $when, int $limit = -1 ): array {
+function mom_get_events( string $when, int $limit = -1, string $kind = 'all' ): array {
 	$today    = mom_today();
 	$upcoming = 'upcoming' === $when;
 
@@ -46,7 +47,11 @@ function mom_get_events( string $when, int $limit = -1 ): array {
 
 	$events = array_filter(
 		$query->posts,
-		static function ( WP_Post $event ) use ( $today, $upcoming ): bool {
+		static function ( WP_Post $event ) use ( $today, $upcoming, $kind ): bool {
+			$is_collab = 'collab' === get_post_meta( $event->ID, '_mom_event_kind', true );
+			if ( ( 'collab' === $kind && ! $is_collab ) || ( 'speaking' === $kind && $is_collab ) ) {
+				return false;
+			}
 			$start = (string) get_post_meta( $event->ID, '_mom_event_date', true );
 			$end   = (string) get_post_meta( $event->ID, '_mom_event_end_date', true );
 			$last  = ( $end && $end > $start ) ? $end : $start;
@@ -71,7 +76,15 @@ function mom_render_event( WP_Post $event ): string {
 	$session  = (string) get_post_meta( $event->ID, '_mom_event_session', true );
 	$location = (string) get_post_meta( $event->ID, '_mom_event_location', true );
 	$url      = (string) get_post_meta( $event->ID, '_mom_event_url', true );
+	$time     = (string) get_post_meta( $event->ID, '_mom_event_time', true );
 	$start_ts = strtotime( $start . ' 12:00:00' );
+	$last     = ( $end && $end > $start ) ? $end : $start;
+
+	// Upcoming Collab sessions get a sign-up button: the event's own link, or the sign-up form.
+	$signup = '';
+	if ( 'collab' === get_post_meta( $event->ID, '_mom_event_kind', true ) && $last >= mom_today() ) {
+		$signup = $url ? $url : home_url( '/people-leaders-collab/#sign-up' );
+	}
 
 	$range = wp_date( 'F j, Y', $start_ts );
 	if ( $end && $end > $start ) {
@@ -99,8 +112,11 @@ function mom_render_event( WP_Post $event ): string {
 	if ( $session ) {
 		$out .= '<p class="mom-event__session">' . esc_html( $session ) . '</p>';
 	}
-	$meta = array_filter( array( $range, $location ) );
+	$meta = array_filter( array( $range, $time, $location ) );
 	$out .= '<p class="mom-event__meta">' . esc_html( implode( ', ', $meta ) ) . '</p>';
+	if ( $signup ) {
+		$out .= '<p class="mom-event__action"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $signup ) . '">Sign up</a></p>';
+	}
 	$out .= '</div></li>';
 
 	return $out;
@@ -113,28 +129,32 @@ add_shortcode(
 			array(
 				'show'  => 'all',
 				'limit' => '0',
+				'kind'  => 'all',
 			),
 			$atts,
 			'mom_events'
 		);
+		$kind  = in_array( $atts['kind'], array( 'all', 'collab', 'speaking' ), true ) ? $atts['kind'] : 'all';
 		$show  = in_array( $atts['show'], array( 'all', 'upcoming', 'past' ), true ) ? $atts['show'] : 'all';
 		$limit = absint( $atts['limit'] );
 		$out   = '<div class="mom-events">';
 
 		if ( 'past' !== $show ) {
-			$upcoming = mom_get_events( 'upcoming', $limit ? $limit : -1 );
+			$upcoming = mom_get_events( 'upcoming', $limit ? $limit : -1, $kind );
 			if ( $upcoming ) {
 				$out .= '<ol class="mom-event-list">' . implode( '', array_map( 'mom_render_event', $upcoming ) ) . '</ol>';
 			} else {
-				$out .= '<p class="mom-empty">No public engagements are on the calendar right now. New dates are added here as soon as they are confirmed.</p>';
+				$out .= 'collab' === $kind
+					? '<p class="mom-empty">The next session date is being confirmed. Sign up below and we will send it to you.</p>'
+					: '<p class="mom-empty">No public engagements are on the calendar right now. New dates are added here as soon as they are confirmed.</p>';
 			}
 		}
 
 		if ( 'upcoming' !== $show ) {
-			$past = mom_get_events( 'past', $limit ? $limit : 12 );
+			$past = mom_get_events( 'past', $limit ? $limit : 12, $kind );
 			if ( $past ) {
 				if ( 'all' === $show ) {
-					$out .= '<h2 class="mom-events__past-heading">Past engagements</h2>';
+					$out .= '<h2 class="mom-events__past-heading">' . ( 'collab' === $kind ? 'Past sessions' : 'Past engagements' ) . '</h2>';
 				}
 				$out .= '<ol class="mom-event-list mom-event-list--past">' . implode( '', array_map( 'mom_render_event', $past ) ) . '</ol>';
 			} elseif ( 'past' === $show ) {
@@ -319,7 +339,7 @@ add_filter(
 		if ( ! is_string( $html ) || ! str_contains( $html, '[mom_' ) ) {
 			return $html;
 		}
-		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form' );
+		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form' );
 		$regex = get_shortcode_regex( $tags );
 		return (string) preg_replace_callback( "/$regex/", 'do_shortcode_tag', shortcode_unautop( $html ) );
 	}

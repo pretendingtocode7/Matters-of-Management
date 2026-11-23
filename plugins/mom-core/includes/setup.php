@@ -142,6 +142,93 @@ function mom_run_setup(): void {
 		}
 	}
 
+	// Starter entries the owner supplied. Each is added once and can then be edited or deleted freely.
+	$seeded = (array) get_option( 'mom_seeded_entries', array() );
+
+	if ( empty( $seeded['collab-2026-12-01'] ) ) {
+		$event_id = wp_insert_post(
+			array(
+				'post_type'   => 'mom_event',
+				'post_status' => 'publish',
+				'post_title'  => 'CPA firm people leaders session',
+				'meta_input'  => array(
+					'_mom_event_date'     => '2026-12-01',
+					'_mom_event_time'     => '1:00 pm',
+					'_mom_event_kind'     => 'collab',
+					'_mom_event_session'  => 'Featuring Chelsea Summers, with results from the annual INSIDE Public Accounting survey on people, benefits, talent and leadership development.',
+					'_mom_event_location' => 'Virtual, free',
+				),
+			)
+		);
+		if ( $event_id && ! is_wp_error( $event_id ) ) {
+			$report[] = 'Added the December 1 People Leaders Collab session under Speaking.';
+		}
+		$seeded['collab-2026-12-01'] = 1;
+	}
+
+	if ( empty( $seeded['onedegree-podcast'] ) ) {
+		$work_id = wp_insert_post(
+			array(
+				'post_type'    => 'mom_work',
+				'post_status'  => 'publish',
+				'post_title'   => 'What makes employees stay? Dr. Rachel Anevski on onedegree° with Mary Ardath',
+				'post_excerpt' => 'A conversation about why people stay with a firm: investment in development and career growth, psychological safety, cultural alignment, access to leadership, and mentorship.',
+				'meta_input'   => array(
+					'_mom_work_source' => 'onedegree° podcast',
+					'_mom_work_url'    => 'https://lnkd.in/e9SCeKf4',
+				),
+			)
+		);
+		if ( $work_id && ! is_wp_error( $work_id ) ) {
+			wp_set_object_terms( $work_id, 'Features and interviews', 'mom_work_type' );
+			$report[] = 'Added the onedegree° podcast episode under Published works.';
+		}
+		$seeded['onedegree-podcast'] = 1;
+	}
+
+	// Starter Insights articles. A draft is one that still needs something from the owner before it goes live.
+	$articles = array(
+		'post-business-development' => array(
+			'title'   => 'If your best client called tomorrow, would you know who to bring in?',
+			'excerpt' => 'Business development in public accounting starts with conversations many technically strong professionals hesitate to start. Here is how training makes them easier.',
+			'status'  => 'publish',
+		),
+		'post-vision-for-change'    => array(
+			'title'   => 'Is your vision for change in focus?',
+			'excerpt' => 'Firms have exit, partnership and growth strategies. Few have a change strategy, and fewer still fund the people side of it.',
+			'status'  => 'publish',
+		),
+		'post-whatever-it-takes'    => array(
+			'title'   => 'Whatever it takes: a change management roadmap for CPA firms',
+			'excerpt' => 'Why I enrolled in a change management certification after a doctorate, and a roadmap firms can use to make AI adoption stick.',
+			'status'  => 'draft',
+		),
+	);
+	foreach ( $articles as $key => $article ) {
+		if ( ! empty( $seeded[ $key ] ) ) {
+			continue;
+		}
+		$file = MOM_CORE_DIR . 'content/' . $key . '.html';
+		$body = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled file.
+		if ( '' !== trim( $body ) ) {
+			$post_id = wp_insert_post(
+				array(
+					'post_type'    => 'post',
+					'post_status'  => $article['status'],
+					'post_title'   => $article['title'],
+					'post_excerpt' => $article['excerpt'],
+					'post_content' => wp_slash( $body ),
+				)
+			);
+			if ( $post_id && ! is_wp_error( $post_id ) ) {
+				$report[] = sprintf( 'Added the Insights article "%s"%s.', $article['title'], 'draft' === $article['status'] ? ' as a draft' : '' );
+			}
+		}
+		$seeded[ $key ] = 1;
+	}
+
+	update_option( 'mom_seeded_entries', $seeded, false );
+
 	update_option(
 		'mom_setup_report',
 		array(
