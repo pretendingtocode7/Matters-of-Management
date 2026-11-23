@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -36,9 +36,63 @@ body {
 	text-rendering: optimizeLegibility;
 }
 
+/* Text colours are set once per context, so a coloured band or a card only
+   has to say what its text and heading colours are. */
+body,
+.mom-card,
+.mom-service,
+.mom-tiles > .wp-block-column,
+.mom-partner,
+.mom-panel,
+.mom-todo,
+.mom-empty,
+.mom-coming-soon,
+.mom-contact-form {
+	--mom-text: var(--mom-stone);
+	--mom-head: var(--mom-ink);
+	--mom-accent: var(--mom-olive);
+	--mom-rule: var(--mom-line);
+}
+
+.mom-band-ink,
+.mom-band-olive,
+.mom-page-hero__card {
+	--mom-text: #eceee4;
+	--mom-head: var(--mom-paper);
+	--mom-accent: var(--mom-gold);
+	--mom-rule: rgba(255, 255, 255, 0.28);
+}
+
+.mom-band-ink {
+	background: var(--mom-ink);
+}
+
+.mom-band-olive {
+	background: var(--mom-olive);
+}
+
+.mom-band-cream {
+	background: var(--mom-cream);
+}
+
+.mom-hero__card {
+	--mom-text: var(--mom-ink);
+	--mom-head: var(--mom-ink);
+	--mom-accent: var(--mom-ink);
+	background: var(--mom-gold);
+}
+
 p,
 li {
-	color: var(--mom-stone);
+	color: var(--mom-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+.mom-main a:where(:not(.wp-element-button)) {
+	color: var(--mom-head);
 }
 
 a {
@@ -104,7 +158,7 @@ h1, h2, h3, h4 {
 .mom-lede {
 	font-size: var(--wp--preset--font-size--large);
 	line-height: 1.55;
-	color: var(--mom-ink);
+	color: var(--mom-head);
 }
 
 .mom-eyebrow {
@@ -113,7 +167,7 @@ h1, h2, h3, h4 {
 	font-weight: 700;
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
-	color: var(--mom-olive);
+	color: var(--mom-accent);
 }
 
 .mom-note {
@@ -126,7 +180,7 @@ h1, h2, h3, h4 {
 .mom-header {
 	padding-block: 0.9rem;
 	background: var(--mom-paper);
-	border-bottom: 1px solid var(--mom-line);
+	border-bottom: 1px solid var(--mom-rule);
 }
 
 .mom-header__row {
@@ -207,7 +261,7 @@ h1, h2, h3, h4 {
 
 .mom-ruled > :first-child {
 	padding-top: var(--mom-section);
-	border-top: 1px solid var(--mom-line);
+	border-top: 1px solid var(--mom-rule);
 }
 
 /* ---------- Buttons ---------- */
@@ -234,6 +288,45 @@ h1, h2, h3, h4 {
 	color: var(--mom-paper);
 }
 
+.mom-band-ink .wp-block-button:not(.is-style-outline) .wp-block-button__link,
+.mom-band-olive .wp-block-button:not(.is-style-outline) .wp-block-button__link,
+.mom-panel--olive .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	background: var(--mom-gold);
+	border-color: var(--mom-gold);
+	color: var(--mom-ink);
+}
+
+.mom-band-ink .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover,
+.mom-band-olive .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover,
+.mom-panel--olive .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	background: var(--mom-paper);
+	border-color: var(--mom-paper);
+}
+
+.mom-band-ink .wp-block-button.is-style-outline .wp-block-button__link,
+.mom-band-olive .wp-block-button.is-style-outline .wp-block-button__link {
+	border-color: var(--mom-paper);
+	color: var(--mom-paper);
+}
+
+.mom-band-ink .wp-block-button.is-style-outline .wp-block-button__link:hover,
+.mom-band-olive .wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var(--mom-paper);
+	color: var(--mom-ink);
+}
+
+/* Big statements inside a band. Padding narrows the text so it stays on the
+   column's left edge. */
+.mom-statement > h2 {
+	padding-right: max(0px, calc(min(100%, var(--mom-col)) - 34rem));
+	font-size: clamp(2.1rem, 5vw, 3.4rem);
+}
+
+.mom-statement > p {
+	padding-right: max(0px, calc(min(100%, var(--mom-col)) - 38rem));
+	font-size: var(--wp--preset--font-size--large);
+}
+
 /* ---------- Home hero ---------- */
 
 .mom-hero {
@@ -246,6 +339,12 @@ h1, h2, h3, h4 {
 	margin-bottom: 2.25rem !important;
 }
 
+.mom-hero > .mom-lede {
+	font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
 .mom-hero__cols > .wp-block-column {
 	display: flex;
 	flex-direction: column;
@@ -256,22 +355,39 @@ h1, h2, h3, h4 {
 }
 
 .mom-hero__card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	min-height: clamp(16rem, 30vw, 21rem);
+	min-height: clamp(16rem, 32vw, 23rem);
 	padding: clamp(1.75rem, 4vw, 3rem);
+	overflow: hidden;
 	border-radius: var(--mom-shape-card);
-	background: var(--mom-ink);
 }
 
-.mom-hero__card .mom-eyebrow {
-	color: var(--mom-gold);
+/* The wing from the logo, as a quiet shape in the corner of hero cards. */
+.mom-hero__card::after,
+.mom-page-hero__card::after {
+	content: "";
+	position: absolute;
+	top: -6rem;
+	right: -4rem;
+	width: 17rem;
+	height: 20rem;
+	border-radius: 0 62% 0 62% / 0 54% 0 54%;
+	background: var(--mom-ink);
+	opacity: 0.12;
+}
+
+.mom-hero__card > *,
+.mom-page-hero__card > * {
+	position: relative;
+	z-index: 1;
 }
 
 .mom-hero__card h1 {
 	margin: 0;
-	color: var(--mom-paper);
+	letter-spacing: -0.045em;
 }
 
 .mom-hero__image {
@@ -295,30 +411,27 @@ h1, h2, h3, h4 {
 }
 
 .mom-page-hero__card {
-	padding: clamp(2rem, 5vw, 3.5rem);
+	position: relative;
+	padding: clamp(2rem, 5vw, 3.75rem);
+	overflow: hidden;
 	border-radius: var(--mom-shape-card);
-	background: var(--mom-ink);
+	background: var(--mom-olive);
 }
 
 .mom-page-hero__card > * {
-	max-width: 40rem;
+	max-width: 42rem;
 	margin-left: 0 !important;
 	margin-right: auto !important;
 }
 
-.mom-page-hero__card .mom-eyebrow {
-	color: var(--mom-gold);
-}
-
 .mom-page-hero__card h1 {
 	margin: 0 0 1rem;
-	font-size: clamp(2rem, 4.5vw, 3.25rem);
-	color: var(--mom-paper);
+	font-size: clamp(2.1rem, 5vw, 3.5rem);
 }
 
 .mom-page-hero__card .mom-lede {
 	margin: 0;
-	color: #e3e4dc;
+	color: var(--mom-text);
 }
 
 /* ---------- Cards ---------- */
@@ -329,9 +442,23 @@ h1, h2, h3, h4 {
 }
 
 .mom-card {
-	padding: 1.25rem;
-	border: 1px solid var(--mom-line);
-	border-radius: var(--mom-shape-tile);
+	height: 100%;
+	padding: 1.6rem 1.4rem 2rem;
+	border-radius: 0.6rem 0.6rem 2.25rem 0.6rem;
+	background: var(--mom-cream);
+	box-sizing: border-box;
+}
+
+.mom-cards > .wp-block-column:nth-child(4n + 1) .mom-card {
+	background: var(--mom-gold);
+	--mom-text: var(--mom-ink);
+}
+
+.mom-cards > .wp-block-column:nth-child(4n + 3) .mom-card {
+	background: var(--mom-sage);
+}
+
+.mom-cards > .wp-block-column:nth-child(4n + 4) .mom-card {
 	background: var(--mom-paper);
 }
 
@@ -348,10 +475,14 @@ h1, h2, h3, h4 {
 	text-decoration-color: var(--mom-gold);
 }
 
+.mom-card h3 {
+	font-size: 1.3rem;
+}
+
 .mom-card p {
 	margin: 0;
-	font-size: 0.8125rem;
-	line-height: 1.7;
+	font-size: 0.9375rem;
+	line-height: 1.6;
 }
 
 /* Icons: a gold tile with a line drawing, added before the block's content. */
@@ -392,8 +523,13 @@ h1, h2, h3, h4 {
 }
 
 .mom-card.mom-icon::after {
-	top: 1.25rem;
-	left: 1.25rem;
+	top: 1.6rem;
+	left: 1.4rem;
+	background: var(--mom-ink);
+}
+
+.mom-card.mom-icon::before {
+	background-color: var(--mom-gold);
 }
 
 .mom-icon--round::after {
@@ -446,18 +582,26 @@ h1, h2, h3, h4 {
 	font-size: 0.8125rem;
 }
 
+.mom-cards + h3 {
+	margin-top: 2.5rem;
+}
+
+.mom-audience-row {
+	font-size: 0.9375rem !important;
+}
+
 .mom-audience-row a {
-	color: var(--mom-stone);
+	color: var(--mom-text) !important;
 	text-decoration: none;
 }
 
 .mom-audience-row li:first-child a {
-	color: var(--mom-olive);
+	color: var(--mom-accent) !important;
 	font-weight: 700;
 }
 
 .mom-audience-row a:hover {
-	color: var(--mom-ink);
+	color: var(--mom-head) !important;
 	text-decoration: underline;
 	text-decoration-color: var(--mom-gold);
 }
@@ -504,7 +648,7 @@ h1, h2, h3, h4 {
 
 .mom-duo > .wp-block-column {
 	padding-top: 1.25rem;
-	border-top: 1px solid var(--mom-line);
+	border-top: 1px solid var(--mom-rule);
 }
 
 .mom-duo h2 {
@@ -527,9 +671,22 @@ h1, h2, h3, h4 {
 /* ---------- Panel ---------- */
 
 .mom-panel {
-	padding: clamp(1.5rem, 4vw, 2.25rem);
-	border-radius: 0.75rem 0.75rem 2rem 0.75rem;
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+	border-radius: 0.75rem 0.75rem 2.5rem 0.75rem;
 	background: var(--mom-sage);
+}
+
+.mom-panel .mom-empty,
+.mom-panel .mom-coming-soon,
+.mom-band-cream .mom-empty {
+	background: var(--mom-paper);
+}
+
+.mom-panel.mom-panel--olive {
+	--mom-text: #eceee4;
+	--mom-head: var(--mom-paper);
+	--mom-accent: var(--mom-gold);
+	background: var(--mom-olive);
 }
 
 .mom-panel h2 {
@@ -547,7 +704,8 @@ h1, h2, h3, h4 {
 }
 
 .mom-cta h2 {
-	font-size: clamp(2.1rem, 5vw, 3rem);
+	font-size: clamp(2.3rem, 6vw, 3.75rem);
+	letter-spacing: -0.04em;
 	line-height: 1.08;
 }
 
@@ -557,7 +715,7 @@ h1, h2, h3, h4 {
 }
 
 .mom-cta p {
-	font-size: 0.875rem;
+	font-size: 1rem;
 }
 
 /* ---------- Services page ---------- */
@@ -565,7 +723,7 @@ h1, h2, h3, h4 {
 .mom-service-group {
 	gap: clamp(1.5rem, 4vw, 4rem);
 	padding-block: clamp(2rem, 4vw, 3rem);
-	border-top: 1px solid var(--mom-line);
+	border-top: 1px solid var(--mom-rule);
 }
 
 .mom-service-group:first-child {
@@ -585,10 +743,9 @@ h1, h2, h3, h4 {
 
 .mom-service {
 	margin: 0 !important;
-	padding: 1.25rem;
-	border: 1px solid var(--mom-line);
+	padding: 1.25rem 1.4rem;
 	border-radius: var(--mom-shape-tile);
-	background: var(--mom-paper);
+	background: var(--mom-cream);
 }
 
 .mom-service h3 {
@@ -610,7 +767,7 @@ h1, h2, h3, h4 {
 
 .mom-plain-list li {
 	padding-block: 0.6rem;
-	border-top: 1px solid var(--mom-line);
+	border-top: 1px solid var(--mom-rule);
 }
 
 .mom-tiles {
@@ -618,10 +775,20 @@ h1, h2, h3, h4 {
 }
 
 .mom-tiles > .wp-block-column {
-	padding: 1.25rem;
-	border: 1px solid var(--mom-line);
-	border-radius: var(--mom-shape-tile);
-	background: var(--mom-paper);
+	padding: 1.4rem;
+	border-radius: 0.6rem 0.6rem 2.25rem 0.6rem;
+	background: var(--mom-cream);
+}
+
+.mom-band-olive .mom-tiles > .wp-block-column:nth-child(3n + 1),
+.mom-band-ink .mom-tiles > .wp-block-column:nth-child(3n + 1) {
+	background: var(--mom-gold);
+	--mom-text: var(--mom-ink);
+}
+
+.mom-band-olive .mom-tiles > .wp-block-column:nth-child(3n + 3),
+.mom-band-ink .mom-tiles > .wp-block-column:nth-child(3n + 3) {
+	background: var(--mom-sage);
 }
 
 .mom-tiles h3 {
@@ -668,11 +835,11 @@ h1, h2, h3, h4 {
 	gap: 1.25rem;
 	align-items: start;
 	padding-block: 1.25rem;
-	border-top: 1px solid var(--mom-line);
+	border-top: 1px solid var(--mom-rule);
 }
 
 .mom-event:last-child {
-	border-bottom: 1px solid var(--mom-line);
+	border-bottom: 1px solid var(--mom-rule);
 }
 
 .mom-event__date {
@@ -717,7 +884,8 @@ h1, h2, h3, h4 {
 
 .mom-event-list--past .mom-event__date {
 	background: transparent;
-	box-shadow: inset 0 0 0 1px var(--mom-line);
+	box-shadow: inset 0 0 0 1px var(--mom-rule);
+	color: var(--mom-head);
 }
 
 .mom-events__past-heading {
@@ -729,7 +897,7 @@ h1, h2, h3, h4 {
 	padding: 1rem 1.25rem;
 	border-left: 4px solid var(--mom-gold);
 	border-radius: 0 0.4rem 0.4rem 0;
-	background: var(--mom-paper);
+	background: var(--mom-cream);
 	font-size: 0.9375rem;
 }
 
@@ -750,7 +918,7 @@ h1, h2, h3, h4 {
 	display: flex;
 	gap: 1.5rem;
 	padding-block: 1.25rem;
-	border-top: 1px solid var(--mom-line);
+	border-top: 1px solid var(--mom-rule);
 }
 
 .mom-work__cover {
@@ -785,10 +953,9 @@ h1, h2, h3, h4 {
 }
 
 .mom-partner {
-	padding: 1.25rem;
-	border: 1px solid var(--mom-line);
-	border-radius: var(--mom-shape-tile);
-	background: var(--mom-paper);
+	padding: 1.4rem;
+	border-radius: 0.6rem 0.6rem 2.25rem 0.6rem;
+	background: var(--mom-cream);
 }
 
 .mom-partner__logo {
@@ -825,14 +992,14 @@ h1, h2, h3, h4 {
 .wp-block-latest-posts.mom-latest > li {
 	margin: 0;
 	padding-block: 1.25rem;
-	border-top: 1px solid var(--mom-line);
+	border-top: 1px solid var(--mom-rule);
 }
 
 .mom-post-list .wp-block-post-date,
 .wp-block-latest-posts.mom-latest time,
 .mom-article__date {
 	font-size: 0.8125rem;
-	color: var(--mom-stone);
+	color: var(--mom-text);
 }
 
 .mom-post-list .wp-block-post-title {
@@ -842,7 +1009,6 @@ h1, h2, h3, h4 {
 
 .mom-post-list .wp-block-post-title a,
 .wp-block-latest-posts.mom-latest > li > a {
-	color: var(--mom-ink);
 	text-decoration: none;
 }
 
@@ -941,12 +1107,14 @@ h1, h2, h3, h4 {
 
 .mom-contact__label {
 	font-weight: 700;
-	color: var(--mom-ink);
+	color: var(--mom-head);
 }
 
 /* ---------- Footer ---------- */
 
 .mom-footer {
+	--mom-text: var(--mom-paper);
+	--mom-head: var(--mom-paper);
 	margin-top: var(--mom-section) !important;
 	padding-block: 2.5rem 1.5rem;
 	border-top: 3px solid var(--mom-gold);

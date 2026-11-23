@@ -219,7 +219,7 @@ def home():
         [
             columns(
                 [
-                    [group([eyebrow("People. Leadership. Growth."), h(f"Great firms grow through {gold('their people.')}", 1)], "mom-hero__card")],
+                    [group([eyebrow("People. Leadership. Growth."), h(f"Great firms grow through {olive('their people.')}", 1)], "mom-hero__card")],
                     [image("{{theme}}/assets/images/partnership.jpg", "Sculpture of two abstract figures, one gold and one charcoal, rising together with arms raised", "mom-hero__image")],
                 ],
                 "mom-hero__cols",
@@ -237,9 +237,9 @@ def home():
     plan = section(
         [
             h("The business plan needs a people plan."),
-            p("Growth asks leaders to align, teams to adapt, and people practices to keep pace. We connect those pieces, from strategic direction to the everyday work of making change stick.", "mom-narrow"),
+            p("Growth asks leaders to align, teams to adapt, and people practices to keep pace. We connect those pieces, from strategic direction to the everyday work of making change stick."),
         ],
-        "mom-section--tight mom-section--flush-top",
+        "mom-band-ink mom-statement",
     )
 
     cards = []
@@ -247,12 +247,9 @@ def home():
         name, icon, blurb, _, items = SERVICES[key]
         cards.append([group([h(f'<a href="/services/#{key}">{name}</a>', 3), p(blurb)], f"mom-card mom-icon mom-icon--{icon}")])
     support = section(
-        [h("The support to move your firm forward."), columns(cards, "mom-cards")],
-        "mom-section--tight mom-section--flush-top",
-    )
-
-    audiences = section(
         [
+            h("The support to move your firm forward."),
+            columns(cards, "mom-cards"),
             h("For firms built on expertise.", 3),
             ul(
                 [
@@ -264,7 +261,7 @@ def home():
                 "mom-audience-row",
             ),
         ],
-        "mom-section--tight mom-section--flush-top",
+        "mom-band-olive",
     )
 
     insights = section(
@@ -284,7 +281,6 @@ def home():
                 ["70%", "30%"],
             )
         ],
-        "mom-ruled mom-section--flush-top",
     )
 
     duo = section(
@@ -307,7 +303,7 @@ def home():
                 "mom-duo",
             )
         ],
-        "mom-section--tight mom-section--flush-top",
+        "mom-band-cream",
     )
 
     ai = section(
@@ -321,11 +317,10 @@ def home():
                 ],
                 "mom-panel",
             )
-        ],
-        "mom-section--tight",
+        ]
     )
 
-    return join([hero, plan, support, audiences, insights, duo, ai, cta()])
+    return join([hero, plan, support, insights, duo, ai, cta()])
 
 
 def about():
@@ -364,10 +359,9 @@ def about():
                             todo("Confirm or replace this bio. Add a headshot, career history, education, books and anything personal you want visitors to know. The two paragraphs above are drawn from Rachel’s public AICPA speaker profile."),
                             buttons(("Invite Rachel to speak ↗", "/speaking/", False), ("Read her published work", "/published-works/", True)),
                         ],
-                        "mom-panel",
                     )
                 ],
-                "mom-section--flush-top",
+                "mom-band-olive",
                 width="52rem",
             ),
             cta(),
@@ -411,10 +405,10 @@ def services():
                         ),
                         todo("Confirm how engagements are structured and priced (retainer, project, day rate) and adjust the three steps above."),
                     ],
-                    "mom-panel",
                 )
             ],
-            "mom-section--flush-top",
+            "mom-band-ink",
+            width="52rem",
         )
     )
     blocks.append(cta())
@@ -465,7 +459,7 @@ def who_we_serve():
                         "mom-tiles",
                     ),
                 ],
-                "mom-ruled mom-section--flush-top",
+                "mom-band-olive",
             ),
             section(
                 [
@@ -476,8 +470,7 @@ def who_we_serve():
                         ],
                         "mom-panel",
                     )
-                ],
-                "mom-section--flush-top",
+                ]
             ),
             cta(),
         ]
@@ -513,10 +506,9 @@ def speaking():
                             ),
                             todo("Confirm this topic list. The first four come from Rachel’s public speaker profile and the fifth from the services list. Add session formats and lengths if you offer set options."),
                         ],
-                        "mom-panel",
                     )
                 ],
-                "mom-section--flush-top",
+                "mom-band-olive",
                 width="52rem",
             ),
             cta("Invite us", "to speak.", "Send the date, audience and theme, and we will reply with topic ideas and availability.", "Request a speaker ↗"),
@@ -550,7 +542,7 @@ def thought_leadership():
                                         p("Including Rachel’s contribution to the IPA HR report."),
                                         buttons(("See published works ↗", "/published-works/", False)),
                                     ],
-                                    "mom-panel",
+                                    "mom-panel mom-panel--olive",
                                 ),
                                 todo('"Insights" is a working name for the articles section. To rename it, change the page title under Pages and the menu labels in Appearance → Editor.'),
                             ],
