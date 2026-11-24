@@ -16,7 +16,7 @@ $mom_link = static fn( string $path ): string => esc_url( home_url( $path ) );
 <footer class="wp-block-group alignfull mom-footer"><!-- wp:columns {"className":"mom-footer__cols"} -->
 <div class="wp-block-columns mom-footer__cols"><!-- wp:column {"width":"30%"} -->
 <div class="wp-block-column" style="flex-basis:30%"><!-- wp:image {"className":"mom-footer__logo","sizeSlug":"full","linkDestination":"custom"} -->
-<figure class="wp-block-image size-full mom-footer__logo"><a href="<?php echo $mom_link( '/' ); // phpcs:ignore ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo.png' ) ); ?>" alt="Matters of Management home" width="894" height="221"/></a></figure>
+<figure class="wp-block-image size-full mom-footer__logo"><a href="<?php echo $mom_link( '/' ); // phpcs:ignore ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-light.png' ) ); ?>" alt="Matters of Management home" width="894" height="221"/></a></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
