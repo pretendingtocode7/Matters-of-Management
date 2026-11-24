@@ -1,0 +1,689 @@
+/* AI Readiness Assessment. Everything is scoped to .mra so it can sit inside
+   the Matters of Management site or run as a standalone page. */
+
+.mra {
+	--mra-ink: #262823;
+	--mra-gold: #f2b93b;
+	--mra-green: #13533e;
+	--mra-cream: #f3f3ec;
+	--mra-sage: #dfeae3;
+	--mra-paper: #ffffff;
+	--mra-stone: #55574f;
+	--mra-line: #d9dacf;
+	--mra-low: #b4532a;
+	--mra-card: 0.6rem 0.6rem 2.25rem 0.6rem;
+	max-width: 46rem;
+	margin: 0 auto;
+	color: var(--mra-ink);
+	font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+	font-size: 1rem;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+.mra *,
+.mra *::before,
+.mra *::after {
+	box-sizing: border-box;
+}
+
+.mra h1,
+.mra h2,
+.mra h3 {
+	margin: 0;
+	color: var(--mra-ink);
+	font-weight: 650;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+}
+
+.mra p {
+	margin: 0;
+	color: var(--mra-stone);
+}
+
+.mra-eyebrow {
+	margin: 0 0 0.9rem;
+	color: var(--mra-green);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+/* ---------- Hero card (intro and results) ---------- */
+
+.mra-hero {
+	position: relative;
+	overflow: hidden;
+	margin-bottom: 1.75rem;
+	padding: clamp(1.75rem, 5vw, 3rem);
+	border-radius: 1.25rem 3.5rem 0.4rem 3.5rem;
+	background: var(--mra-green);
+}
+
+.mra-hero::after {
+	content: "";
+	position: absolute;
+	top: -6rem;
+	right: -4rem;
+	width: 17rem;
+	height: 20rem;
+	border-radius: 0 62% 0 62% / 0 54% 0 54%;
+	background: var(--mra-ink);
+	opacity: 0.12;
+}
+
+.mra-hero > * {
+	position: relative;
+	z-index: 1;
+}
+
+.mra-hero .mra-eyebrow {
+	color: var(--mra-gold);
+}
+
+.mra-hero h1 {
+	max-width: 17ch;
+	margin-bottom: 1rem;
+	color: var(--mra-paper);
+	font-size: clamp(2rem, 6vw, 3.1rem);
+	font-weight: 700;
+	letter-spacing: -0.035em;
+}
+
+.mra-hero h1 em {
+	color: var(--mra-gold);
+	font-style: normal;
+}
+
+.mra-hero p {
+	max-width: 34rem;
+	color: #eceee4;
+	font-size: 1.125rem;
+	line-height: 1.5;
+}
+
+/* ---------- Buttons ---------- */
+
+.mra-btn {
+	display: inline-block;
+	padding: 0.8rem 1.25rem;
+	border: 2px solid var(--mra-ink);
+	border-radius: 5px;
+	background: var(--mra-ink);
+	color: var(--mra-paper);
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mra-btn:hover {
+	border-color: var(--mra-green);
+	background: var(--mra-green);
+	color: var(--mra-paper);
+}
+
+.mra-btn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+.mra-btn--gold {
+	border-color: var(--mra-gold);
+	background: var(--mra-gold);
+	color: var(--mra-ink);
+}
+
+.mra-btn--gold:hover {
+	border-color: var(--mra-ink);
+	background: var(--mra-ink);
+	color: var(--mra-paper);
+}
+
+.mra-btn--ghost {
+	background: transparent;
+	color: var(--mra-ink);
+}
+
+.mra-btn--ghost:hover {
+	border-color: var(--mra-ink);
+	background: var(--mra-ink);
+}
+
+.mra :is(button, input, select, textarea, summary, a, [role="radio"], [role="checkbox"]):focus-visible {
+	outline: 3px solid var(--mra-ink);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 6px var(--mra-gold);
+}
+
+.mra-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.mra-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--mra-stone);
+	font: inherit;
+	font-size: 0.875rem;
+	text-decoration: underline;
+	text-decoration-color: var(--mra-gold);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+/* ---------- Intro ---------- */
+
+.mra-parts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 0.75rem;
+	margin-bottom: 1.75rem;
+}
+
+.mra-part {
+	padding: 1.4rem 1.4rem 1.75rem;
+	border-radius: var(--mra-card);
+	background: var(--mra-cream);
+}
+
+.mra-part:first-child {
+	background: var(--mra-gold);
+}
+
+.mra-part:first-child p,
+.mra-part:first-child li {
+	color: var(--mra-ink);
+}
+
+.mra-part h2 {
+	margin-bottom: 0.6rem;
+	font-size: 1.3rem;
+}
+
+.mra-part ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mra-part li {
+	padding: 0.4rem 0;
+	border-top: 1px solid rgba(38, 40, 35, 0.18);
+	color: var(--mra-stone);
+	font-size: 0.9375rem;
+}
+
+/* ---------- Forms ---------- */
+
+.mra-screen-title {
+	margin-bottom: 0.6rem;
+	font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.mra-field {
+	margin-bottom: 1.1rem;
+}
+
+.mra-field label,
+.mra-legend {
+	display: block;
+	margin-bottom: 0.4rem;
+	color: var(--mra-ink);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.mra-field input,
+.mra-field select,
+.mra-field textarea {
+	width: 100%;
+	padding: 0.75rem 0.85rem;
+	border: 1px solid #b9bbae;
+	border-radius: 0.4rem;
+	background: var(--mra-paper);
+	color: var(--mra-ink);
+	font: inherit;
+}
+
+.mra-field textarea {
+	min-height: 5rem;
+	resize: vertical;
+}
+
+.mra-pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.9rem;
+}
+
+@media (max-width: 520px) {
+	.mra-pair {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- Questions ---------- */
+
+.mra-progress {
+	margin-bottom: 2rem;
+}
+
+.mra-progress__meta {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 0.5rem;
+	color: var(--mra-stone);
+	font-size: 0.8125rem;
+}
+
+.mra-progress__track {
+	height: 0.4rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--mra-sage);
+}
+
+.mra-progress__fill {
+	height: 100%;
+	border-radius: 999px;
+	background: var(--mra-green);
+	transition: width 0.3s ease;
+}
+
+.mra-question {
+	max-width: 36rem;
+	margin-bottom: 1.75rem;
+	font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+	line-height: 1.25;
+}
+
+.mra-options {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.mra-option {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	padding: 0.85rem 1rem;
+	border: 1.5px solid var(--mra-line);
+	border-radius: 0.5rem;
+	background: var(--mra-paper);
+	color: var(--mra-ink);
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mra-option:hover {
+	border-color: var(--mra-green);
+}
+
+.mra-option.is-on {
+	border-color: var(--mra-green);
+	background: var(--mra-sage);
+}
+
+.mra-option__mark {
+	position: relative;
+	flex: none;
+	width: 1.1rem;
+	height: 1.1rem;
+	border: 2px solid #8a8c80;
+	border-radius: 50%;
+}
+
+.mra-option--check .mra-option__mark {
+	border-radius: 0.2rem;
+}
+
+.mra-option.is-on .mra-option__mark {
+	border-color: var(--mra-green);
+	background: var(--mra-green);
+	box-shadow: inset 0 0 0 3px var(--mra-paper);
+}
+
+.mra-option--check.is-on .mra-option__mark {
+	box-shadow: none;
+}
+
+/* ---------- Results ---------- */
+
+.mra-scores {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+@media (max-width: 520px) {
+	.mra-scores {
+		grid-template-columns: 1fr;
+	}
+}
+
+.mra-score {
+	padding: 1.1rem 1.25rem 1.3rem;
+	border-radius: 0.5rem 0.5rem 1.5rem 0.5rem;
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.mra-score__label {
+	margin: 0 0 0.3rem;
+	color: var(--mra-gold) !important;
+	font-size: 0.6875rem !important;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.mra-score__num {
+	color: var(--mra-paper);
+	font-size: 2.75rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.mra-score__num small {
+	color: #cfd8d0;
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.mra-score__band {
+	margin-top: 0.4rem !important;
+	color: var(--mra-paper) !important;
+	font-size: 0.9375rem !important;
+	font-weight: 600;
+}
+
+.mra-section {
+	margin-top: 2.75rem;
+}
+
+.mra-section > h2 {
+	margin-bottom: 0.6rem;
+	font-size: 1.75rem;
+}
+
+.mra-section > p + p {
+	margin-top: 0.75rem;
+}
+
+.mra-dims {
+	margin-top: 1.25rem;
+}
+
+.mra-dim {
+	padding: 1.1rem 0;
+	border-top: 1px solid var(--mra-line);
+}
+
+.mra-dim:last-child {
+	border-bottom: 1px solid var(--mra-line);
+}
+
+.mra-dim__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 0.5rem;
+}
+
+.mra-dim__head h3 {
+	font-size: 1.125rem;
+}
+
+.mra-dim__score {
+	flex: none;
+	color: var(--mra-stone);
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.mra-bar {
+	height: 0.5rem;
+	margin-bottom: 0.75rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--mra-sage);
+}
+
+.mra-bar__fill {
+	height: 100%;
+	border-radius: 999px;
+}
+
+.mra-chip {
+	display: inline-block;
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+	background: var(--mra-sage);
+	color: var(--mra-ink);
+	font-size: 0.75rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.mra-chip--building {
+	background: #f6ddd0;
+	color: #7a3415;
+}
+
+.mra-chip--progressing {
+	background: #fbe7b6;
+}
+
+.mra-chip--leading {
+	background: var(--mra-green);
+	color: var(--mra-paper);
+}
+
+.mra-quote {
+	margin: 0 0 0.9rem;
+	padding: 0.9rem 1.1rem;
+	border-left: 4px solid var(--mra-gold);
+	border-radius: 0 0.4rem 0.4rem 0;
+	background: var(--mra-cream);
+	color: var(--mra-ink);
+}
+
+.mra-quote span {
+	display: block;
+	margin-bottom: 0.25rem;
+	color: var(--mra-stone);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+/* ---------- Plan ---------- */
+
+.mra-plan {
+	margin-top: 2.75rem;
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+	border-radius: 0.75rem 0.75rem 2.5rem 0.75rem;
+	background: var(--mra-cream);
+}
+
+.mra-plan > h2 {
+	margin-bottom: 0.6rem;
+	font-size: 1.9rem;
+}
+
+.mra-plan__sub {
+	margin: 2rem 0 0.75rem !important;
+	color: var(--mra-ink) !important;
+	font-size: 1.125rem;
+	font-weight: 650;
+}
+
+.mra-area {
+	margin-top: 0.75rem;
+	padding: 1.4rem 1.4rem 1.6rem;
+	border-radius: var(--mra-card);
+	background: var(--mra-paper);
+}
+
+.mra-area__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	margin-bottom: 0.4rem;
+}
+
+.mra-area__for {
+	color: var(--mra-green);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.mra-area h3 {
+	margin-bottom: 0.35rem;
+	font-size: 1.3rem;
+}
+
+.mra-area__goal {
+	margin-bottom: 0.9rem !important;
+	font-size: 0.9375rem;
+}
+
+.mra-steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: mra-step;
+}
+
+.mra-steps li {
+	display: grid;
+	grid-template-columns: 2rem 1fr;
+	gap: 0.85rem;
+	padding: 0.9rem 0;
+	border-top: 1px solid var(--mra-line);
+	counter-increment: mra-step;
+}
+
+.mra-steps li::before {
+	content: counter(mra-step);
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	background: var(--mra-gold);
+	color: var(--mra-ink);
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.mra-steps li:last-child {
+	padding-bottom: 0;
+}
+
+.mra-when {
+	display: block;
+	margin-bottom: 0.15rem;
+	color: var(--mra-green);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.mra-steps p {
+	color: var(--mra-ink);
+}
+
+details.mra-area > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	cursor: pointer;
+	list-style: none;
+	font-size: 1.125rem;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+}
+
+details.mra-area > summary::-webkit-details-marker {
+	display: none;
+}
+
+details.mra-area > summary::after {
+	content: "+";
+	margin-left: auto;
+	color: var(--mra-green);
+	font-size: 1.5rem;
+	font-weight: 500;
+	line-height: 1;
+}
+
+details.mra-area[open] > summary::after {
+	content: "\2212";
+}
+
+details.mra-area[open] > summary {
+	margin-bottom: 0.75rem;
+}
+
+.mra-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+.mra-status {
+	margin-top: 0.75rem !important;
+	font-size: 0.875rem;
+}
+
+.mra-cta {
+	margin-top: 2.75rem;
+	padding: clamp(1.5rem, 4vw, 2.25rem);
+	border-radius: 0.75rem 0.75rem 2.5rem 0.75rem;
+	background: var(--mra-ink);
+}
+
+.mra-cta h2 {
+	margin-bottom: 0.6rem;
+	color: var(--mra-paper);
+	font-size: 1.6rem;
+}
+
+.mra-cta p {
+	margin-bottom: 1.25rem;
+	color: #e3e4dc;
+}
+
+.mra-cta a:not(.mra-btn) {
+	color: var(--mra-gold);
+}
+
+.mra-foot {
+	margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mra * {
+		transition: none !important;
+	}
+}

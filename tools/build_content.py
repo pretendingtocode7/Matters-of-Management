@@ -74,7 +74,7 @@ def buttons(*items):
     return f'<!-- wp:buttons -->\n<div class="wp-block-buttons">{join(out)}</div>\n<!-- /wp:buttons -->'
 
 
-def group(inner, c="", tag="div", full=False, width=None):
+def group(inner, c="", tag="div", full=False, width=None, anchor=""):
     a = {}
     if tag != "div":
         a["tagName"] = tag
@@ -88,9 +88,10 @@ def group(inner, c="", tag="div", full=False, width=None):
         if width:
             layout["contentSize"] = width
         a["layout"] = layout
+    ident = f' id="{anchor}"' if anchor else ""
     return (
         f"<!-- wp:group{attrs(a)} -->\n"
-        f'<{tag} class="{cls("wp-block-group", "alignfull" if full else "", c)}">{join(inner)}</{tag}>\n'
+        f'<{tag}{ident} class="{cls("wp-block-group", "alignfull" if full else "", c)}">{join(inner)}</{tag}>\n'
         f"<!-- /wp:group -->"
     )
 
@@ -724,21 +725,30 @@ def ai_assessment():
             ),
             section(
                 [
-                    h("What the assessment looks at"),
-                    p("Most AI assessments score technology and data. Ours looks at the things that decide whether a firm gets value from the tools it buys:"),
-                    ul(
+                    columns(
                         [
-                            "<strong>Leadership.</strong> Whether partners agree on why the firm is adopting AI and what it should change.",
-                            "<strong>Skills.</strong> Where the team stands today and what it will need to learn.",
-                            "<strong>Roles and workflow.</strong> Which work changes first, and what happens to the people doing it.",
-                            "<strong>Culture.</strong> How the firm has handled change before, and how much trust there is to draw on.",
-                        ]
-                    ),
-                    shortcode('[mom_assessment_link text="Start the assessment"]'),
-                    todo("Paste the assessment tool’s address in Settings → Matters of Management and the button above will link to it. Confirm the four areas match what the tool measures, and say how long it takes and what the result looks like."),
+                            [
+                                h("What the assessment covers"),
+                                p("Most AI assessments score technology and data. This one looks at the people side, in two parts, and takes about six minutes."),
+                            ],
+                            [
+                                ul(
+                                    [
+                                        "<strong>About you.</strong> Your own readiness for change and your confidence with AI.",
+                                        "<strong>About your firm.</strong> Leadership and mindset, workforce and talent, process and technology, governance and risk, and client-facing impact.",
+                                        "<strong>Your plan.</strong> Three next steps for every area, matched to where you scored, with a PDF to keep.",
+                                    ],
+                                    "mom-plain-list",
+                                )
+                            ],
+                        ],
+                        "mom-split",
+                        ["42%", "58%"],
+                    )
                 ],
-                width="46rem",
+                "mom-section--tight",
             ),
+            section([group([shortcode("[mom_assessment]")], "mom-assessment-wrap", anchor="assessment")], "mom-section--flush-top"),
             cta(),
         ]
     )

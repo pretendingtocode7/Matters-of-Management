@@ -40,9 +40,14 @@ function mom_setting_fields(): array {
 			'help'  => '',
 		),
 		'assessment_url' => array(
-			'label' => 'AI assessment tool URL',
+			'label' => 'AI assessment address (optional)',
 			'type'  => 'url',
-			'help'  => 'Until this is filled in, assessment buttons show "Coming soon" in place of a link.',
+			'help'  => 'Leave empty to use the assessment built into this site at /ai-assessment/. Fill in only to send assessment buttons somewhere else.',
+		),
+		'assessment_sheet_url' => array(
+			'label' => 'Assessment results sheet (optional)',
+			'type'  => 'url',
+			'help'  => 'A Google Apps Script web app address. When set, each completed assessment sends its role and scores there (no names or written answers), and a team dashboard link appears on the assessment.',
 		),
 	);
 }

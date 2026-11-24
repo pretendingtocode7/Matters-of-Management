@@ -5,7 +5,8 @@
  * [mom_events]            Upcoming and past speaking engagements.
  * [mom_works]             Published works grouped by type.
  * [mom_partners]          Partner network.
- * [mom_assessment_link]   Button to the AI assessment tool.
+ * [mom_assessment_link]   Button to the AI assessment.
+ * [mom_assessment]        The AI readiness assessment itself.
  * [mom_contact_details]   Email, phone and LinkedIn from Settings.
  *
  * @package MomCore
@@ -291,13 +292,33 @@ add_shortcode(
 		$atts = shortcode_atts( array( 'text' => 'Take the AI assessment' ), $atts, 'mom_assessment_link' );
 		$url  = mom_setting( 'assessment_url' );
 		if ( '' === $url ) {
-			return '<p class="mom-coming-soon">The assessment opens soon. <a href="' . esc_url( home_url( '/contact/' ) ) . '">Ask to be told when it does</a>.</p>';
+			$url = home_url( '/ai-assessment/#assessment' );
 		}
 		return sprintf(
 			'<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="%s" rel="noopener">%s</a></div></div>',
 			esc_url( $url ),
 			esc_html( $atts['text'] )
 		);
+	}
+);
+
+add_shortcode(
+	'mom_assessment',
+	static function (): string {
+		$base = plugin_dir_url( MOM_CORE_FILE ) . 'assessment/';
+		wp_enqueue_style( 'mom-assessment', $base . 'assessment.css', array(), MOM_CORE_VERSION );
+		wp_enqueue_script( 'mom-assessment-data', $base . 'assessment-data.js', array(), MOM_CORE_VERSION, true );
+		wp_enqueue_script( 'mom-assessment', $base . 'assessment.js', array( 'mom-assessment-data' ), MOM_CORE_VERSION, true );
+
+		$email  = mom_setting( 'public_email' );
+		$config = array(
+			'contactUrl'    => home_url( '/contact/' ),
+			'contactEmail'  => is_email( $email ) ? $email : 'hello@mattersofmanagement.com',
+			'sheetEndpoint' => mom_setting( 'assessment_sheet_url' ),
+		);
+		wp_add_inline_script( 'mom-assessment', 'window.MRA_CONFIG = ' . wp_json_encode( $config ) . ';', 'before' );
+
+		return '<div class="mra" id="mra-app"><noscript>The assessment needs JavaScript. Please turn it on in your browser, or <a href="' . esc_url( home_url( '/contact/' ) ) . '">contact us</a> and we will send it another way.</noscript></div>';
 	}
 );
 
@@ -339,7 +360,7 @@ add_filter(
 		if ( ! is_string( $html ) || ! str_contains( $html, '[mom_' ) ) {
 			return $html;
 		}
-		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form' );
+		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form', 'mom_assessment' );
 		$regex = get_shortcode_regex( $tags );
 		return (string) preg_replace_callback( "/$regex/", 'do_shortcode_tag', shortcode_unautop( $html ) );
 	}

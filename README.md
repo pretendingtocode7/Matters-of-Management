@@ -60,3 +60,9 @@ Never commit the token. If the repository is renamed or moved, also set `define(
 ## Third-party assets
 
 Inter is licensed under the SIL Open Font License 1.1.
+
+## AI readiness assessment
+
+The assessment lives in `plugins/mom-core/assessment/` (styles, questions and plan content, and the script) and appears on the site through the `[mom_assessment]` shortcode on the AI assessment page. Questions, score summaries and the next steps for each level are all in `assessment-data.js`.
+
+`python3 tools/build_assessment.py` builds the same assessment as one standalone HTML file in `dist/`, for sharing outside the site.
