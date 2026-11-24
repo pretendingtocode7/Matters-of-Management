@@ -45,6 +45,11 @@ function mom_aia_shortcode(): string {
 	$config = mom_aia_config();
 	wp_add_inline_script( 'mom-ai-assessment', 'window.MRA_CONFIG = ' . wp_json_encode( $config ) . ';', 'before' );
 
+	$wording = mom_aia_wording_script();
+	if ( '' !== $wording ) {
+		wp_add_inline_script( 'mom-ai-assessment-data', $wording, 'after' );
+	}
+
 	return '<div class="mra" id="mra-app"><noscript>The assessment needs JavaScript. Please turn it on in your browser, or <a href="' . esc_url( $config['contactUrl'] ) . '">contact us</a> and we will send it another way.</noscript></div>';
 }
 

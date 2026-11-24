@@ -93,7 +93,7 @@ add_action(
 add_filter(
 	'plugin_action_links_' . plugin_basename( MOM_AIA_FILE ),
 	static function ( array $links ): array {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=mom-ai-assessment' ) ) . '">Settings</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=mom-ai-assessment' ) ) . '">Settings</a>', '<a href="' . esc_url( admin_url( 'options-general.php?page=mom-ai-assessment&tab=wording' ) ) . '">Wording</a>' );
 		return $links;
 	}
 );
@@ -105,9 +105,24 @@ function mom_aia_render_settings(): void {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only chooses which tab to show.
+	$tab  = isset( $_GET['tab'] ) && 'wording' === sanitize_key( wp_unslash( $_GET['tab'] ) ) ? 'wording' : 'settings';
+	$base = admin_url( 'options-general.php?page=mom-ai-assessment' );
 	?>
 	<div class="wrap">
 		<h1>AI Readiness Assessment</h1>
+		<nav class="nav-tab-wrapper">
+			<a class="nav-tab <?php echo 'settings' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( $base ); ?>">Settings</a>
+			<a class="nav-tab <?php echo 'wording' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'tab', 'wording', $base ) ); ?>">Wording</a>
+		</nav>
+		<?php
+		if ( 'wording' === $tab ) {
+			mom_aia_render_wording();
+			echo '</div>';
+			return;
+		}
+		?>
 		<p>Version <?php echo esc_html( MOM_AIA_VERSION ); ?>. Add the assessment to any page with the shortcode <code>[ai_readiness_assessment]</code>.</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'mom_aia' ); ?>
@@ -125,7 +140,7 @@ function mom_aia_render_settings(): void {
 			<?php submit_button(); ?>
 		</form>
 		<h2>Updates</h2>
-		<p>New versions arrive from GitHub releases and show on Dashboard → Updates like any other plugin. The questions, score summaries and next steps live in one file, <code>assets/assessment-data.js</code>, so a wording change is a one-file edit followed by a release.</p>
+		<p>New versions arrive from GitHub releases and show on Dashboard → Updates like any other plugin. Changes made on the Wording tab are kept when the plugin updates.</p>
 	</div>
 	<?php
 }
