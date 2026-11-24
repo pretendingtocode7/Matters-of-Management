@@ -11,12 +11,16 @@
 defined( 'ABSPATH' ) || exit;
 
 $mom_link = static fn( string $path ): string => esc_url( home_url( $path ) );
+
+// The logo goes to the Home page, wherever that page lives (/home/ when another page is set as the front page).
+$mom_home_page = get_page_by_path( 'home', OBJECT, 'page' );
+$mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_status ? get_permalink( $mom_home_page ) : home_url( '/' ) );
 ?>
 <!-- wp:group {"tagName":"footer","align":"full","className":"mom-footer","layout":{"type":"constrained","contentSize":"70rem"}} -->
 <footer class="wp-block-group alignfull mom-footer"><!-- wp:columns {"className":"mom-footer__cols"} -->
 <div class="wp-block-columns mom-footer__cols"><!-- wp:column {"width":"30%"} -->
 <div class="wp-block-column" style="flex-basis:30%"><!-- wp:image {"className":"mom-footer__logo","sizeSlug":"full","linkDestination":"custom"} -->
-<figure class="wp-block-image size-full mom-footer__logo"><a href="<?php echo $mom_link( '/' ); // phpcs:ignore ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-light.png' ) ); ?>" alt="Matters of Management home" width="894" height="221"/></a></figure>
+<figure class="wp-block-image size-full mom-footer__logo"><a href="<?php echo $mom_home; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-light.png' ) ); ?>" alt="Matters of Management home" width="894" height="221"/></a></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
@@ -33,7 +37,7 @@ $mom_link = static fn( string $path ): string => esc_url( home_url( $path ) );
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:list {"className":"mom-footer__list"} -->
 <ul class="wp-block-list mom-footer__list"><!-- wp:list-item -->
-<li><a href="<?php echo $mom_link( '/' ); // phpcs:ignore ?>">Home</a></li>
+<li><a href="<?php echo $mom_home; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>">Home</a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

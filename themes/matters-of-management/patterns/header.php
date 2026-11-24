@@ -11,11 +11,15 @@
 defined( 'ABSPATH' ) || exit;
 
 $mom_link = static fn( string $path ): string => esc_url( home_url( $path ) );
+
+// The logo goes to the Home page, wherever that page lives (/home/ when another page is set as the front page).
+$mom_home_page = get_page_by_path( 'home', OBJECT, 'page' );
+$mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_status ? get_permalink( $mom_home_page ) : home_url( '/' ) );
 ?>
 <!-- wp:group {"tagName":"header","align":"full","className":"mom-header","layout":{"type":"constrained","contentSize":"70rem"}} -->
 <header class="wp-block-group alignfull mom-header"><!-- wp:group {"className":"mom-header__row","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group mom-header__row"><!-- wp:image {"className":"mom-logo","sizeSlug":"full","linkDestination":"custom"} -->
-<figure class="wp-block-image size-full mom-logo"><a href="<?php echo $mom_link( '/' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in closure. ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo.png' ) ); ?>" alt="Matters of Management home" width="894" height="221"/></a></figure>
+<figure class="wp-block-image size-full mom-logo"><a href="<?php echo $mom_home; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo.png' ) ); ?>" alt="Matters of Management home" width="894" height="221"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:navigation {"overlayMenu":"mobile","className":"mom-nav","layout":{"type":"flex","justifyContent":"right"}} -->
