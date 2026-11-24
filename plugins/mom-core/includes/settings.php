@@ -134,6 +134,8 @@ function mom_render_settings_page(): void {
 		<hr />
 		<h2>Site setup</h2>
 		<p>Setup creates any of the standard pages that are missing and sets the home page and Insights page. It never overwrites or deletes a page that already exists, so it is safe to run again.</p>
+		<?php mom_render_page_status(); ?>
+		<h3>Last setup run</h3>
 		<?php mom_render_setup_report(); ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="mom_run_setup" />

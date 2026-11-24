@@ -72,7 +72,7 @@ function mom_run_setup(): void {
 			$report[] = sprintf( 'Could not create "%s": %s', $page['title'], $page_id->get_error_message() );
 			continue;
 		}
-		update_post_meta( $page_id, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page_id ) ) );
+		update_post_meta( $page_id, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page_id, 'raw' ) ) );
 		$report[] = sprintf( 'Created page "%s" (/%s/).', $page['title'], $slug );
 	}
 
@@ -399,7 +399,7 @@ function mom_refresh_seeded_page( WP_Post $page, string $content ): bool {
 	}
 
 	update_post_meta( $page->ID, '_mom_seeded', MOM_CORE_VERSION );
-	update_post_meta( $page->ID, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page->ID ) ) );
+	update_post_meta( $page->ID, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page->ID, 'raw' ) ) );
 	return true;
 }
 
@@ -412,6 +412,84 @@ add_action(
 		}
 		update_option( 'mom_core_version', MOM_CORE_VERSION );
 		mom_run_setup();
+	}
+);
+
+/**
+ * The current starter content for one page, ready to save.
+ *
+ * @param string $slug Page slug from mom_seed_pages().
+ */
+function mom_starter_content( string $slug ): string {
+	$file    = MOM_CORE_DIR . 'content/' . $slug . '.html';
+	$content = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled file.
+	$theme   = wp_make_link_relative( get_theme_root_uri( 'matters-of-management' ) . '/matters-of-management' );
+	return str_replace( '{{theme}}', $theme, $content );
+}
+
+/**
+ * List each starter page with whether it matches the current layout.
+ * Pages that were edited by hand get a button to replace them on request.
+ */
+function mom_render_page_status(): void {
+	echo '<table class="widefat striped" style="max-width:52rem"><thead><tr><th>Page</th><th>Status</th><th></th></tr></thead><tbody>';
+	foreach ( mom_seed_pages() as $slug => $page ) {
+		if ( 'insights' === $slug ) {
+			continue;
+		}
+		$existing = get_page_by_path( $slug, OBJECT, 'page' );
+		$current  = mom_starter_content( $slug );
+		$button   = '';
+
+		if ( ! $existing ) {
+			$status = 'Missing. Run setup to create it.';
+		} elseif ( trim( $existing->post_content ) === trim( $current ) ) {
+			$status = 'Up to date with the latest layout.';
+		} else {
+			$status = 'Different from the latest layout. It was edited on this site, so updates leave it alone.';
+			$button = sprintf(
+				'<form method="post" action="%s"><input type="hidden" name="action" value="mom_reset_page" /><input type="hidden" name="mom_slug" value="%s" />%s<button type="submit" class="button">Replace with latest layout</button></form>',
+				esc_url( admin_url( 'admin-post.php' ) ),
+				esc_attr( $slug ),
+				wp_nonce_field( 'mom_reset_page_' . $slug, '_wpnonce', true, false )
+			);
+		}
+
+		printf(
+			'<tr><td><strong>%s</strong><br /><code>/%s/</code></td><td>%s</td><td>%s</td></tr>',
+			esc_html( $existing ? $existing->post_title : $page['title'] ),
+			esc_html( $slug ),
+			esc_html( $status ),
+			$button // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above from escaped parts.
+		);
+	}
+	echo '</tbody></table><p class="description">Replacing a page overwrites its text with the latest starter version. The previous version stays in the page\'s revision history.</p>';
+}
+
+add_action(
+	'admin_post_mom_reset_page',
+	static function (): void {
+		$slug = isset( $_POST['mom_slug'] ) ? sanitize_key( wp_unslash( $_POST['mom_slug'] ) ) : '';
+		if ( ! current_user_can( 'manage_options' ) || ! isset( mom_seed_pages()[ $slug ] ) ) {
+			wp_die( 'You do not have permission to replace this page.', 403 );
+		}
+		check_admin_referer( 'mom_reset_page_' . $slug );
+
+		$page    = get_page_by_path( $slug, OBJECT, 'page' );
+		$content = mom_starter_content( $slug );
+		if ( $page && '' !== trim( $content ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_content' => wp_slash( $content ),
+				)
+			);
+			update_post_meta( $page->ID, '_wp_page_template', 'page-landing' );
+			update_post_meta( $page->ID, '_mom_seeded', MOM_CORE_VERSION );
+			update_post_meta( $page->ID, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page->ID, 'raw' ) ) );
+		}
+		wp_safe_redirect( admin_url( 'options-general.php?page=mom-settings' ) );
+		exit;
 	}
 );
 
