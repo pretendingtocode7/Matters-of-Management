@@ -11,7 +11,7 @@ import pathlib
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-src = root / "plugins" / "mom-core" / "assessment"
+src = root / "plugins" / "mom-ai-assessment" / "assets"
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / "dist" / "ai-readiness-assessment.html"
 
 css = (src / "assessment.css").read_text(encoding="utf-8")

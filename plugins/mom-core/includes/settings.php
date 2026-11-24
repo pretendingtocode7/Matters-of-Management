@@ -42,12 +42,7 @@ function mom_setting_fields(): array {
 		'assessment_url' => array(
 			'label' => 'AI assessment address (optional)',
 			'type'  => 'url',
-			'help'  => 'Leave empty to use the assessment built into this site at /ai-assessment/. Fill in only to send assessment buttons somewhere else.',
-		),
-		'assessment_sheet_url' => array(
-			'label' => 'Assessment results sheet (optional)',
-			'type'  => 'url',
-			'help'  => 'A Google Apps Script web app address. When set, each completed assessment sends its role and scores there (no names or written answers), and a team dashboard link appears on the assessment.',
+			'help'  => 'Leave empty to use the assessment on this site at /ai-assessment/ (AI Readiness Assessment plugin). Fill in only to send assessment buttons somewhere else.',
 		),
 	);
 }

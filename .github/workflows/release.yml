@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes a GitHub release with the two zip files that sites update from.
+# Publishes a GitHub release with the three zip files that sites update from.
 # Run it from the Actions tab (Release → Run workflow), or push a tag such as
 # v1.0.1. The version comes from the plugin and theme headers. Sites running
 # the plugin then see the update on Dashboard → Updates.
@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir dist
           (cd plugins && zip -qr ../dist/mom-core.zip mom-core -x '*.DS_Store')
+          (cd plugins && zip -qr ../dist/mom-ai-assessment.zip mom-ai-assessment -x '*.DS_Store')
           (cd themes && zip -qr ../dist/matters-of-management.zip matters-of-management -x '*.DS_Store')
       - name: Publish release
         env:
@@ -38,7 +39,7 @@ jobs:
           TAG: v${{ steps.version.outputs.version }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/mom-core.zip dist/matters-of-management.zip --clobber
+            gh release upload "$TAG" dist/mom-core.zip dist/mom-ai-assessment.zip dist/matters-of-management.zip --clobber
           else
-            gh release create "$TAG" dist/mom-core.zip dist/matters-of-management.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+            gh release create "$TAG" dist/mom-core.zip dist/mom-ai-assessment.zip dist/matters-of-management.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
           fi

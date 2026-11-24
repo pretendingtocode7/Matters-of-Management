@@ -320,6 +320,18 @@ function mom_run_setup(): void {
 		$seeded[ $key ] = 1;
 	}
 
+	// Switch on the AI Readiness Assessment plugin once, when it is installed. After that it is left alone.
+	if ( empty( $seeded['assessment-plugin'] ) && file_exists( WP_PLUGIN_DIR . '/mom-ai-assessment/mom-ai-assessment.php' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		if ( ! is_plugin_active( 'mom-ai-assessment/mom-ai-assessment.php' ) ) {
+			$activated = activate_plugin( 'mom-ai-assessment/mom-ai-assessment.php' );
+			$report[]  = is_wp_error( $activated )
+				? 'Could not switch on the AI Readiness Assessment plugin: ' . $activated->get_error_message()
+				: 'Switched on the AI Readiness Assessment plugin.';
+		}
+		$seeded['assessment-plugin'] = 1;
+	}
+
 	update_option( 'mom_seeded_entries', $seeded, false );
 
 	update_option(

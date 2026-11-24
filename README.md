@@ -63,6 +63,8 @@ Inter is licensed under the SIL Open Font License 1.1.
 
 ## AI readiness assessment
 
-The assessment lives in `plugins/mom-core/assessment/` (styles, questions and plan content, and the script) and appears on the site through the `[mom_assessment]` shortcode on the AI assessment page. Questions, score summaries and the next steps for each level are all in `assessment-data.js`.
+The assessment is its own plugin, `plugins/mom-ai-assessment/`, so it can be installed and updated on any WordPress site with or without the rest of this project. Add it to a page with `[ai_readiness_assessment]` (the site's AI assessment page uses the earlier name, `[mom_assessment]`, which still works). Its settings are under Settings → AI Readiness Assessment. Questions, score summaries and the next steps for each level are all in `assets/assessment-data.js`.
+
+It updates the same way as the theme and the core plugin: each release attaches `mom-ai-assessment.zip`, and the new version shows on Dashboard → Updates.
 
 `python3 tools/build_assessment.py` builds the same assessment as one standalone HTML file in `dist/`, for sharing outside the site.

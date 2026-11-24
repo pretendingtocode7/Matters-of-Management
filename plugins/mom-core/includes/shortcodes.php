@@ -6,7 +6,7 @@
  * [mom_works]             Published works grouped by type.
  * [mom_partners]          Partner network.
  * [mom_assessment_link]   Button to the AI assessment.
- * [mom_assessment]        The AI readiness assessment itself.
+ * [mom_assessment]        The AI readiness assessment (from the AI Readiness Assessment plugin).
  * [mom_contact_details]   Email, phone and LinkedIn from Settings.
  *
  * @package MomCore
@@ -302,24 +302,24 @@ add_shortcode(
 	}
 );
 
-add_shortcode(
-	'mom_assessment',
-	static function (): string {
-		$base = plugin_dir_url( MOM_CORE_FILE ) . 'assessment/';
-		wp_enqueue_style( 'mom-assessment', $base . 'assessment.css', array(), MOM_CORE_VERSION );
-		wp_enqueue_script( 'mom-assessment-data', $base . 'assessment-data.js', array(), MOM_CORE_VERSION, true );
-		wp_enqueue_script( 'mom-assessment', $base . 'assessment.js', array( 'mom-assessment-data' ), MOM_CORE_VERSION, true );
-
-		$email  = mom_setting( 'public_email' );
-		$config = array(
-			'contactUrl'    => home_url( '/contact/' ),
-			'contactEmail'  => is_email( $email ) ? $email : 'hello@mattersofmanagement.com',
-			'sheetEndpoint' => mom_setting( 'assessment_sheet_url' ),
+/*
+ * The assessment itself comes from the separate AI Readiness Assessment plugin.
+ * If that plugin is off, the page shows a short note in place of a raw shortcode.
+ */
+add_action(
+	'init',
+	static function (): void {
+		if ( shortcode_exists( 'mom_assessment' ) ) {
+			return;
+		}
+		add_shortcode(
+			'mom_assessment',
+			static function (): string {
+				return '<p class="mom-coming-soon">The assessment is being updated. <a href="' . esc_url( home_url( '/contact/' ) ) . '">Contact us</a> and we will send it to you.</p>';
+			}
 		);
-		wp_add_inline_script( 'mom-assessment', 'window.MRA_CONFIG = ' . wp_json_encode( $config ) . ';', 'before' );
-
-		return '<div class="mra" id="mra-app"><noscript>The assessment needs JavaScript. Please turn it on in your browser, or <a href="' . esc_url( home_url( '/contact/' ) ) . '">contact us</a> and we will send it another way.</noscript></div>';
-	}
+	},
+	20
 );
 
 add_shortcode(
