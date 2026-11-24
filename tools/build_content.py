@@ -432,38 +432,44 @@ def services():
             "Services",
         )
     ]
+
+    # Jump links to the four areas.
+    blocks.append(
+        section(
+            [ul([f'<a href="#{key}">{SERVICES[key][0]}</a>' for key in ORDER], "mom-jump")],
+            "mom-section--tight",
+        )
+    )
+
     inner = []
     for key in ORDER:
         name, icon, _, intro, items = SERVICES[key]
         svc = [group([h(title, 3, anchor=slug), p(text)], "mom-service") for title, slug, text in items]
         inner.append(
             columns(
-                [[group([h(name, anchor=key), p(intro)], f"mom-icon mom-icon--round mom-icon--{icon}")], [group(svc, "mom-service-list")]],
-                "mom-service-group",
-                ["34%", "66%"],
+                [[group([h(name, anchor=key), p(intro)], f"mom-area mom-icon mom-icon--{icon}")], [group(svc, "mom-service-list")]],
+                f"mom-service-group mom-service-group--{key}",
+                ["36%", "64%"],
             )
         )
-    blocks.append(section(inner))
+    blocks.append(section(inner, "mom-section--flush-top"))
+
     blocks.append(
         section(
             [
-                group(
+                eyebrow("Getting started"),
+                h("How an engagement starts"),
+                columns(
                     [
-                        eyebrow("Getting started"),
-                        h("How an engagement starts"),
-                        ul(
-                            [
-                                "<strong>A conversation.</strong> We talk through the firm’s goals, its people and what has already been tried.",
-                                "<strong>A proposal.</strong> You receive a scope, a timeline and a fee in plain terms.",
-                                "<strong>The work.</strong> Engagements run as a monthly fractional arrangement, a defined project or a single facilitated session, depending on the need.",
-                            ]
-                        ),
-                        todo("Confirm how engagements are structured and priced (retainer, project, day rate) and adjust the three steps above."),
+                        [group([h("A conversation", 3), p("We talk through the firm’s goals, its people and what has already been tried.")], "mom-step")],
+                        [group([h("A proposal", 3), p("You receive a scope, a timeline and a fee in plain terms.")], "mom-step")],
+                        [group([h("The work", 3), p("Engagements run as a monthly fractional arrangement, a defined project or a single facilitated session, depending on the need.")], "mom-step")],
                     ],
-                )
+                    "mom-steps",
+                ),
+                todo("Confirm how engagements are structured and priced (retainer, project, day rate) and adjust the three steps above."),
             ],
             "mom-band-ink",
-            width="52rem",
         )
     )
     blocks.append(cta())

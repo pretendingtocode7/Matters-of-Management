@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.4.6
+Version: 1.4.7
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1360,4 +1360,155 @@ mark.has-inline-color {
 .mom-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
 	border: 0;
 	box-shadow: none;
+}
+
+/* ---------- Services page ---------- */
+
+.mom-jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mom-jump a {
+	display: inline-block;
+	padding: 0.55rem 1.1rem;
+	border: 1.5px solid var(--mom-ink);
+	border-radius: 999px;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.mom-jump a:hover {
+	background: var(--mom-ink);
+	color: var(--mom-paper);
+}
+
+.mom-service-group {
+	align-items: flex-start;
+	scroll-margin-top: 1.5rem;
+}
+
+/* Each area opens with a coloured card, in the same four colours as the home page. */
+.mom-area {
+	position: sticky;
+	top: 1.5rem;
+	padding: 1.75rem 1.6rem 2.25rem;
+	border-radius: 0.6rem 0.6rem 2.75rem 0.6rem;
+	background: var(--mom-gold);
+	--mom-text: var(--mom-ink);
+	--mom-head: var(--mom-ink);
+}
+
+.mom-area.mom-icon::after {
+	top: 1.75rem;
+	left: 1.6rem;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: var(--mom-ink);
+}
+
+.mom-area.mom-icon::before {
+	width: 2.75rem;
+	height: 2.75rem;
+	margin-bottom: 1.25rem;
+	background-color: var(--mom-gold);
+}
+
+.mom-area h2 {
+	margin: 0 0 0.6rem;
+	font-size: 1.9rem;
+}
+
+.mom-area p {
+	margin: 0;
+}
+
+.mom-service-group--leadership .mom-area {
+	background: var(--mom-cream);
+}
+
+.mom-service-group--growth .mom-area {
+	background: var(--mom-sage);
+}
+
+.mom-service-group--change .mom-area {
+	--mom-text: #eceee4;
+	--mom-head: var(--mom-paper);
+	background: var(--mom-olive);
+}
+
+.mom-service-list {
+	gap: 0;
+}
+
+.mom-service-list .mom-service {
+	padding: 1.4rem 0;
+	border-top: 1px solid var(--mom-line);
+	border-radius: 0;
+	background: transparent;
+}
+
+.mom-service-list .mom-service:first-child {
+	padding-top: 0.25rem;
+	border-top: 0;
+}
+
+.mom-service h3 {
+	font-size: 1.3rem;
+}
+
+.mom-service p {
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+/* Numbered steps: the order matters here, so the numbers carry meaning. */
+.mom-steps {
+	gap: 0.75rem;
+	margin-top: 2rem;
+	counter-reset: mom-step;
+}
+
+.mom-step {
+	height: 100%;
+	padding: 1.5rem 1.4rem 1.9rem;
+	border-radius: 0.6rem 0.6rem 2.25rem 0.6rem;
+	background: rgba(255, 255, 255, 0.08);
+	box-sizing: border-box;
+	counter-increment: mom-step;
+}
+
+.mom-step::before {
+	content: counter(mom-step);
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	margin-bottom: 1.1rem;
+	border-radius: 50%;
+	background: var(--mom-gold);
+	color: var(--mom-ink);
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.mom-step h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1.3rem;
+}
+
+.mom-step p {
+	margin: 0;
+}
+
+@media (max-width: 781px) {
+	.mom-area {
+		position: static;
+	}
 }
