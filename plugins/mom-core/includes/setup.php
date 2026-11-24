@@ -227,6 +227,110 @@ function mom_run_setup(): void {
 		$seeded['book-train-your-successor'] = 1;
 	}
 
+	// Cover for Train Your Successor, from the image bundled with this plugin.
+	if ( empty( $seeded['book-tys-cover'] ) ) {
+		$books = get_posts(
+			array(
+				'post_type'   => 'mom_work',
+				'post_status' => 'any',
+				's'           => 'Train Your Successor',
+				'numberposts' => 5,
+			)
+		);
+		foreach ( $books as $book ) {
+			if ( str_starts_with( $book->post_title, 'Train Your Successor' ) && ! has_post_thumbnail( $book ) ) {
+				mom_attach_bundled_cover( $book->ID, 'train-your-successor-cover.png', 'Cover of Train Your Successor by Rachel Anevski' );
+				$report[] = 'Added the cover to "Train Your Successor" under Published works.';
+				break;
+			}
+		}
+		$seeded['book-tys-cover'] = 1;
+	}
+
+	// Features, interviews and articles from elsewhere.
+	$works = array(
+		'work-cpatrendlines-disruptors' => array(
+			'title'   => 'Rachel Anevski: Next Leaders Won’t Develop by Accident',
+			'excerpt' => 'A conversation with Liz Farr on why firms can no longer wait for leaders to rise through the ranks, and how to train, mentor and keep them on purpose.',
+			'source'  => 'CPA Trendlines, The Disruptors',
+			'year'    => '2026',
+			'url'     => 'https://cpatrendlines.com/2026/09/22/rachel-anevski-your-next-leader-will-not-develop-by-accident-the-disruptors/',
+			'type'    => 'Features and interviews',
+			'status'  => 'publish',
+		),
+		'work-datamatics-cpa-talk'      => array(
+			'title'   => 'Culture & Capital: People Power in CPA Practice',
+			'excerpt' => 'A panel on hybrid and remote teams, belonging, keeping talent through leadership development, and staying people-first through outsourcing and private equity.',
+			'source'  => 'Datamatics CPA Talk Series (video)',
+			'year'    => '2025',
+			'url'     => 'https://www.youtube.com/watch?v=dmNmVBBU57c',
+			'type'    => 'Features and interviews',
+			'status'  => 'publish',
+		),
+		'work-ipa-future-leaders'       => array(
+			'title'   => 'A Future Leaders Framework to Ensure Accounting Firm Succession',
+			'excerpt' => 'Why technical skill alone no longer keeps a firm stable, and how belonging, empathy, structured mentorship, business acumen and ethical modeling build partner readiness.',
+			'source'  => 'INSIDE Public Accounting, Perspectives from the Profession',
+			'year'    => '2025',
+			'url'     => 'https://insidepublicaccounting.com/2025/12/05/perspectives-from-the-profession-a-future-leaders-framework-to-ensure-accounting-firm-succession/',
+			'type'    => 'Articles',
+			'status'  => 'publish',
+		),
+		// LinkedIn posts: saved as drafts until someone fills in the title and a line of description.
+		'work-linkedin-fear-giving'     => array(
+			'title'   => 'LinkedIn post: why people fear giving others… (title to finish)',
+			'excerpt' => '',
+			'source'  => 'LinkedIn',
+			'year'    => '',
+			'url'     => 'https://www.linkedin.com/posts/workplace-architect_delving-into-why-people-fear-giving-others-activity-7411076229233229824-Qdip',
+			'type'    => 'Articles',
+			'status'  => 'draft',
+		),
+		'work-linkedin-alexander-lee'   => array(
+			'title'   => 'LinkedIn post by Alexander Lee, CPA about Dr. Rachel Anevski (title to finish)',
+			'excerpt' => '',
+			'source'  => 'LinkedIn',
+			'year'    => '',
+			'url'     => 'https://www.linkedin.com/posts/alexander-lee-cpa_dr-rachel-anevski-dba-maob-phr-shrm-cp-activity-7393747325954793473-ZuZO',
+			'type'    => 'Features and interviews',
+			'status'  => 'draft',
+		),
+		'work-linkedin-ipa-modern-firm' => array(
+			'title'   => 'Running the Modern Firm: The 2026 State of… (title to finish)',
+			'excerpt' => '',
+			'source'  => 'INSIDE Public Accounting',
+			'year'    => '2026',
+			'url'     => 'https://www.linkedin.com/posts/ipainsider_running-the-modern-firm-the-2026-state-of-activity-7503135400308203520--rLo',
+			'type'    => 'Features and interviews',
+			'status'  => 'draft',
+		),
+	);
+	foreach ( $works as $key => $work ) {
+		if ( ! empty( $seeded[ $key ] ) ) {
+			continue;
+		}
+		$work_id = wp_insert_post(
+			array(
+				'post_type'    => 'mom_work',
+				'post_status'  => $work['status'],
+				'post_title'   => $work['title'],
+				'post_excerpt' => $work['excerpt'],
+				'meta_input'   => array_filter(
+					array(
+						'_mom_work_source' => $work['source'],
+						'_mom_work_year'   => $work['year'],
+						'_mom_work_url'    => $work['url'],
+					)
+				),
+			)
+		);
+		if ( $work_id && ! is_wp_error( $work_id ) ) {
+			wp_set_object_terms( $work_id, $work['type'], 'mom_work_type' );
+			$report[] = sprintf( 'Added "%s" under Published works%s.', $work['title'], 'draft' === $work['status'] ? ' as a draft' : '' );
+		}
+		$seeded[ $key ] = 1;
+	}
+
 	// Fuller book details: summary, co-author credit, Amazon link and cover. Only fields nobody has changed are touched.
 	if ( empty( $seeded['book-details'] ) ) {
 		$books = get_posts(
@@ -571,3 +675,40 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Set a published work's image from a file bundled in this plugin's content folder.
+ *
+ * @param int    $post_id Published-work post ID.
+ * @param string $file    File name inside content/.
+ * @param string $alt     Alternative text.
+ */
+function mom_attach_bundled_cover( int $post_id, string $file, string $alt ): void {
+	$source = MOM_CORE_DIR . 'content/' . basename( $file );
+	if ( ! is_readable( $source ) ) {
+		return;
+	}
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	// media_handle_sideload() moves the file, so hand it a copy.
+	$tmp = wp_tempnam( $file );
+	if ( ! $tmp || ! copy( $source, $tmp ) ) {
+		return;
+	}
+	$cover_id = media_handle_sideload(
+		array(
+			'name'     => basename( $file ),
+			'tmp_name' => $tmp,
+		),
+		$post_id,
+		$alt
+	);
+	if ( is_wp_error( $cover_id ) ) {
+		wp_delete_file( $tmp );
+		return;
+	}
+	set_post_thumbnail( $post_id, (int) $cover_id );
+	update_post_meta( (int) $cover_id, '_wp_attachment_image_alt', $alt );
+}
