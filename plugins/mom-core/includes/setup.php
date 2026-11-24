@@ -207,6 +207,26 @@ function mom_run_setup(): void {
 		$seeded['book-accounting-for-times'] = 1;
 	}
 
+	if ( empty( $seeded['book-train-your-successor'] ) ) {
+		$book_id = wp_insert_post(
+			array(
+				'post_type'    => 'mom_work',
+				'post_status'  => 'publish',
+				'post_title'   => 'Train Your Successor™: Strategies to Train and Retain Future Leaders in Public Accounting Firms',
+				'post_excerpt' => 'Future firm leaders rarely appear by working their way up the ranks alone. Drawing on doctoral research and interviews with CPA firm leaders, this book sets out a deliberate way to train, mentor and keep the people who will run the firm next.',
+				'meta_input'   => array(
+					'_mom_work_url'  => 'https://www.amazon.com/dp/B0FTK3F8S1',
+					'_mom_work_year' => '2025',
+				),
+			)
+		);
+		if ( $book_id && ! is_wp_error( $book_id ) ) {
+			wp_set_object_terms( $book_id, 'Books', 'mom_work_type' );
+			$report[] = 'Added the book "Train Your Successor" under Published works.';
+		}
+		$seeded['book-train-your-successor'] = 1;
+	}
+
 	// Fuller book details: summary, co-author credit, Amazon link and cover. Only fields nobody has changed are touched.
 	if ( empty( $seeded['book-details'] ) ) {
 		$books = get_posts(
