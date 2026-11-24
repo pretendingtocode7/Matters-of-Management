@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       AI Readiness Assessment
  * Description:       A two-part AI readiness assessment for firm leaders. Scores the person and the firm, then gives a plan with three next steps for every area and a PDF to download. Add it to any page with [ai_readiness_assessment].
- * Version:           1.5.4
+ * Version:           1.5.5
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Matters of Management
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MOM_AIA_VERSION', '1.5.4' );
+define( 'MOM_AIA_VERSION', '1.5.5' );
 define( 'MOM_AIA_FILE', __FILE__ );
 define( 'MOM_AIA_DIR', plugin_dir_path( __FILE__ ) );
 

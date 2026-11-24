@@ -539,16 +539,26 @@ function mom_refresh_seeded_page( WP_Post $page, string $content ): bool {
 	return true;
 }
 
-// After the plugin files are updated, bring untouched starter pages up to date.
+/*
+ * After the plugin files are updated, bring untouched starter pages and starter
+ * entries up to date. This runs on the first page load of any kind, signed in or
+ * not, so a refresh of the site is enough. The version is saved first, which
+ * stops two visitors from running it at the same moment.
+ */
 add_action(
-	'admin_init',
+	'init',
 	static function (): void {
-		if ( MOM_CORE_VERSION === get_option( 'mom_core_version' ) || ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+		if ( MOM_CORE_VERSION === get_option( 'mom_core_version' ) || wp_doing_ajax() || wp_doing_cron() ) {
 			return;
 		}
 		update_option( 'mom_core_version', MOM_CORE_VERSION );
+
+		// The content comes from this plugin's own files, so it is saved exactly as written, whoever triggered the update.
+		kses_remove_filters();
 		mom_run_setup();
-	}
+		kses_init();
+	},
+	20
 );
 
 /**
