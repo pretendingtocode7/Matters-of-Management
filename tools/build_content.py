@@ -606,7 +606,6 @@ def thought_leadership():
                                     ],
                                     "mom-panel mom-panel--olive",
                                 ),
-                                todo('"Insights" is a working name for the articles section. To rename it, change the page title under Pages and the menu labels in Appearance → Editor.'),
                             ],
                         ],
                         "mom-split",
