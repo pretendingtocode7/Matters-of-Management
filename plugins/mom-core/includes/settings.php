@@ -39,6 +39,11 @@ function mom_setting_fields(): array {
 			'type'  => 'url',
 			'help'  => '',
 		),
+		'zoho_form'      => array(
+			'label' => 'Zoho contact form',
+			'type'  => 'embed',
+			'help'  => 'Paste the embed code from Zoho CRM (Setup → Webforms → Embed options → Source code). When this is filled in, the Contact page shows the Zoho form in place of the built-in one. Empty it to bring the built-in form back.',
+		),
 		'assessment_url' => array(
 			'label' => 'AI assessment address (optional)',
 			'type'  => 'url',
@@ -58,6 +63,39 @@ function mom_setting( string $key ): string {
 }
 
 /**
+ * Pull the form id and address out of a Zoho CRM web form embed code.
+ *
+ * Only those two values are kept, and only when the script comes from Zoho CRM
+ * itself, so nothing else pasted into the box can reach the page.
+ *
+ * @param string $code Embed code, or the stored "id address" pair.
+ * @return array{id:string,src:string}|null
+ */
+function mom_parse_zoho_embed( string $code ): ?array {
+	$code = html_entity_decode( $code, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	if ( ! preg_match( '/\bformScript\d{6,30}\b/', $code, $id ) ) {
+		return null;
+	}
+	if ( ! preg_match( '~https://crm\.zoho\.(?:com|eu|in|com\.au|com\.cn|jp|ca|sa)/crm/WebFormServeServlet\?[A-Za-z0-9=&$%._\-]{20,600}~', $code, $src ) ) {
+		return null;
+	}
+	return array(
+		'id'  => $id[0],
+		'src' => $src[0],
+	);
+}
+
+/**
+ * The Zoho contact form saved in settings, if there is one.
+ *
+ * @return array{id:string,src:string}|null
+ */
+function mom_zoho_form(): ?array {
+	$saved = mom_setting( 'zoho_form' );
+	return '' === $saved ? null : mom_parse_zoho_embed( $saved );
+}
+
+/**
  * Sanitize the whole settings array.
  *
  * @param mixed $input Raw input.
@@ -73,6 +111,10 @@ function mom_sanitize_settings( $input ): array {
 				break;
 			case 'url':
 				$clean[ $key ] = esc_url_raw( $raw, array( 'https', 'http' ) );
+				break;
+			case 'embed':
+				$form          = mom_parse_zoho_embed( $raw );
+				$clean[ $key ] = $form ? $form['id'] . ' ' . $form['src'] : '';
 				break;
 			default:
 				$clean[ $key ] = sanitize_text_field( $raw );
@@ -120,7 +162,12 @@ function mom_render_settings_page(): void {
 					<tr>
 						<th scope="row"><label for="mom-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field['label'] ); ?></label></th>
 						<td>
-							<input class="regular-text" type="<?php echo esc_attr( $field['type'] ); ?>" id="mom-<?php echo esc_attr( $key ); ?>" name="mom_settings[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( mom_setting( $key ) ); ?>" />
+							<?php if ( 'embed' === $field['type'] ) : ?>
+								<?php $mom_form = mom_zoho_form(); ?>
+								<textarea class="large-text code" rows="4" id="mom-<?php echo esc_attr( $key ); ?>" name="mom_settings[<?php echo esc_attr( $key ); ?>]"><?php echo $mom_form ? esc_textarea( '<script id="' . $mom_form['id'] . '" src="' . $mom_form['src'] . '"></script>' ) : ''; ?></textarea>
+							<?php else : ?>
+								<input class="regular-text" type="<?php echo esc_attr( $field['type'] ); ?>" id="mom-<?php echo esc_attr( $key ); ?>" name="mom_settings[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( mom_setting( $key ) ); ?>" />
+							<?php endif; ?>
 							<?php if ( $field['help'] ) : ?>
 								<p class="description"><?php echo esc_html( $field['help'] ); ?></p>
 							<?php endif; ?>

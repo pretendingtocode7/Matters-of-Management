@@ -51,6 +51,13 @@ add_shortcode(
 			'failed'  => array( 'error', 'The message could not be sent. Please try again in a few minutes.' ),
 		);
 
+		// A Zoho CRM form saved in settings takes the place of the built-in form.
+		$zoho = mom_zoho_form();
+		if ( $zoho ) {
+			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Zoho writes the form where this tag sits, so it cannot be moved to the footer.
+			return '<div class="mom-contact-form mom-contact-form--zoho" id="contact-form"><script id="' . esc_attr( $zoho['id'] ) . '" src="' . esc_url( $zoho['src'], array( 'https' ) ) . '"></script></div>';
+		}
+
 		$out = '<div class="mom-contact-form" id="contact-form">';
 		if ( isset( $messages[ $status ] ) ) {
 			$out .= sprintf(

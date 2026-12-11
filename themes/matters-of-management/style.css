@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.5.6
+Version: 1.5.7
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1517,4 +1517,16 @@ mark.has-inline-color {
 
 .mom-assessment-wrap .mra-hero {
 	display: none;
+}
+
+/* Zoho CRM form on the Contact page: keep it inside its column whatever width Zoho gives it. */
+.mom-contact-form--zoho {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.mom-contact-form--zoho iframe,
+.mom-contact-form--zoho form,
+.mom-contact-form--zoho table {
+	max-width: 100%;
 }

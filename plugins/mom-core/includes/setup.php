@@ -227,6 +227,17 @@ function mom_run_setup(): void {
 		$seeded['book-train-your-successor'] = 1;
 	}
 
+	// The Zoho CRM contact form, unless one has already been saved.
+	if ( empty( $seeded['zoho-contact-form'] ) ) {
+		$settings = (array) get_option( 'mom_settings', array() );
+		if ( empty( $settings['zoho_form'] ) ) {
+			$settings['zoho_form'] = 'formScript6286550000001557040 https://crm.zoho.com/crm/WebFormServeServlet?rid=22660880388085ccae8fe2200b82af805f82d3b4f2aa2beec775bf5bf5f22a0d156f47736e52024463edc9fe0c5fe033gid0cdc8b9f530892c112e86a72b5d02d01598a124553effbeccf1baeb6e6f1405f&script=$sYG';
+			update_option( 'mom_settings', $settings );
+			$report[] = 'The Contact page now uses the Zoho CRM form.';
+		}
+		$seeded['zoho-contact-form'] = 1;
+	}
+
 	// Cover for Train Your Successor, from the image bundled with this plugin.
 	if ( empty( $seeded['book-tys-cover'] ) ) {
 		$books = get_posts(
