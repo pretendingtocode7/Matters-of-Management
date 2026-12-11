@@ -547,6 +547,19 @@ def speaking():
                 "Events",
             ),
             section(
+                [
+                    group(
+                        [
+                            image("{{theme}}/assets/images/speaking-firm-growth-forum.jpg", "Rachel Anevski and Dr. Jessica Levin on stage presenting Accounting For Times at the Accounting Today Firm Growth Forum", "mom-gallery__item mom-gallery__item--wide"),
+                            image("{{theme}}/assets/images/speaking-keynote.jpg", "Rachel Anevski speaking to a conference audience with a microphone in hand", "mom-gallery__item mom-gallery__item--tall"),
+                            image("{{theme}}/assets/images/speaking-panel.jpg", "Rachel Anevski speaking as one of five panelists seated on a conference stage", "mom-gallery__item"),
+                        ],
+                        "mom-gallery",
+                    )
+                ],
+                "mom-section--tight",
+            ),
+            section(
                 [h("Upcoming events"), shortcode("[mom_events]")],
                 width="52rem",
             ),
