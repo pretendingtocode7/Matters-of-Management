@@ -496,7 +496,6 @@ def service_page(area_key, title, slug):
     """One page per service, at /services/<slug>/."""
     area_name = SERVICES[area_key][0]
     d = DETAILS[slug]
-    others = [(t, sl) for t, sl, _ in SERVICES[area_key][4] if sl != slug]
     return join(
         [
             page_hero(title, d["lede"], area_name),
@@ -539,13 +538,6 @@ def service_page(area_key, title, slug):
                     columns([[group([h(t, 3), p(x)], "mom-step")] for t, x in d["steps"]], "mom-steps mom-steps--path"),
                 ],
                 "mom-band-ink",
-            ),
-            section(
-                [
-                    h(f"More in {area_name.replace('&amp;', 'and').lower()}", 3),
-                    ul([f'<a href="/services/{sl}/">{t}</a>' for t, sl in others] + ['<a href="/services/">All services</a>'], "mom-jump"),
-                ],
-                "mom-section--tight",
             ),
             cta(),
         ]
