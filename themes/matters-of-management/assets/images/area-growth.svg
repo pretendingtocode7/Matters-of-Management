@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t">
+<title id="t">Four rising bars with a figure standing on each, and a dotted line climbing above them</title>
+<circle cx="150" cy="132" r="100" fill="#F3F3EC"/>
+<circle cx="150" cy="132" r="100" fill="#DFEAE3" opacity=".55"/>
+<rect x="60" y="270" width="86" height="80" rx="6" fill="#DFEAE3"/>
+<rect x="170" y="228" width="86" height="122" rx="6" fill="#C9DDD1"/>
+<rect x="280" y="180" width="86" height="170" rx="6" fill="#F2B93B"/>
+<rect x="390" y="124" width="86" height="226" rx="6" fill="#13533E"/>
+<path d="M30,350 H500" stroke="#262823" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/>
+<g fill="#13533E"><path d="M103.0,270.0 C104.3,241.1 88.4,234.6 76.4,205.6 C75.9,241.1 87.0,264.8 98.8,271.3 Z"/><path d="M103.0,270.0 C101.7,241.1 117.6,234.6 129.6,205.6 C130.1,241.1 119.0,264.8 107.2,271.3 Z"/><circle cx="103.0" cy="230.1" r="6.4"/></g>
+<g fill="#262823"><path d="M213.0,228.0 C214.5,195.4 196.5,188.1 183.0,155.5 C182.4,195.4 195.0,222.2 208.2,229.4 Z"/><path d="M213.0,228.0 C211.5,195.4 229.5,188.1 243.0,155.5 C243.6,195.4 231.0,222.2 217.8,229.4 Z"/><circle cx="213.0" cy="183.1" r="7.3"/></g>
+<g fill="#262823"><path d="M323.0,180.0 C324.7,143.2 304.4,134.9 289.1,98.1 C288.5,143.2 302.7,173.4 317.6,181.6 Z"/><path d="M323.0,180.0 C321.3,143.2 341.6,134.9 356.9,98.1 C357.5,143.2 343.3,173.4 328.4,181.6 Z"/><circle cx="323.0" cy="129.2" r="8.2"/></g>
+<g fill="#262823"><path d="M433.0,124.0 C434.9,81.9 411.7,72.5 394.3,30.4 C393.6,81.9 409.8,116.5 426.8,125.8 Z"/><path d="M433.0,124.0 C431.1,81.9 454.3,72.5 471.7,30.4 C472.4,81.9 456.2,116.5 439.2,125.8 Z"/><circle cx="433.0" cy="66.0" r="9.4"/></g>
+<path d="M70,150 C160,150 230,96 318,70" fill="none" stroke="#262823" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<path d="M306,56 L334,66 L314,88" fill="none" stroke="#262823" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

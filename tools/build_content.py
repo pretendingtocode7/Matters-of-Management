@@ -489,6 +489,14 @@ def services():
     return join(blocks)
 
 
+AREA_ART = {
+    "people": "Five figures in a row, with one in the middle picked out by a gold ring",
+    "leadership": "Three figures standing on rising steps, the one at the top beside a gold flag",
+    "growth": "Four rising bars with a figure standing on each, and a dotted line climbing above them",
+    "change": "Three figures moving along a dotted path from a square to a circle marked with a spark",
+}
+
+
 def service_page(area_key, title, slug):
     """One page per service, at /services/<slug>/."""
     area_name = SERVICES[area_key][0]
@@ -502,17 +510,25 @@ def service_page(area_key, title, slug):
                     columns(
                         [
                             [h("Why firms need it"), p(d["body"][0]), p(d["body"][1])],
-                            [
-                                group(
-                                    [eyebrow("Signs it is time"), h("Firms usually call when", 3), ul(d["signs"], "mom-plain-list")],
-                                    "mom-panel mom-panel--olive",
-                                )
-                            ],
+                            [image("{{theme}}/assets/images/area-" + area_key + ".svg", AREA_ART[area_key], "mom-illustration")],
                         ],
-                        "mom-split",
+                        "mom-with-art",
                         ["56%", "44%"],
                     )
                 ]
+            ),
+            section(
+                [
+                    columns(
+                        [
+                            [eyebrow("Signs it is time"), h("Firms usually call when")],
+                            [ul(d["signs"], "mom-checks")],
+                        ],
+                        "mom-signs",
+                        ["34%", "66%"],
+                    )
+                ],
+                "mom-band-olive",
             ),
             section(
                 [
@@ -525,7 +541,7 @@ def service_page(area_key, title, slug):
                 [
                     eyebrow("How it works"),
                     h("Three stages"),
-                    columns([[group([h(t, 3), p(x)], "mom-step")] for t, x in d["steps"]], "mom-steps"),
+                    columns([[group([h(t, 3), p(x)], "mom-step")] for t, x in d["steps"]], "mom-steps mom-steps--path"),
                 ],
                 "mom-band-ink",
             ),
