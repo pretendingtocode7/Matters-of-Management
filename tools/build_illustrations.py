@@ -56,7 +56,7 @@ def leadership():
     """Growing into leadership: figures on rising steps, the one at the top carrying a flag."""
     steps = []
     for i, (x, y, w) in enumerate([(40, 330, 150), (190, 270, 150), (340, 210, 150)]):
-        steps.append(f'<rect x="{x}" y="{y}" width="{w}" height="{340 - y + 20}" rx="6" fill="{[SAGE, "#C9DDD1", GREEN][i]}"/>')
+        steps.append(f'<rect x="{x}" y="{y}" width="{w}" height="{340 - y + 20}" rx="6" fill="{[SAGE, "#7FB29B", GREEN][i]}"/>')
     return svg(
         "Three figures standing on rising steps, the one at the top beside a gold flag",
         [
