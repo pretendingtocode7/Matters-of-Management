@@ -20,6 +20,20 @@ function mom_seed_pages(): array {
 		'home'                 => array( 'title' => 'Home' ),
 		'about'                => array( 'title' => 'About' ),
 		'services'             => array( 'title' => 'Services' ),
+		// One page per service, each a child of Services.
+		'services/fractional-hr' => array( 'title' => 'Fractional HR' ),
+		'services/people-strategy' => array( 'title' => 'People strategy' ),
+		'services/hr-talent-advisory' => array( 'title' => 'HR and talent advisory' ),
+		'services/recruiting' => array( 'title' => 'Recruiting' ),
+		'services/leadership-development' => array( 'title' => 'Leadership development and coaching' ),
+		'services/partner-retreats' => array( 'title' => 'Partner retreats' ),
+		'services/cultural-alignment' => array( 'title' => 'Cultural alignment' ),
+		'services/strategic-planning' => array( 'title' => 'Strategic planning' ),
+		'services/business-development-training' => array( 'title' => 'Business development training' ),
+		'services/growth-management' => array( 'title' => 'Growth management' ),
+		'services/value-creation' => array( 'title' => 'Value creation' ),
+		'services/change-management' => array( 'title' => 'Change management and implementation' ),
+		'services/ai-strategy' => array( 'title' => 'AI strategy, integration and implementation' ),
 		'who-we-serve'         => array( 'title' => 'Who we serve' ),
 		'speaking'             => array( 'title' => 'Speaking' ),
 		'thought-leadership'   => array( 'title' => 'Thought leadership' ),
@@ -41,9 +55,7 @@ function mom_run_setup(): void {
 	$theme_path = wp_make_link_relative( get_theme_root_uri( 'matters-of-management' ) . '/matters-of-management' );
 
 	foreach ( mom_seed_pages() as $slug => $page ) {
-		$file    = MOM_CORE_DIR . 'content/' . $slug . '.html';
-		$content = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled file.
-		$content = str_replace( '{{theme}}', $theme_path, $content );
+		$content = mom_starter_content( $slug );
 
 		$existing = get_page_by_path( $slug, OBJECT, 'page' );
 		if ( $existing ) {
@@ -53,11 +65,23 @@ function mom_run_setup(): void {
 			continue;
 		}
 
+		// A slug such as services/recruiting is a child of the Services page.
+		$parent_id = 0;
+		if ( str_contains( $slug, '/' ) ) {
+			$parent = get_page_by_path( dirname( $slug ), OBJECT, 'page' );
+			if ( ! $parent ) {
+				$report[] = sprintf( 'Skipped "%s": its parent page /%s/ does not exist.', $page['title'], dirname( $slug ) );
+				continue;
+			}
+			$parent_id = $parent->ID;
+		}
+
 		$page_id = wp_insert_post(
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_name'    => $slug,
+				'post_name'    => basename( $slug ),
+				'post_parent'  => $parent_id,
 				'post_title'   => $page['title'],
 				'post_content' => wp_slash( $content ),
 				'meta_input'   => array(
@@ -578,7 +602,8 @@ add_action(
  * @param string $slug Page slug from mom_seed_pages().
  */
 function mom_starter_content( string $slug ): string {
-	$file    = MOM_CORE_DIR . 'content/' . $slug . '.html';
+	// Child pages are stored with "--" in place of the slash: services/recruiting is services--recruiting.html.
+	$file    = MOM_CORE_DIR . 'content/' . str_replace( '/', '--', $slug ) . '.html';
 	$content = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled file.
 	$theme   = wp_make_link_relative( get_theme_root_uri( 'matters-of-management' ) . '/matters-of-management' );
 	return str_replace( '{{theme}}', $theme, $content );
@@ -626,7 +651,7 @@ function mom_render_page_status(): void {
 add_action(
 	'admin_post_mom_reset_page',
 	static function (): void {
-		$slug = isset( $_POST['mom_slug'] ) ? sanitize_key( wp_unslash( $_POST['mom_slug'] ) ) : '';
+		$slug = isset( $_POST['mom_slug'] ) ? (string) preg_replace( '~[^a-z0-9/_-]~', '', strtolower( sanitize_text_field( wp_unslash( $_POST['mom_slug'] ) ) ) ) : '';
 		if ( ! current_user_can( 'manage_options' ) || ! isset( mom_seed_pages()[ $slug ] ) ) {
 			wp_die( 'You do not have permission to replace this page.', 403 );
 		}

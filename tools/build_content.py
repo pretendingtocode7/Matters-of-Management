@@ -166,16 +166,19 @@ def cta(line_one="Let’s talk about", line_two="what’s next.", text="A people
 # key: (name, icon, home-page blurb, services-page intro, [(title, anchor, text)])
 # --------------------------------------------------------------------------
 
+from service_details import DETAILS  # noqa: E402
+
 SERVICES = {
     "people": (
         "People &amp; talent",
         "people",
-        "Fractional HR, people strategy, and talent advisory aligned with your firm’s business goals.",
+        "Fractional HR, people strategy, recruiting, and talent advisory aligned with your firm’s business goals.",
         "The day-to-day and long-range people work that keeps good professionals in the firm and doing their best work.",
         [
             ("Fractional HR", "fractional-hr", "Senior HR leadership for a set number of days each month. You get someone who knows professional-services firms running your people function, without adding a full-time executive."),
             ("People strategy", "people-strategy", "A plan for hiring, developing, rewarding and keeping people that follows from where the firm intends to go over the next three to five years."),
             ("HR and talent advisory", "hr-talent-advisory", "A sounding board for partners and HR leaders on the hard calls: a difficult exit, a compensation reset, a restructure, a role that keeps turning over."),
+            ("Recruiting", "recruiting", "Finding and hiring the people your firm needs, from experienced professionals to future leaders. We define the role, run the search and help you make an offer that gets accepted."),
         ],
     ),
     "leadership": (
@@ -444,7 +447,17 @@ def services():
     inner = []
     for key in ORDER:
         name, icon, _, intro, items = SERVICES[key]
-        svc = [group([h(title, 3, anchor=slug), p(text)], "mom-service") for title, slug, text in items]
+        svc = [
+            group(
+                [
+                    h(f'<a href="/services/{slug}/">{title}</a>', 3, anchor=slug),
+                    p(text),
+                    p(f'<a href="/services/{slug}/">More about {title[0].lower() + title[1:] if not title.startswith(("HR", "AI")) else title} ↗</a>', "mom-more"),
+                ],
+                "mom-service",
+            )
+            for title, slug, text in items
+        ]
         inner.append(
             columns(
                 [[group([h(name, anchor=key), p(intro)], f"mom-area mom-icon mom-icon--{icon}")], [group(svc, "mom-service-list")]],
@@ -474,6 +487,58 @@ def services():
     )
     blocks.append(cta())
     return join(blocks)
+
+
+def service_page(area_key, title, slug):
+    """One page per service, at /services/<slug>/."""
+    area_name = SERVICES[area_key][0]
+    d = DETAILS[slug]
+    others = [(t, sl) for t, sl, _ in SERVICES[area_key][4] if sl != slug]
+    return join(
+        [
+            page_hero(title, d["lede"], area_name),
+            section(
+                [
+                    columns(
+                        [
+                            [h("Why firms need it"), p(d["body"][0]), p(d["body"][1])],
+                            [
+                                group(
+                                    [eyebrow("Signs it is time"), h("Firms usually call when", 3), ul(d["signs"], "mom-plain-list")],
+                                    "mom-panel mom-panel--olive",
+                                )
+                            ],
+                        ],
+                        "mom-split",
+                        ["56%", "44%"],
+                    )
+                ]
+            ),
+            section(
+                [
+                    h("What the work includes"),
+                    columns([[group([h(t, 3), p(x)], "mom-card")] for t, x in d["includes"]], "mom-cards"),
+                ],
+                "mom-band-cream",
+            ),
+            section(
+                [
+                    eyebrow("How it works"),
+                    h("Three stages"),
+                    columns([[group([h(t, 3), p(x)], "mom-step")] for t, x in d["steps"]], "mom-steps"),
+                ],
+                "mom-band-ink",
+            ),
+            section(
+                [
+                    h(f"More in {area_name.replace('&amp;', 'and').lower()}", 3),
+                    ul([f'<a href="/services/{sl}/">{t}</a>' for t, sl in others] + ['<a href="/services/">All services</a>'], "mom-jump"),
+                ],
+                "mom-section--tight",
+            ),
+            cta(),
+        ]
+    )
 
 
 def who_we_serve():
@@ -868,6 +933,12 @@ PAGES = {
     "partner-network": partner_network,
     "ai-assessment": ai_assessment,
     "contact": contact,
+    # One page per service, saved as services--<slug>.html and published at /services/<slug>/.
+    **{
+        f"services--{slug}": (lambda a=area, t=title, sl=slug: service_page(a, t, sl))
+        for area in ORDER
+        for title, slug, _ in SERVICES[area][4]
+    },
     # Starter articles are saved alongside the pages with a "post-" prefix.
     "post-business-development": post_business_development,
     "post-vision-for-change": post_vision_for_change,

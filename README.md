@@ -68,3 +68,7 @@ The assessment is its own plugin, `plugins/mom-ai-assessment/`, so it can be ins
 It updates the same way as the theme and the core plugin: each release attaches `mom-ai-assessment.zip`, and the new version shows on Dashboard → Updates.
 
 `python3 tools/build_assessment.py` builds the same assessment as one standalone HTML file in `dist/`, for sharing outside the site.
+
+## Service pages
+
+Each service has its own page at `/services/<slug>/`, a child of the Services page. The list of services is `SERVICES` in `tools/build_content.py` and the copy for each page is in `tools/service_details.py`. To add a service, add it to both, add its title to `mom_seed_pages()` in `plugins/mom-core/includes/setup.php`, and run `python3 tools/build_content.py`.

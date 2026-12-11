@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.5.14
+Version: 1.6.0
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1687,4 +1687,32 @@ mark.has-inline-color {
 /* The panel photo has a lot of ceiling; keep the people in frame when it is cropped. */
 .mom-gallery > .mom-gallery__item:last-child img {
 	object-position: center 88%;
+}
+
+/* Services overview: each service links to its own page. */
+.mom-service h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mom-service h3 a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--mom-gold);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+.mom-service .mom-more {
+	margin-top: 0.6rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+/* Individual service pages: the "what the work includes" cards have no icon, so give the heading room. */
+.mom-cards .mom-card:not(.mom-icon) h3 {
+	margin-top: 0;
+}
+
+.mom-section--tight h3 + .mom-jump {
+	margin-top: 0.9rem;
 }
