@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.5.10
+Version: 1.5.11
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1531,39 +1531,51 @@ mark.has-inline-color {
 	max-width: 100%;
 }
 
-/* Newsletter sign-up at the top of the footer. */
+/* Newsletter sign-up at the top of the footer (Zoho Campaigns form, transparent on the dark footer). */
 .mom-newsletter {
 	display: grid;
-	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-	gap: 2rem 3rem;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1.5rem 4rem;
 	align-items: center;
-	margin-bottom: 2.75rem;
-	padding-bottom: 2.75rem;
+	margin-bottom: 2.25rem;
+	padding-bottom: 2.25rem;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.mom-newsletter__title {
-	margin: 0 0 0.5rem;
-	color: var(--mom-gold);
-	font-size: 1.6rem;
-	line-height: 1.15;
-}
-
-.mom-newsletter__text p {
+.mom-footer .mom-newsletter__text {
 	margin: 0;
-	max-width: 26rem;
+	max-width: 24rem;
+	font-size: 1.15rem;
+	line-height: 1.45;
 }
 
 .mom-newsletter__form {
-	overflow: hidden;
-	border-radius: 0.4rem 1.5rem 0.4rem 0.4rem;
-	background: #fff;
+	min-width: 0;
+	margin-left: -15px; /* Lines the form's own 15px padding up with the footer's left edge. */
 }
 
-.mom-newsletter__form iframe {
-	display: block;
-	width: 100%;
-	border: 0;
+.mom-newsletter input[placeholder]::placeholder {
+	color: #f2b93b !important;
+	opacity: 1;
+}
+
+.mom-newsletter [name="SIGNUP_BODY"],
+.mom-newsletter #SIGNUP_HEADING {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.mom-newsletter #zcampaignOptinForm > div {
+	max-width: calc(100% - 24px);
+}
+
+.mom-newsletter #customForm > div {
+	margin-left: 0;
+}
+
+.mom-newsletter input:focus-visible {
+	outline: 2px solid #f2b93b !important;
+	outline-offset: 2px;
 }
 
 @media (max-width: 781px) {

@@ -326,12 +326,15 @@ add_action(
 add_shortcode(
 	'mom_newsletter',
 	static function (): string {
-		$src = mom_parse_newsletter_embed( mom_setting( 'newsletter' ) );
-		if ( '' === $src ) {
+		$file = MOM_CORE_DIR . 'templates/newsletter-form.html';
+		if ( '1' === mom_setting( 'newsletter_off' ) || ! is_readable( $file ) ) {
 			return '';
 		}
-		return '<div class="mom-newsletter"><div class="mom-newsletter__text"><h2 class="mom-newsletter__title">Stay in the loop</h2><p>People, leadership and growth ideas for professional-services firms, sent by email.</p></div>'
-			. '<div class="mom-newsletter__form"><iframe title="Matters of Management newsletter signup" src="' . esc_url( $src, array( 'https' ) ) . '" width="100%" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>';
+		// The form is Zoho Campaigns' own embed code, kept as a file in this plugin and shown exactly as Zoho supplies it.
+		$form = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled file.
+
+		return '<div class="mom-newsletter"><div class="mom-newsletter__form">' . $form . '</div>'
+			. '<p class="mom-newsletter__text">People, leadership and growth ideas for professional-services firms, sent by email.</p></div>';
 	}
 );
 

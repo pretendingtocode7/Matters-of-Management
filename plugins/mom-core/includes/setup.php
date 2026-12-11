@@ -238,17 +238,6 @@ function mom_run_setup(): void {
 		$seeded['zoho-contact-form'] = 1;
 	}
 
-	// The Zoho Campaigns newsletter sign-up for the footer, unless one has already been saved.
-	if ( empty( $seeded['newsletter-signup'] ) ) {
-		$settings = (array) get_option( 'mom_settings', array() );
-		if ( empty( $settings['newsletter'] ) ) {
-			$settings['newsletter'] = 'https://ibiyg-zngp.maillist-manage.com/ua/Optin?od=11287ecdab71c7&zx=132e940c8&tD=117bad873b4694cf9&sD=117bad873b4694cf0';
-			update_option( 'mom_settings', $settings );
-			$report[] = 'Added the newsletter sign-up to the footer.';
-		}
-		$seeded['newsletter-signup'] = 1;
-	}
-
 	// Cover for Train Your Successor, from the image bundled with this plugin.
 	if ( empty( $seeded['book-tys-cover'] ) ) {
 		$books = get_posts(
