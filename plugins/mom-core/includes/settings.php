@@ -44,6 +44,11 @@ function mom_setting_fields(): array {
 			'type'  => 'embed',
 			'help'  => 'Paste the embed code from Zoho CRM (Setup → Webforms → Embed options → Source code). When this is filled in, the Contact page shows the Zoho form in place of the built-in one. Empty it to bring the built-in form back.',
 		),
+		'newsletter'     => array(
+			'label' => 'Newsletter sign-up',
+			'type'  => 'iframe',
+			'help'  => 'Paste the sign-up form embed code from Zoho Campaigns. It appears in the footer of every page. Empty it to remove the sign-up from the footer.',
+		),
 		'assessment_url' => array(
 			'label' => 'AI assessment address (optional)',
 			'type'  => 'url',
@@ -86,6 +91,21 @@ function mom_parse_zoho_embed( string $code ): ?array {
 }
 
 /**
+ * Pull the form address out of a Zoho Campaigns sign-up embed code.
+ *
+ * Only the address is kept, and only when it is a Zoho Campaigns sign-up form.
+ *
+ * @param string $code Embed code, or the stored address.
+ */
+function mom_parse_newsletter_embed( string $code ): string {
+	$code = html_entity_decode( $code, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	if ( ! preg_match( '~https://[a-z0-9-]{3,40}\.maillist-manage\.(?:com|eu|in|com\.au|com\.cn|jp|ca|net|sa)/ua/Optin\?[A-Za-z0-9=&%._\-]{10,400}~', $code, $src ) ) {
+		return '';
+	}
+	return $src[0];
+}
+
+/**
  * The Zoho contact form saved in settings, if there is one.
  *
  * @return array{id:string,src:string}|null
@@ -111,6 +131,9 @@ function mom_sanitize_settings( $input ): array {
 				break;
 			case 'url':
 				$clean[ $key ] = esc_url_raw( $raw, array( 'https', 'http' ) );
+				break;
+			case 'iframe':
+				$clean[ $key ] = mom_parse_newsletter_embed( $raw );
 				break;
 			case 'embed':
 				$form          = mom_parse_zoho_embed( $raw );
@@ -165,6 +188,8 @@ function mom_render_settings_page(): void {
 							<?php if ( 'embed' === $field['type'] ) : ?>
 								<?php $mom_form = mom_zoho_form(); ?>
 								<textarea class="large-text code" rows="4" id="mom-<?php echo esc_attr( $key ); ?>" name="mom_settings[<?php echo esc_attr( $key ); ?>]"><?php echo $mom_form ? esc_textarea( '<script id="' . $mom_form['id'] . '" src="' . $mom_form['src'] . '"></script>' ) : ''; ?></textarea>
+							<?php elseif ( 'iframe' === $field['type'] ) : ?>
+								<textarea class="large-text code" rows="4" id="mom-<?php echo esc_attr( $key ); ?>" name="mom_settings[<?php echo esc_attr( $key ); ?>]"><?php echo '' !== mom_setting( $key ) ? esc_textarea( '<iframe src="' . mom_setting( $key ) . '"></iframe>' ) : ''; ?></textarea>
 							<?php else : ?>
 								<input class="regular-text" type="<?php echo esc_attr( $field['type'] ); ?>" id="mom-<?php echo esc_attr( $key ); ?>" name="mom_settings[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( mom_setting( $key ) ); ?>" />
 							<?php endif; ?>

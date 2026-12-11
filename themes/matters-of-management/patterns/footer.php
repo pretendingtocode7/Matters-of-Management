@@ -17,7 +17,11 @@ $mom_home_page = get_page_by_path( 'home', OBJECT, 'page' );
 $mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_status ? get_permalink( $mom_home_page ) : home_url( '/' ) );
 ?>
 <!-- wp:group {"tagName":"footer","align":"full","className":"mom-footer","layout":{"type":"constrained","contentSize":"70rem"}} -->
-<footer class="wp-block-group alignfull mom-footer"><!-- wp:columns {"className":"mom-footer__cols"} -->
+<footer class="wp-block-group alignfull mom-footer"><!-- wp:shortcode -->
+[mom_newsletter]
+<!-- /wp:shortcode -->
+
+<!-- wp:columns {"className":"mom-footer__cols"} -->
 <div class="wp-block-columns mom-footer__cols"><!-- wp:column {"width":"30%"} -->
 <div class="wp-block-column" style="flex-basis:30%"><!-- wp:image {"className":"mom-footer__logo","sizeSlug":"full","linkDestination":"custom"} -->
 <figure class="wp-block-image size-full mom-footer__logo"><a href="<?php echo $mom_home; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-light.png' ) ); ?>" alt="Matters of Management home" width="894" height="221"/></a></figure>

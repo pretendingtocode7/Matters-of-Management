@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.5.7
+Version: 1.5.8
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1529,4 +1529,45 @@ mark.has-inline-color {
 .mom-contact-form--zoho form,
 .mom-contact-form--zoho table {
 	max-width: 100%;
+}
+
+/* Newsletter sign-up at the top of the footer. */
+.mom-newsletter {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 2rem 3rem;
+	align-items: center;
+	margin-bottom: 2.75rem;
+	padding-bottom: 2.75rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mom-newsletter__title {
+	margin: 0 0 0.5rem;
+	color: var(--mom-gold);
+	font-size: 1.6rem;
+	line-height: 1.15;
+}
+
+.mom-newsletter__text p {
+	margin: 0;
+	max-width: 26rem;
+}
+
+.mom-newsletter__form {
+	overflow: hidden;
+	border-radius: 0.4rem 1.5rem 0.4rem 0.4rem;
+	background: #fff;
+}
+
+.mom-newsletter__form iframe {
+	display: block;
+	width: 100%;
+	border: 0;
+}
+
+@media (max-width: 781px) {
+	.mom-newsletter {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }

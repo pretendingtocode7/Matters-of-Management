@@ -6,6 +6,7 @@
  * [mom_works]             Published works grouped by type.
  * [mom_partners]          Partner network.
  * [mom_assessment_link]   Button to the AI assessment.
+ * [mom_newsletter]        Newsletter sign-up for the footer (Zoho Campaigns).
  * [mom_assessment]        The AI readiness assessment (from the AI Readiness Assessment plugin).
  * [mom_contact_details]   Email, phone and LinkedIn from Settings.
  *
@@ -323,6 +324,18 @@ add_action(
 );
 
 add_shortcode(
+	'mom_newsletter',
+	static function (): string {
+		$src = mom_parse_newsletter_embed( mom_setting( 'newsletter' ) );
+		if ( '' === $src ) {
+			return '';
+		}
+		return '<div class="mom-newsletter"><div class="mom-newsletter__text"><h2 class="mom-newsletter__title">Stay in the loop</h2><p>People, leadership and growth ideas for professional-services firms, sent by email.</p></div>'
+			. '<div class="mom-newsletter__form"><iframe title="Matters of Management newsletter signup" src="' . esc_url( $src, array( 'https' ) ) . '" width="100%" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>';
+	}
+);
+
+add_shortcode(
 	'mom_contact_details',
 	static function (): string {
 		$address  = mom_setting( 'address' );
@@ -360,7 +373,7 @@ add_filter(
 		if ( ! is_string( $html ) || ! str_contains( $html, '[mom_' ) ) {
 			return $html;
 		}
-		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form', 'mom_assessment' );
+		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form', 'mom_assessment', 'mom_newsletter' );
 		$regex = get_shortcode_regex( $tags );
 		return (string) preg_replace_callback( "/$regex/", 'do_shortcode_tag', shortcode_unautop( $html ) );
 	}
