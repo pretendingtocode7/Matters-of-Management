@@ -152,5 +152,6 @@ add_action(
 		if ( isset( $_GET['force-check'] ) ) {
 			delete_site_transient( MOM_AIA_UPDATER_CACHE );
 		}
-	}
+	},
+	1 // Before WordPress runs its own check on this screen, so that check sees the fresh answer.
 );
