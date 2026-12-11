@@ -629,7 +629,6 @@ def published_works():
             section(
                 [
                     shortcode("[mom_works]"),
-                    todo("Add each book, article and feature under Published works in the WordPress menu, including the IPA HR report. Each entry takes a title, publication, year, link and an optional cover image, and is filed as a Book, Article, Feature or Report."),
                 ],
                 width="52rem",
             ),
