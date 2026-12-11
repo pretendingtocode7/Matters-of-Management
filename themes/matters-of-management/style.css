@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.6.0
+Version: 1.6.1
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1715,4 +1715,106 @@ mark.has-inline-color {
 
 .mom-section--tight h3 + .mom-jump {
 	margin-top: 0.9rem;
+}
+
+/* ---------- Services menu: one wide panel with the four areas as columns ---------- */
+
+@media (min-width: 961px) {
+	/* Anchor the panel to the header row, so it spans the page width whatever the window size. */
+	.mom-header__row {
+		position: relative;
+	}
+
+	.mom-header .mom-nav,
+	.mom-header .mom-nav .wp-block-navigation__responsive-container:not(.is-menu-open),
+	.mom-header .mom-nav .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__responsive-dialog,
+	.mom-nav .wp-block-navigation-item.mom-mega {
+		position: static;
+	}
+
+	.mom-nav .mom-mega > .wp-block-navigation__submenu-container {
+		top: 100%;
+		right: 0;
+		left: 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.5rem 1.5rem;
+		width: auto;
+		min-width: 0;
+		margin-top: 0.6rem;
+		padding: 1.5rem 1.5rem 1.1rem;
+		border-radius: 0.5rem 0.5rem 2rem 0.5rem;
+	}
+
+	/* Keeps the panel open while the pointer crosses the gap between the menu item and the panel.
+	   The strip sits just below the row of menu items, so it never covers them. */
+	.mom-nav .mom-mega > .wp-block-navigation__submenu-container::before {
+		content: "";
+		position: absolute;
+		right: 0;
+		bottom: 100%;
+		left: 0;
+		height: 1.15rem;
+	}
+
+	/* Each area: a heading with its services listed underneath, always visible inside the panel. */
+	.mom-nav .mom-mega .mom-mega__group {
+		display: block;
+		position: static;
+	}
+
+	.mom-nav .mom-mega .mom-mega__group > .wp-block-navigation-item__content {
+		padding: 0 0.6rem 0.5rem;
+		font-weight: 700;
+	}
+
+	.mom-nav .mom-mega .mom-mega__group > .wp-block-navigation__submenu-icon {
+		display: none;
+	}
+
+	.mom-nav .mom-mega .mom-mega__group > .wp-block-navigation__submenu-container {
+		position: static;
+		display: block;
+		width: auto;
+		min-width: 0;
+		height: auto;
+		padding: 0.5rem 0 0;
+		overflow: visible;
+		border: 0;
+		border-top: 2px solid var(--mom-gold);
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		opacity: 1;
+		visibility: inherit; /* Shown only while the panel itself is open. */
+	}
+
+	.mom-nav .mom-mega .mom-mega__group > .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		padding: 0.4rem 0.6rem;
+		font-size: 0.9375rem;
+		font-weight: 400;
+	}
+
+	.mom-nav .mom-mega > .wp-block-navigation__submenu-container > .mom-mega__all {
+		grid-column: 1 / -1;
+		margin-top: 0.4rem;
+		padding-top: 0.6rem;
+		border-top: 1px solid var(--mom-line);
+	}
+
+	.mom-nav .mom-mega .mom-mega__all > .wp-block-navigation-item__content {
+		font-weight: 600;
+	}
+}
+
+/* Phone menu: the individual services are lighter and tighter than the main items, so the long list is easy to scan. */
+.mom-nav .wp-block-navigation__responsive-container.is-menu-open .mom-mega__group .wp-block-navigation__submenu-container {
+	padding-top: 0.25rem;
+	padding-bottom: 0.5rem;
+}
+
+.mom-nav .wp-block-navigation__responsive-container.is-menu-open .mom-mega__group .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding-block: 0.3rem;
+	font-size: 1rem;
+	font-weight: 400;
 }

@@ -262,6 +262,19 @@ function mom_run_setup(): void {
 		$seeded['zoho-contact-form'] = 1;
 	}
 
+	// Make the Home page the site's front page, once. After that the choice under Settings → Reading is left alone.
+	if ( empty( $seeded['front-page-home'] ) ) {
+		$home_page = get_page_by_path( 'home', OBJECT, 'page' );
+		if ( $home_page && 'publish' === $home_page->post_status ) {
+			if ( 'page' !== get_option( 'show_on_front' ) || (int) get_option( 'page_on_front' ) !== $home_page->ID ) {
+				update_option( 'show_on_front', 'page' );
+				update_option( 'page_on_front', $home_page->ID );
+				$report[] = 'Set "Home" as the front page, so the site address opens it.';
+			}
+			$seeded['front-page-home'] = 1;
+		}
+	}
+
 	// Cover for Train Your Successor, from the image bundled with this plugin.
 	if ( empty( $seeded['book-tys-cover'] ) ) {
 		$books = get_posts(
