@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t">
+<title id="t">A gold gem above two figures with raised arms</title>
+<circle cx="260" cy="170" r="140" fill="#DFEAE3"/>
+<path d="M196,84 H324 L372,142 L260,268 L148,142 Z" fill="#F2B93B"/>
+<path d="M148,142 H372 M196,84 L228,142 L260,84 L292,142 L324,84 M228,142 L260,268 L292,142" fill="none" stroke="#262823" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M410,52 L417.28,70.72 L436,78 L417.28,85.28 L410,104 L402.72,85.28 L384,78 L402.72,70.72 Z" fill="#13533E"/>
+<path d="M110,86 L113.92,96.08 L124,100 L113.92,103.92 L110,114 L106.08,103.92 L96,100 L106.08,96.08 Z" fill="#262823"/>
+<path d="M30,352 H490" stroke="#262823" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/>
+<g fill="#262823"><path d="M104.0,352.0 C106.2,303.6 79.5,292.8 59.5,244.4 C58.6,303.6 77.3,343.4 96.9,354.1 Z"/><path d="M104.0,352.0 C101.8,303.6 128.5,292.8 148.5,244.4 C149.4,303.6 130.7,343.4 111.1,354.1 Z"/><circle cx="104.0" cy="285.3" r="10.8"/></g>
+<g fill="#13533E"><path d="M416.0,352.0 C418.2,303.6 391.5,292.8 371.5,244.4 C370.6,303.6 389.3,343.4 408.9,354.1 Z"/><path d="M416.0,352.0 C413.8,303.6 440.5,292.8 460.5,244.4 C461.4,303.6 442.7,343.4 423.1,354.1 Z"/><circle cx="416.0" cy="285.3" r="10.8"/></g>
+</svg>

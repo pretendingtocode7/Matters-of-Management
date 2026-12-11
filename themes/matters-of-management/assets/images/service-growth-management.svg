@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t">
 <title id="t">Four rising bars with a figure standing on each, and a dotted line climbing above them</title>
-<circle cx="150" cy="132" r="100" fill="#F3F3EC"/>
-<circle cx="150" cy="132" r="100" fill="#DFEAE3" opacity=".55"/>
+<circle cx="150" cy="132" r="100" fill="#DFEAE3" opacity=".7"/>
 <rect x="60" y="270" width="86" height="80" rx="6" fill="#DFEAE3"/>
-<rect x="170" y="228" width="86" height="122" rx="6" fill="#C9DDD1"/>
+<rect x="170" y="228" width="86" height="122" rx="6" fill="#7FB29B"/>
 <rect x="280" y="180" width="86" height="170" rx="6" fill="#F2B93B"/>
 <rect x="390" y="124" width="86" height="226" rx="6" fill="#13533E"/>
 <path d="M30,350 H500" stroke="#262823" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/>

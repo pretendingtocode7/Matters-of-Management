@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the four service-area illustrations in the site's figure style.
+"""Draws one illustration for each service page, in the site's figure style.
 
 Each figure is a head and two raised arms. Run: python3 tools/build_illustrations.py
 """
@@ -34,9 +34,72 @@ def svg(title, body):
     )
 
 
-def people():
+def dotted(d):
+    return f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>'
+
+
+def check(x, y, r, stroke=WHITE):
+    return f'<path d="M{x - r * 0.45},{y + r * 0.02} L{x - r * 0.1},{y + r * 0.36} L{x + r * 0.48},{y - r * 0.32}" fill="none" stroke="{stroke}" stroke-width="{max(3, r * 0.17):.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def fractional_hr():
+    """Part-time senior leadership: a dial with one quarter filled, beside a leader and team."""
+    return (
+        "A dial with one quarter filled in gold, beside a leader standing with two team members",
+        [
+            f'<circle cx="150" cy="150" r="108" fill="{SAGE}"/>',
+            f'<path d="M150,150 L150,42 A108,108 0 0 1 258,150 Z" fill="{GOLD}"/>',
+            f'<circle cx="150" cy="150" r="108" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>',
+            f'<path d="M150,150 V42 M150,150 H258" stroke="{INK}" stroke-width="2.5" stroke-linecap="round"/>',
+            f'<circle cx="150" cy="150" r="7" fill="{INK}"/>',
+            ground(30, 500, 345),
+            figure(318, 345, 1.2, INK),
+            figure(414, 345, 0.82, GREEN),
+            figure(476, 345, 0.7, GREEN),
+        ],
+    )
+
+
+def people_strategy():
+    """A plan that leads somewhere: a marked route from today's team to a flag on a hill."""
+    return (
+        "Two figures at the start of a dotted route marked with pins, leading to a flag on a hill",
+        [
+            f'<circle cx="170" cy="140" r="104" fill="{SAGE}"/>',
+            f'<circle cx="420" cy="455" r="205" fill="{GREEN}"/>',
+            dotted("M150,338 C250,338 216,236 304,238 C362,240 372,282 408,258"),
+            f'<circle cx="214" cy="296" r="11" fill="{GOLD}" stroke="{INK}" stroke-width="2.5"/>',
+            f'<circle cx="304" cy="238" r="11" fill="{GOLD}" stroke="{INK}" stroke-width="2.5"/>',
+            f'<path d="M420,252 V128" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>',
+            f'<path d="M420,130 L478,150 L420,172 Z" fill="{GOLD}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>',
+            ground(20, 232, 345),
+            figure(62, 345, 0.74, GREEN),
+            figure(128, 345, 0.98, INK),
+        ],
+    )
+
+
+def hr_talent_advisory():
+    """A sounding board: two figures in conversation."""
+    return (
+        "Two figures in conversation, each with a speech bubble above",
+        [
+            f'<rect x="54" y="52" width="216" height="118" rx="26" fill="{SAGE}"/>',
+            f'<path d="M132,168 L150,206 L176,168 Z" fill="{SAGE}"/>',
+            f'<circle cx="118" cy="111" r="9" fill="{INK}"/><circle cx="162" cy="111" r="9" fill="{INK}"/><circle cx="206" cy="111" r="9" fill="{INK}"/>',
+            f'<rect x="254" y="96" width="216" height="118" rx="26" fill="{GOLD}"/>',
+            f'<path d="M352,212 L374,250 L394,212 Z" fill="{GOLD}"/>',
+            f'<path d="M294,140 H430 M294,170 H392" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>',
+            ground(40, 480, 350),
+            figure(160, 350, 0.98, INK),
+            figure(366, 350, 0.98, GREEN),
+        ],
+    )
+
+
+def recruiting():
     """The right person for the role: a line of figures, one picked out by a ring."""
-    return svg(
+    return (
         "Five figures in a row, with one in the middle picked out by a gold ring",
         [
             f'<circle cx="150" cy="150" r="118" fill="{SAGE}"/>',
@@ -52,13 +115,13 @@ def people():
     )
 
 
-def leadership():
+def leadership_development():
     """Growing into leadership: figures on rising steps, the one at the top carrying a flag."""
     steps = []
     for i, (x, y, w) in enumerate([(40, 330, 150), (190, 270, 150), (340, 210, 150)]):
         steps.append(f'<rect x="{x}" y="{y}" width="{w}" height="{340 - y + 20}" rx="6" fill="{[SAGE, "#7FB29B", GREEN][i]}"/>')
-    return svg(
-        "Three figures standing on rising steps, the one at the top beside a gold flag",
+    return (
+        "Three figures standing on rising steps, the one at the top beside a flag",
         [
             f'<circle cx="388" cy="124" r="104" fill="{GOLD}"/>',
             *steps,
@@ -72,32 +135,124 @@ def leadership():
     )
 
 
-def growth():
+def partner_retreats():
+    """Partners around one table, reaching a decision."""
+    return (
+        "Five figures gathered around an oval table with a gold tick at its centre",
+        [
+            f'<circle cx="260" cy="150" r="118" fill="{SAGE}"/>',
+            figure(96, 290, 0.8, GREEN),
+            figure(178, 262, 0.9, INK),
+            figure(260, 250, 1.0, GREEN),
+            figure(342, 262, 0.9, INK),
+            figure(424, 290, 0.8, GREEN),
+            f'<ellipse cx="260" cy="306" rx="216" ry="62" fill="{INK}"/>',
+            f'<ellipse cx="260" cy="296" rx="216" ry="62" fill="#7FB29B"/>',
+            f'<ellipse cx="260" cy="296" rx="52" ry="24" fill="{GOLD}"/>',
+            check(260, 296, 30, INK),
+        ],
+    )
+
+
+def cultural_alignment():
+    """Two groups becoming one firm: overlapping circles, with people meeting in the middle."""
+    return (
+        "Two overlapping circles, with figures from each side meeting in the middle",
+        [
+            f'<circle cx="186" cy="148" r="124" fill="{SAGE}"/>',
+            f'<circle cx="334" cy="148" r="124" fill="{GOLD}"/>',
+            f'<path d="M260,48.5 A124,124 0 0 1 260,247.5 A124,124 0 0 1 260,48.5 Z" fill="{GREEN}"/>',
+            ground(30, 490, 350),
+            figure(78, 350, 0.76, GREEN),
+            figure(152, 350, 0.86, GREEN),
+            figure(260, 350, 1.16, INK),
+            figure(368, 350, 0.86, INK),
+            figure(442, 350, 0.76, INK),
+        ],
+    )
+
+
+def strategic_planning():
+    """A plan with a clear aim: a route that ends at the centre of a target."""
+    return (
+        "Two figures beside a dotted line that runs to the centre of a target",
+        [
+            f'<circle cx="376" cy="166" r="126" fill="{SAGE}"/>',
+            f'<circle cx="376" cy="166" r="90" fill="{WHITE}"/>',
+            f'<circle cx="376" cy="166" r="56" fill="{GOLD}"/>',
+            f'<circle cx="376" cy="166" r="22" fill="{GREEN}"/>',
+            dotted("M96,196 C160,120 230,214 300,184"),
+            f'<path d="M300,184 L352,170" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>',
+            f'<path d="M334,160 L354,169 L340,186" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+            ground(30, 490, 350),
+            figure(96, 350, 1.1, INK),
+            figure(186, 350, 0.8, GREEN),
+        ],
+    )
+
+
+def business_development_training():
+    """Building relationships: people linked to one another, each link a new connection."""
+    return (
+        "Three figures linked by dotted arcs, each arc marked with a gold circle",
+        [
+            f'<circle cx="260" cy="210" r="150" fill="{SAGE}"/>',
+            dotted("M92,270 C110,150 214,130 252,238"),
+            dotted("M268,238 C306,130 410,150 428,270"),
+            f'<circle cx="166" cy="166" r="26" fill="{GOLD}"/>',
+            f'<path d="M154,166 H178 M166,154 V178" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>',
+            f'<circle cx="354" cy="166" r="26" fill="{GOLD}"/>',
+            f'<path d="M342,166 H366 M354,154 V178" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>',
+            ground(30, 490, 352),
+            figure(92, 352, 0.86, GREEN),
+            figure(260, 352, 1.1, INK),
+            figure(428, 352, 0.86, GREEN),
+        ],
+    )
+
+
+def growth_management():
     """Growth that people can carry: rising bars with a figure on each and an upward line."""
-    bars = [(60, 270, SAGE), (170, 228, "#C9DDD1"), (280, 180, GOLD), (390, 124, GREEN)]
-    body = [f'<circle cx="150" cy="132" r="100" fill="{CREAM}"/>', f'<circle cx="150" cy="132" r="100" fill="{SAGE}" opacity=".55"/>']
+    bars = [(60, 270, SAGE), (170, 228, "#7FB29B"), (280, 180, GOLD), (390, 124, GREEN)]
+    body = [f'<circle cx="150" cy="132" r="100" fill="{SAGE}" opacity=".7"/>']
     for x, y, c in bars:
         body.append(f'<rect x="{x}" y="{y}" width="86" height="{350 - y}" rx="6" fill="{c}"/>')
     body.append(ground(30, 500, 350))
     for (x, y, c), s, f in zip(bars, (0.55, 0.62, 0.7, 0.8), (GREEN, INK, INK, INK)):
         body.append(figure(x + 43, y, s, f))
-    body.append(f'<path d="M70,150 C160,150 230,96 318,70" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>')
+    body.append(dotted("M70,150 C160,150 230,96 318,70"))
     body.append(f'<path d="M306,56 L334,66 L314,88" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    return svg("Four rising bars with a figure standing on each, and a dotted line climbing above them", body)
+    return ("Four rising bars with a figure standing on each, and a dotted line climbing above them", body)
 
 
-def change():
-    """Change with people at the centre: a path from an old shape to a new one, figures walking it."""
-    return svg(
-        "Three figures moving along a dotted path from a square to a circle marked with a spark",
+def value_creation():
+    """What the firm is worth: a gem held up between two figures."""
+    return (
+        "A gold gem above two figures with raised arms",
+        [
+            f'<circle cx="260" cy="170" r="140" fill="{SAGE}"/>',
+            f'<path d="M196,84 H324 L372,142 L260,268 L148,142 Z" fill="{GOLD}"/>',
+            f'<path d="M148,142 H372 M196,84 L228,142 L260,84 L292,142 L324,84 M228,142 L260,268 L292,142" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>',
+            spark(410, 78, 26, GREEN),
+            spark(110, 100, 14, INK),
+            ground(30, 490, 352),
+            figure(104, 352, 0.92, INK),
+            figure(416, 352, 0.92, GREEN),
+        ],
+    )
+
+
+def change_management():
+    """From the old way to the new: people walking a path from one shape to another."""
+    return (
+        "Three figures moving along a dotted path from a square to a circle marked with a tick",
         [
             f'<rect x="34" y="150" width="150" height="150" rx="14" fill="{SAGE}"/>',
             f'<rect x="34" y="150" width="150" height="150" rx="14" fill="none" stroke="{INK}" stroke-width="2.5" stroke-dasharray="1 11" stroke-linecap="round"/>',
             f'<circle cx="396" cy="170" r="110" fill="{GOLD}"/>',
             f'<circle cx="396" cy="170" r="78" fill="{GREEN}"/>',
-            spark(396, 150, 44, GOLD),
-            spark(440, 206, 16, WHITE),
-            f'<path d="M110,225 C190,225 230,330 300,330 C340,330 352,300 372,268" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>',
+            check(396, 170, 78, WHITE),
+            dotted("M110,225 C190,225 230,330 300,330 C340,330 352,300 372,268"),
             ground(60, 500, 352),
             figure(120, 352, 0.72, GREEN),
             figure(216, 352, 0.86, INK),
@@ -106,7 +261,45 @@ def change():
     )
 
 
+def ai_strategy():
+    """AI in support of people: one large spark connected to each member of the team."""
+    return (
+        "A large gold spark above three figures, joined to each by a dotted line",
+        [
+            f'<rect x="150" y="26" width="220" height="190" rx="30" fill="{GREEN}"/>',
+            spark(260, 120, 78, GOLD),
+            spark(336, 62, 18, WHITE),
+            spark(186, 180, 12, WHITE),
+            dotted("M196,216 C170,236 138,248 122,268"),
+            dotted("M260,218 V252"),
+            dotted("M324,216 C350,236 382,248 398,268"),
+            ground(30, 490, 356),
+            figure(120, 356, 0.84, GREEN),
+            figure(260, 356, 1.0, INK),
+            figure(400, 356, 0.84, GREEN),
+        ],
+    )
+
+
+# Service slug -> drawing. The alt text for each is the first item it returns.
+ART = {
+    "fractional-hr": fractional_hr,
+    "people-strategy": people_strategy,
+    "hr-talent-advisory": hr_talent_advisory,
+    "recruiting": recruiting,
+    "leadership-development": leadership_development,
+    "partner-retreats": partner_retreats,
+    "cultural-alignment": cultural_alignment,
+    "strategic-planning": strategic_planning,
+    "business-development-training": business_development_training,
+    "growth-management": growth_management,
+    "value-creation": value_creation,
+    "change-management": change_management,
+    "ai-strategy": ai_strategy,
+}
+
 if __name__ == "__main__":
-    for name, draw in {"people": people, "leadership": leadership, "growth": growth, "change": change}.items():
-        (OUT / f"area-{name}.svg").write_text(draw(), encoding="utf-8")
-        print("wrote", f"area-{name}.svg")
+    for slug, draw in ART.items():
+        title, body = draw()
+        (OUT / f"service-{slug}.svg").write_text(svg(title, body), encoding="utf-8")
+        print("wrote", f"service-{slug}.svg")

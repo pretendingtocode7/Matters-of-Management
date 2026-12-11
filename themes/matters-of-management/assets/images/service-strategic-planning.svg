@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t">
+<title id="t">Two figures beside a dotted line that runs to the centre of a target</title>
+<circle cx="376" cy="166" r="126" fill="#DFEAE3"/>
+<circle cx="376" cy="166" r="90" fill="#FFFFFF"/>
+<circle cx="376" cy="166" r="56" fill="#F2B93B"/>
+<circle cx="376" cy="166" r="22" fill="#13533E"/>
+<path d="M96,196 C160,120 230,214 300,184" fill="none" stroke="#262823" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<path d="M300,184 L352,170" stroke="#262823" stroke-width="3" stroke-linecap="round"/>
+<path d="M334,160 L354,169 L340,186" fill="none" stroke="#262823" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30,350 H490" stroke="#262823" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/>
+<g fill="#262823"><path d="M96.0,350.0 C98.6,292.1 66.7,279.2 42.8,221.3 C41.8,292.1 64.1,339.7 87.5,352.5 Z"/><path d="M96.0,350.0 C93.4,292.1 125.3,279.2 149.2,221.3 C150.2,292.1 127.9,339.7 104.5,352.5 Z"/><circle cx="96.0" cy="270.2" r="12.9"/></g>
+<g fill="#13533E"><path d="M186.0,350.0 C187.9,307.9 164.7,298.5 147.3,256.4 C146.6,307.9 162.8,342.5 179.8,351.8 Z"/><path d="M186.0,350.0 C184.1,307.9 207.3,298.5 224.7,256.4 C225.4,307.9 209.2,342.5 192.2,351.8 Z"/><circle cx="186.0" cy="292.0" r="9.4"/></g>
+</svg>

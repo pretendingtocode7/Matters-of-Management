@@ -489,12 +489,7 @@ def services():
     return join(blocks)
 
 
-AREA_ART = {
-    "people": "Five figures in a row, with one in the middle picked out by a gold ring",
-    "leadership": "Three figures standing on rising steps, the one at the top beside a gold flag",
-    "growth": "Four rising bars with a figure standing on each, and a dotted line climbing above them",
-    "change": "Three figures moving along a dotted path from a square to a circle marked with a spark",
-}
+from build_illustrations import ART  # noqa: E402  (one drawing per service; each returns its alt text first)
 
 
 def service_page(area_key, title, slug):
@@ -510,7 +505,7 @@ def service_page(area_key, title, slug):
                     columns(
                         [
                             [h("Why firms need it"), p(d["body"][0]), p(d["body"][1])],
-                            [image("{{theme}}/assets/images/area-" + area_key + ".svg", AREA_ART[area_key], "mom-illustration")],
+                            [image("{{theme}}/assets/images/service-" + slug + ".svg", ART[slug]()[0], "mom-illustration")],
                         ],
                         "mom-with-art",
                         ["56%", "44%"],
