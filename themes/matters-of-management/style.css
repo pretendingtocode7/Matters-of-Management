@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.5.13
+Version: 1.5.14
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1531,27 +1531,79 @@ mark.has-inline-color {
 	max-width: 100%;
 }
 
-/* Newsletter sign-up at the top of the footer (Zoho Campaigns form, transparent on the dark footer). */
+/* Newsletter sign-up: a green panel at the top of the footer. The Zoho Campaigns form is laid out as one row. */
 .mom-newsletter {
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	gap: 1.5rem 4rem;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 1.5rem 3rem;
 	align-items: center;
-	margin-bottom: 2.25rem;
-	padding-bottom: 2.25rem;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+	margin-bottom: 3rem;
+	padding: 2rem 2.5rem;
+	border-radius: 0.4rem 2.5rem 0.4rem 0.4rem;
+	background: var(--wp--preset--color--olive);
+}
+
+.mom-footer .mom-newsletter__title {
+	margin: 0 0 0.35rem;
+	color: #fff;
+	font-size: 1.45rem;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	line-height: 1.15;
 }
 
 .mom-footer .mom-newsletter__text {
 	margin: 0;
-	max-width: 24rem;
-	font-size: 1.15rem;
+	max-width: 22rem;
+	font-size: 1rem;
 	line-height: 1.45;
 }
 
 .mom-newsletter__form {
 	min-width: 0;
-	margin-left: -15px; /* Lines the form's own 15px padding up with the footer's left edge. */
+}
+
+/* Zoho sets widths, margins and fonts inline, so these need !important to take effect. */
+.mom-newsletter #customForm > div {
+	margin-left: 0;
+}
+
+.mom-newsletter [name="SIGNUP_BODY"] {
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: 100%;
+	overflow: visible !important;
+}
+
+.mom-newsletter #SIGNUP_HEADING {
+	display: none !important;
+}
+
+.mom-newsletter #zcampaignOptinForm {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 1rem 1.25rem;
+	align-items: flex-end;
+}
+
+.mom-newsletter #zcampaignOptinForm > div {
+	flex: 1 1 11rem;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+}
+
+.mom-newsletter #zcampaignOptinForm > #errorMsgDiv {
+	flex-basis: 100%;
+}
+
+.mom-newsletter #zcampaignOptinForm > div:has(#zcWebOptin) {
+	flex: 0 0 9.5rem;
+}
+
+.mom-newsletter input[type="text"] {
+	font-family: inherit !important;
+	font-size: 15px !important;
 }
 
 .mom-newsletter input[placeholder]::placeholder {
@@ -1559,18 +1611,10 @@ mark.has-inline-color {
 	opacity: 1;
 }
 
-.mom-newsletter [name="SIGNUP_BODY"],
-.mom-newsletter #SIGNUP_HEADING {
-	max-width: 100%;
-	box-sizing: border-box;
-}
-
-.mom-newsletter #zcampaignOptinForm > div {
-	max-width: calc(100% - 24px);
-}
-
-.mom-newsletter #customForm > div {
-	margin-left: 0;
+.mom-newsletter #zcWebOptin {
+	border-radius: 0.35rem !important;
+	font-family: inherit !important;
+	font-weight: 600;
 }
 
 .mom-newsletter input:focus-visible {
@@ -1578,9 +1622,10 @@ mark.has-inline-color {
 	outline-offset: 2px;
 }
 
-@media (max-width: 781px) {
+@media (max-width: 900px) {
 	.mom-newsletter {
 		grid-template-columns: minmax(0, 1fr);
+		padding: 1.75rem 1.5rem;
 	}
 }
 

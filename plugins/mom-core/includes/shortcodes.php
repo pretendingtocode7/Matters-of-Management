@@ -333,8 +333,9 @@ add_shortcode(
 		// The form is Zoho Campaigns' own embed code, kept as a file in this plugin and shown exactly as Zoho supplies it.
 		$form = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled file.
 
-		return '<div class="mom-newsletter"><div class="mom-newsletter__form">' . $form . '</div>'
-			. '<p class="mom-newsletter__text">People, leadership and growth ideas for professional-services firms, sent by email.</p></div>';
+		return '<div class="mom-newsletter"><div class="mom-newsletter__intro"><p class="mom-newsletter__title">Matters of Management newsletter</p>'
+			. '<p class="mom-newsletter__text">People, leadership and growth ideas for professional-services firms, sent by email.</p></div>'
+			. '<div class="mom-newsletter__form">' . $form . '</div></div>';
 	}
 );
 
