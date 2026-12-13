@@ -306,6 +306,43 @@ function mom_run_setup(): void {
 		$seeded['retire-thought-leadership'] = 1;
 	}
 
+	// Entries first added as drafts are made public, once, with their finished titles. Only drafts still carrying the original title are touched.
+	if ( empty( $seeded['publish-first-drafts'] ) ) {
+		$drafts = array(
+			array( 'mom_work', 'LinkedIn post: why people fear giving others… (title to finish)', 'Delving into why people fear giving others…', 'LinkedIn post' ),
+			array( 'mom_work', 'LinkedIn post by Alexander Lee, CPA about Dr. Rachel Anevski (title to finish)', 'Alexander Lee, CPA on Dr. Rachel Anevski', 'LinkedIn post' ),
+			array( 'mom_work', 'Running the Modern Firm: The 2026 State of… (title to finish)', 'Running the Modern Firm: The 2026 State of…', 'INSIDE Public Accounting on LinkedIn' ),
+			array( 'post', 'Whatever it takes: a change management roadmap for CPA firms', '', '' ),
+		);
+		foreach ( $drafts as $draft ) {
+			$found = get_posts(
+				array(
+					'post_type'   => $draft[0],
+					'post_status' => 'draft',
+					'title'       => $draft[1],
+					'numberposts' => 1,
+				)
+			);
+			if ( ! $found ) {
+				continue;
+			}
+			$change = array(
+				'ID'          => $found[0]->ID,
+				'post_status' => 'publish',
+			);
+			if ( '' !== $draft[2] ) {
+				$change['post_title'] = $draft[2];
+				$change['post_name']  = sanitize_title( $draft[2] );
+			}
+			wp_update_post( $change );
+			if ( '' !== $draft[3] ) {
+				update_post_meta( $found[0]->ID, '_mom_work_source', $draft[3] );
+			}
+			$report[] = sprintf( 'Published "%s".', '' !== $draft[2] ? $draft[2] : $draft[1] );
+		}
+		$seeded['publish-first-drafts'] = 1;
+	}
+
 	// Cover for Train Your Successor, from the image bundled with this plugin.
 	if ( empty( $seeded['book-tys-cover'] ) ) {
 		$books = get_posts(
@@ -355,33 +392,33 @@ function mom_run_setup(): void {
 			'type'    => 'Articles',
 			'status'  => 'publish',
 		),
-		// LinkedIn posts: saved as drafts until someone fills in the title and a line of description.
+		// LinkedIn posts. The titles are the opening words of each post.
 		'work-linkedin-fear-giving'     => array(
-			'title'   => 'LinkedIn post: why people fear giving others… (title to finish)',
+			'title'   => 'Delving into why people fear giving others…',
 			'excerpt' => '',
-			'source'  => 'LinkedIn',
+			'source'  => 'LinkedIn post',
 			'year'    => '',
 			'url'     => 'https://www.linkedin.com/posts/workplace-architect_delving-into-why-people-fear-giving-others-activity-7411076229233229824-Qdip',
 			'type'    => 'Articles',
-			'status'  => 'draft',
+			'status'  => 'publish',
 		),
 		'work-linkedin-alexander-lee'   => array(
-			'title'   => 'LinkedIn post by Alexander Lee, CPA about Dr. Rachel Anevski (title to finish)',
+			'title'   => 'Alexander Lee, CPA on Dr. Rachel Anevski',
 			'excerpt' => '',
-			'source'  => 'LinkedIn',
+			'source'  => 'LinkedIn post',
 			'year'    => '',
 			'url'     => 'https://www.linkedin.com/posts/alexander-lee-cpa_dr-rachel-anevski-dba-maob-phr-shrm-cp-activity-7393747325954793473-ZuZO',
 			'type'    => 'Features and interviews',
-			'status'  => 'draft',
+			'status'  => 'publish',
 		),
 		'work-linkedin-ipa-modern-firm' => array(
-			'title'   => 'Running the Modern Firm: The 2026 State of… (title to finish)',
+			'title'   => 'Running the Modern Firm: The 2026 State of…',
 			'excerpt' => '',
-			'source'  => 'INSIDE Public Accounting',
+			'source'  => 'INSIDE Public Accounting on LinkedIn',
 			'year'    => '2026',
 			'url'     => 'https://www.linkedin.com/posts/ipainsider_running-the-modern-firm-the-2026-state-of-activity-7503135400308203520--rLo',
 			'type'    => 'Features and interviews',
-			'status'  => 'draft',
+			'status'  => 'publish',
 		),
 	);
 	foreach ( $works as $key => $work ) {
@@ -497,7 +534,7 @@ function mom_run_setup(): void {
 		'post-whatever-it-takes'    => array(
 			'title'   => 'Whatever it takes: a change management roadmap for CPA firms',
 			'excerpt' => 'Why I enrolled in a change management certification after a doctorate, and a roadmap firms can use to make AI adoption stick.',
-			'status'  => 'draft',
+			'status'  => 'publish',
 		),
 	);
 	foreach ( $articles as $key => $article ) {
