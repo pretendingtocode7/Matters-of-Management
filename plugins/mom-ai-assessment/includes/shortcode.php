@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Settings handed to the script.
  *
- * @return array{contactUrl:string,contactEmail:string,sheetEndpoint:string}
+ * @return array{contactUrl:string,contactEmail:string,sheetEndpoint:string,embedded:bool}
  */
 function mom_aia_config(): array {
 	$url = mom_aia_setting( 'contact_url' );
@@ -30,6 +30,7 @@ function mom_aia_config(): array {
 		'contactUrl'    => $url,
 		'contactEmail'  => $email,
 		'sheetEndpoint' => mom_aia_setting( 'sheet_url' ),
+		'embedded'      => true,
 	);
 }
 

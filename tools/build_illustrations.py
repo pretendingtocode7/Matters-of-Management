@@ -27,9 +27,9 @@ def spark(x, y, r, fill=GOLD):
     return f'<path d="M{x},{y - r} L{x + k},{y - k} L{x + r},{y} L{x + k},{y + k} L{x},{y + r} L{x - k},{y + k} L{x - r},{y} L{x - k},{y - k} Z" fill="{fill}"/>'
 
 
-def svg(title, body):
+def svg(title, body, box="0 0 520 400"):
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" role="img" aria-labelledby="t">\n'
         f'<title id="t">{title}</title>\n' + "\n".join(body) + "\n</svg>\n"
     )
 
@@ -281,6 +281,49 @@ def ai_strategy():
     )
 
 
+def home_hero():
+    """The home page picture: people growing together, in the same style as the rest of the site."""
+    return (
+        "Three figures with raised arms, each taller than the last, in front of a gold circle",
+        [
+            f'<rect x="0" y="0" width="600" height="400" fill="{SAGE}"/>',
+            f'<circle cx="96" cy="70" r="150" fill="{CREAM}"/>',
+            f'<circle cx="404" cy="176" r="150" fill="{GOLD}"/>',
+            f'<circle cx="404" cy="176" r="176" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>',
+            f'<rect x="0" y="352" width="600" height="48" fill="{GREEN}"/>',
+            figure(146, 352, 1.0, GREEN),
+            figure(272, 352, 1.42, INK),
+            figure(424, 352, 1.9, INK),
+            spark(528, 62, 24, INK),
+            spark(54, 300, 12, GREEN),
+        ],
+        "0 0 600 400",
+    )
+
+
+def who_we_serve():
+    """One primary audience and three related ones."""
+    return (
+        "One large gold circle holding a figure, linked by dotted lines to three smaller circles each holding a figure",
+        [
+            f'<circle cx="176" cy="200" r="150" fill="{GOLD}"/>',
+            dotted("M300,128 C330,112 344,108 366,104"),
+            dotted("M326,214 C356,222 374,226 398,232"),
+            dotted("M282,300 C304,318 316,324 338,330"),
+            f'<circle cx="420" cy="92" r="64" fill="{SAGE}"/>',
+            f'<circle cx="452" cy="232" r="56" fill="#7FB29B"/>',
+            f'<circle cx="392" cy="336" r="60" fill="{GREEN}"/>',
+            figure(176, 316, 1.5, INK),
+            figure(420, 140, 0.6, GREEN),
+            figure(452, 272, 0.54, INK),
+            figure(392, 380, 0.58, WHITE),
+        ],
+    )
+
+
+# Pictures that are not tied to one service: file name -> drawing.
+EXTRA = {"home-hero": home_hero, "who-we-serve": who_we_serve}
+
 # Service slug -> drawing. The alt text for each is the first item it returns.
 ART = {
     "fractional-hr": fractional_hr,
@@ -303,3 +346,7 @@ if __name__ == "__main__":
         title, body = draw()
         (OUT / f"service-{slug}.svg").write_text(svg(title, body), encoding="utf-8")
         print("wrote", f"service-{slug}.svg")
+    for name, draw in EXTRA.items():
+        title, body, *box = draw()
+        (OUT / f"{name}.svg").write_text(svg(title, body, *box), encoding="utf-8")
+        print("wrote", f"{name}.svg")

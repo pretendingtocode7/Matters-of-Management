@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.6.7
+Version: 1.7.0
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1084,6 +1084,13 @@ h1, h2, h3, h4 {
 }
 
 .mom-field input,
+.mom-field textarea,
+.mom-field select {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.mom-field input,
 .mom-field textarea {
 	width: 100%;
 	padding: 0.7rem 0.85rem;
@@ -1506,7 +1513,8 @@ mark.has-inline-color {
 
 @media (max-width: 781px) {
 	.mom-area {
-		position: static;
+		position: relative; /* Not sticky on phones, but still the anchor for its icon. */
+		top: auto;
 	}
 }
 
@@ -1904,4 +1912,183 @@ mark.has-inline-color {
 	.mom-checks {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+/* ---------- Review fixes ---------- */
+
+/* Comfortable line length inside wide panels and on the published works list. */
+.mom-panel > p,
+.mom-works p,
+.mom-work p {
+	max-width: 44rem;
+}
+
+/* Footer links are big enough to tap on a phone. */
+@media (max-width: 781px) {
+	.mom-footer li a,
+	.mom-footer p a {
+		display: inline-block;
+		padding-block: 0.7rem;
+	}
+
+	.mom-footer li {
+		margin: 0;
+	}
+}
+
+/* ---------- Page hero colours: each service area keeps its colour ---------- */
+
+.mom-page-hero--gold .mom-page-hero__card,
+.mom-page-hero--cream .mom-page-hero__card,
+.mom-page-hero--sage .mom-page-hero__card {
+	--mom-text: var(--mom-ink);
+	--mom-head: var(--mom-ink);
+	--mom-accent: var(--mom-olive);
+	--mom-rule: rgba(38, 40, 35, 0.2);
+}
+
+.mom-page-hero--gold .mom-page-hero__card {
+	background: var(--mom-gold);
+	--mom-accent: var(--mom-ink);
+}
+
+.mom-page-hero--cream .mom-page-hero__card {
+	background: var(--mom-cream);
+}
+
+.mom-page-hero--sage .mom-page-hero__card {
+	background: var(--mom-sage);
+}
+
+.mom-page-hero--cream .mom-page-hero__card::after,
+.mom-page-hero--sage .mom-page-hero__card::after {
+	background: var(--mom-olive);
+	opacity: 0.14;
+}
+
+/* Hero cards on the article list and the "not found" page. */
+.mom-main--plain > .mom-page-hero {
+	margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.mom-page-hero__card .wp-block-buttons {
+	margin-top: 1.5rem;
+}
+
+.mom-page-hero__card .wp-block-button__link {
+	background: var(--mom-gold);
+	color: var(--mom-ink);
+}
+
+/* ---------- Services overview: one tile per service ---------- */
+
+.mom-svc-tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.mom-svc-tiles > * {
+	margin: 0 !important;
+}
+
+.mom-svc-tile {
+	position: relative;
+	display: grid;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
+	grid-template-rows: auto 1fr;
+	gap: 0.15rem 1.1rem;
+	align-items: start;
+	padding: 1.2rem 1.25rem 1.3rem;
+	border: 1px solid var(--mom-line);
+	border-radius: 0.5rem 0.5rem 1.75rem 0.5rem;
+	background: var(--mom-paper);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mom-svc-tile:hover,
+.mom-svc-tile:focus-within {
+	border-color: var(--mom-ink);
+	box-shadow: 0 0.4rem 0 -0.15rem var(--mom-gold);
+}
+
+.mom-svc-tile > * {
+	margin: 0 !important;
+}
+
+.mom-svc-tile__art {
+	grid-row: 1 / span 2;
+	align-self: center;
+}
+
+.mom-svc-tile__art img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.mom-svc-tile h3 {
+	font-size: 1.15rem;
+	line-height: 1.25;
+}
+
+.mom-svc-tile h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole tile is the link. */
+.mom-svc-tile h3 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.mom-svc-tile p {
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	color: var(--mom-stone);
+}
+
+.mom-service-group {
+	align-items: start;
+}
+
+.mom-service-group + .mom-service-group {
+	margin-top: 2.5rem;
+}
+
+@media (max-width: 1080px) {
+	.mom-svc-tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Ticked list on a white background (Who we serve) ---------- */
+
+.mom-checks--light {
+	margin-top: 1rem;
+}
+
+.mom-checks--light li {
+	background: var(--mom-cream);
+	color: var(--mom-ink);
+}
+
+.mom-checks--light li:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mom-svc-tile {
+		transition: none;
+	}
+}
+
+.mom-main--plain:has(> .mom-page-hero) {
+	padding-top: 0;
+}
+
+.mom-main--plain > .mom-page-hero {
+	max-width: none;
 }

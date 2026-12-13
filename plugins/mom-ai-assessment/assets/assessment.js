@@ -7,6 +7,8 @@
 
 	var D = window.MRA_DATA;
 	var CONFIG = window.MRA_CONFIG || {};
+	// Inside a page that already has a main heading, the tool's own headings step down one level.
+	var TOP = CONFIG.embedded ? 'h2' : 'h1';
 	var CONTACT_EMAIL = CONFIG.contactEmail || 'hello@mattersofmanagement.com';
 	var CONTACT_URL = CONFIG.contactUrl || '';
 	var SHEET_ENDPOINT = CONFIG.sheetEndpoint || '';
@@ -190,7 +192,7 @@
 		return '' +
 			'<div class="mra-hero">' +
 				'<p class="mra-eyebrow">Change &amp; AI readiness</p>' +
-				'<h1>How ready are you, and your firm, <em>for AI?</em></h1>' +
+				'<' + TOP + '>How ready are you, and your firm, <em>for AI?</em></' + TOP + '>' +
 				'<p>A short assessment in two parts. It takes about six minutes and ends with a plan: three next steps for every area, matched to where you scored.</p>' +
 			'</div>' +
 			'<div class="mra-parts">' +
@@ -339,7 +341,7 @@
 		return '' +
 			'<div class="mra-hero">' +
 				'<p class="mra-eyebrow">Your results</p>' +
-				'<h1>Two scores: you, <em>and your firm.</em></h1>' +
+				'<' + TOP + '>Two scores: you, <em>and your firm.</em></' + TOP + '>' +
 				'<p>' + esc(context) + '</p>' +
 				'<div class="mra-scores">' +
 					'<div class="mra-score"><p class="mra-score__label">Your own readiness</p><div class="mra-score__num">' + result.individualOverall.toFixed(1) + ' <small>/ 5</small></div><p class="mra-score__band">' + BAND_LABEL[youBand] + '</p></div>' +

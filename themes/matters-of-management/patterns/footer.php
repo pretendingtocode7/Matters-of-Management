@@ -61,7 +61,7 @@ $mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_s
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="<?php echo $mom_link( '/thought-leadership/' ); // phpcs:ignore ?>">Insights</a></li>
+<li><a href="<?php echo $mom_link( '/insights/' ); // phpcs:ignore ?>">Insights</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->

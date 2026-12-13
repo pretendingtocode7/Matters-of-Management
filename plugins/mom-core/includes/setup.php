@@ -36,7 +36,6 @@ function mom_seed_pages(): array {
 		'services/ai-strategy' => array( 'title' => 'AI strategy, integration and implementation' ),
 		'who-we-serve'         => array( 'title' => 'Who we serve' ),
 		'speaking'             => array( 'title' => 'Speaking' ),
-		'thought-leadership'   => array( 'title' => 'Thought leadership' ),
 		'insights'             => array( 'title' => 'Insights' ),
 		'published-works'      => array( 'title' => 'Published works' ),
 		'people-leaders-collab' => array( 'title' => 'CPA HR People Leaders Collab' ),
@@ -290,6 +289,21 @@ function mom_run_setup(): void {
 			}
 			$seeded['partner-network-draft'] = 1;
 		}
+	}
+
+	// The Insights overview page was folded into the article list. Hold the old page as a draft, once, if nobody edited it.
+	if ( empty( $seeded['retire-thought-leadership'] ) ) {
+		$old_page = get_page_by_path( 'thought-leadership', OBJECT, 'page' );
+		if ( $old_page && 'publish' === $old_page->post_status && get_post_meta( $old_page->ID, '_mom_seeded', true ) ) {
+			wp_update_post(
+				array(
+					'ID'          => $old_page->ID,
+					'post_status' => 'draft',
+				)
+			);
+			$report[] = 'Set the old "Thought leadership" overview page to draft. Its address now leads to Insights.';
+		}
+		$seeded['retire-thought-leadership'] = 1;
 	}
 
 	// Cover for Train Your Successor, from the image bundled with this plugin.
@@ -788,3 +802,28 @@ function mom_attach_bundled_cover( int $post_id, string $file, string $alt ): vo
 	set_post_thumbnail( $post_id, (int) $cover_id );
 	update_post_meta( (int) $cover_id, '_wp_attachment_image_alt', $alt );
 }
+
+/*
+ * Old addresses that no longer have a page of their own lead somewhere useful.
+ * Only applies when the address would otherwise be "not found".
+ */
+add_action(
+	'template_redirect',
+	static function (): void {
+		if ( ! is_404() ) {
+			return;
+		}
+		$moved = array(
+			'thought-leadership' => '/insights/',
+		);
+		$path  = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH ), '/' );
+		$home  = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+		if ( '' !== $home && str_starts_with( $path, $home ) ) {
+			$path = trim( substr( $path, strlen( $home ) ), '/' );
+		}
+		if ( isset( $moved[ $path ] ) ) {
+			wp_safe_redirect( home_url( $moved[ $path ] ), 301 );
+			exit;
+		}
+	}
+);

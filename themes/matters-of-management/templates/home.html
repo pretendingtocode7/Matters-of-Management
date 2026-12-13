@@ -1,13 +1,23 @@
 <!-- wp:template-part {"slug":"header","tagName":"div"} /-->
 
 <!-- wp:group {"tagName":"main","className":"mom-main mom-main--plain","layout":{"type":"constrained"}} -->
-<main class="wp-block-group mom-main mom-main--plain"><!-- wp:heading {"level":1} -->
+<main class="wp-block-group mom-main mom-main--plain"><!-- wp:group {"tagName":"section","align":"full","className":"mom-page-hero mom-col-wide","layout":{"type":"constrained","contentSize":"70rem"}} -->
+<section class="wp-block-group alignfull mom-page-hero mom-col-wide"><!-- wp:group {"className":"mom-page-hero__card"} -->
+<div class="wp-block-group mom-page-hero__card"><!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Insights</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"mom-lede"} -->
 <p class="mom-lede">Practical thinking on people, leadership and growth in professional-services firms.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/published-works/">Books, articles and features ↗</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
 
 <!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
 <div class="wp-block-query"><!-- wp:post-template {"className":"mom-post-list"} -->

@@ -148,9 +148,14 @@ def eyebrow(text):
     return p(text, "mom-eyebrow")
 
 
-def page_hero(title, lede, label=""):
+def page_hero(title, lede, label="", tone=""):
+    """The opening card on inner pages. tone: "" (green), "gold", "cream" or "sage"."""
     card = group([eyebrow(label) if label else "", h(title, 1), p(lede, "mom-lede")], "mom-page-hero__card")
-    return group([card], "mom-page-hero mom-col-wide", tag="section", full=True, width=WIDE)
+    return group([card], cls("mom-page-hero mom-col-wide", f"mom-page-hero--{tone}" if tone else ""), tag="section", full=True, width=WIDE)
+
+
+# Each service area keeps its colour from the Services page on its own pages.
+AREA_TONE = {"people": "gold", "leadership": "cream", "growth": "sage", "change": ""}
 
 
 def cta(line_one="Let’s talk about", line_two="what’s next.", text="A people challenge. A strategic initiative. A new stage of growth.<br>Start with what matters to your firm.", button_text="Start a conversation ↗", url="/contact/"):
@@ -224,7 +229,7 @@ def home():
             columns(
                 [
                     [group([eyebrow("People. Leadership. Growth."), h(f"Great firms grow through {olive('their people.')}", 1)], "mom-hero__card")],
-                    [image("{{theme}}/assets/images/partnership.jpg", "Sculpture of two abstract figures, one gold and one charcoal, rising together with arms raised", "mom-hero__image")],
+                    [image("{{theme}}/assets/images/home-hero.svg", "Three figures with raised arms, each taller than the last, in front of a gold circle", "mom-hero__image")],
                 ],
                 "mom-hero__cols",
                 ["49%", "51%"],
@@ -286,12 +291,11 @@ def home():
                         h("A fresh perspective<br>on what’s next."),
                         p("Perspectives on leadership, talent, culture, and growth, grounded in the realities of professional services.", "mom-lede"),
                         latest_posts(3),
-                        buttons(("Read insights ↗", "/thought-leadership/", True)),
+                        buttons(("Read insights ↗", "/insights/", True)),
                     ],
                     [
                         group(
                             [
-                                eyebrow("Published works"),
                                 h("Books, articles and features", 3),
                                 p("Including Rachel’s contribution to the IPA HR report."),
                                 buttons(("See published works ↗", "/published-works/", False)),
@@ -330,28 +334,24 @@ def home():
             columns(
                 [
                     [
-                        group([], "mom-icon mom-icon--round mom-icon--people"),
                         eyebrow("CPA People Leaders Collab"),
-                        h('<a href="/people-leaders-collab/">Better together.</a>'),
-                        p("A developing community for HR and people leaders to exchange perspectives, learn together, and work through the challenges unique to CPA firms."),
+                        h("Better together."),
+                        p("A developing community for HR and people leaders to exchange perspectives, learn together, and work through the challenges unique to CPA firms. Sessions are free and virtual."),
+                        buttons(("See the Collab ↗", "/people-leaders-collab/", False)),
                     ],
-                    [
-                        group([], "mom-icon mom-icon--round mom-icon--network"),
-                        eyebrow("Our partner network"),
-                        h("Expertise that fits together."),
-                        p("Complementary fractional-service providers, connected around your firm’s priorities and a shared approach to growth."),
-                    ],
+                    [image("{{theme}}/assets/images/peer-circle.svg", "Five abstract figures with raised arms standing in a shallow arc", "mom-illustration")],
                 ],
-                "mom-duo",
+                "mom-with-art",
+                ["54%", "46%"],
             )
-        ]
+        ],
+        "mom-band-olive",
     )
 
     ai = section(
         [
             group(
                 [
-                    eyebrow("Change &amp; AI readiness"),
                     h("AI is a people decision, too."),
                     p("Connect AI strategy with leadership alignment, changing roles, and new ways of working. Build readiness. Support adoption."),
                     shortcode('[mom_assessment_link text="Take the AI assessment"]'),
@@ -447,22 +447,22 @@ def services():
     inner = []
     for key in ORDER:
         name, icon, _, intro, items = SERVICES[key]
-        svc = [
+        tiles = [
             group(
                 [
+                    image("{{theme}}/assets/images/service-" + slug + ".svg", "", "mom-svc-tile__art"),
                     h(f'<a href="/services/{slug}/">{title}</a>', 3, anchor=slug),
-                    p(text),
-                    p(f'<a href="/services/{slug}/">More about {title[0].lower() + title[1:] if not title.startswith(("HR", "AI")) else title} ↗</a>', "mom-more"),
+                    p(DETAILS[slug]["lede"]),
                 ],
-                "mom-service",
+                "mom-svc-tile",
             )
-            for title, slug, text in items
+            for title, slug, _ in items
         ]
         inner.append(
             columns(
-                [[group([h(name, anchor=key), p(intro)], f"mom-area mom-icon mom-icon--{icon}")], [group(svc, "mom-service-list")]],
+                [[group([h(name, anchor=key), p(intro)], f"mom-area mom-icon mom-icon--{icon}")], [group(tiles, "mom-svc-tiles")]],
                 f"mom-service-group mom-service-group--{key}",
-                ["36%", "64%"],
+                ["32%", "68%"],
             )
         )
     blocks.append(section(inner, "mom-section--flush-top"))
@@ -470,7 +470,6 @@ def services():
     blocks.append(
         section(
             [
-                eyebrow("Getting started"),
                 h("How an engagement starts"),
                 columns(
                     [
@@ -480,7 +479,6 @@ def services():
                     ],
                     "mom-steps",
                 ),
-                todo("Confirm how engagements are structured and priced (retainer, project, day rate) and adjust the three steps above."),
             ],
             "mom-band-ink",
         )
@@ -498,7 +496,7 @@ def service_page(area_key, title, slug):
     d = DETAILS[slug]
     return join(
         [
-            page_hero(title, d["lede"], area_name),
+            page_hero(title, d["lede"], area_name, AREA_TONE[area_key]),
             section(
                 [
                     columns(
@@ -515,7 +513,7 @@ def service_page(area_key, title, slug):
                 [
                     columns(
                         [
-                            [eyebrow("Signs it is time"), h("Firms usually call when")],
+                            [h("Firms usually call when")],
                             [ul(d["signs"], "mom-checks")],
                         ],
                         "mom-signs",
@@ -533,8 +531,7 @@ def service_page(area_key, title, slug):
             ),
             section(
                 [
-                    eyebrow("How it works"),
-                    h("Three stages"),
+                    h("How it works"),
                     columns([[group([h(t, 3), p(x)], "mom-step")] for t, x in d["steps"]], "mom-steps mom-steps--path"),
                 ],
                 "mom-band-ink",
@@ -556,24 +553,27 @@ def who_we_serve():
                 [
                     columns(
                         [
-                            [eyebrow("Our primary focus"), h("CPA &amp; accounting firms", anchor="cpa-firms")],
                             [
+                                eyebrow("Our primary focus"),
+                                h("CPA &amp; accounting firms", anchor="cpa-firms"),
                                 p("Accounting firms face a shrinking pipeline of graduates, retiring partners, private-equity interest, new advisory service lines and AI changing entry-level work, all at the same time. Each of those is a people question before it is anything else.", "mom-lede"),
-                                p("We work with firms from boutique practices to large regional firms on the issues that come up most:"),
-                                ul(
-                                    [
-                                        "Keeping managers and senior managers who are weighing whether partnership is worth it",
-                                        "Preparing the next generation of partners and planning leadership succession",
-                                        "Building an HR function that can keep up with the firm’s growth",
-                                        "Integrating people and culture after a merger or acquisition",
-                                        "Helping partners lead change, including the move to AI-supported work",
-                                    ]
-                                ),
                             ],
+                            [image("{{theme}}/assets/images/who-we-serve.svg", "One large gold circle holding a figure, linked by dotted lines to three smaller circles each holding a figure", "mom-illustration")],
                         ],
-                        "mom-split",
-                        ["34%", "66%"],
-                    )
+                        "mom-with-art",
+                        ["56%", "44%"],
+                    ),
+                    h("Where firms ask for help most", 3),
+                    ul(
+                        [
+                            "Keeping managers and senior managers who are weighing whether partnership is worth it",
+                            "Preparing the next generation of partners and planning leadership succession",
+                            "Building an HR function that can keep up with the firm’s growth",
+                            "Integrating people and culture after a merger or acquisition",
+                            "Helping partners lead change, including the move to AI-supported work",
+                        ],
+                        "mom-checks mom-checks--light",
+                    ),
                 ]
             ),
             section(
@@ -612,7 +612,6 @@ def speaking():
             page_hero(
                 "Events &amp; speaking",
                 "Keynotes, conference sessions and firm retreats that give leaders something they can use the following Monday.",
-                "Events",
             ),
             section(
                 [
@@ -635,7 +634,6 @@ def speaking():
                 [
                     group(
                         [
-                            eyebrow("Topics"),
                             h("What we speak about"),
                             ul(
                                 [
@@ -646,7 +644,6 @@ def speaking():
                                     "<strong>The people side of AI.</strong> Preparing roles, skills and leaders for AI-supported work.",
                                 ]
                             ),
-                            todo("Confirm this topic list. The first four come from Rachel’s public speaker profile and the fifth from the services list. Add session formats and lengths if you offer set options."),
                         ],
                     )
                 ],
@@ -658,52 +655,13 @@ def speaking():
     )
 
 
-def thought_leadership():
-    return join(
-        [
-            page_hero(
-                "A fresh perspective on what’s next.",
-                "Perspectives on leadership, talent, culture, and growth, grounded in the realities of professional services.",
-                "Insights &amp; published work",
-            ),
-            section(
-                [
-                    columns(
-                        [
-                            [
-                                h("Insights"),
-                                p("Short, practical articles on people, leadership and growth."),
-                                latest_posts(4),
-                                buttons(("All insights ↗", "/insights/", True)),
-                            ],
-                            [
-                                group(
-                                    [
-                                        eyebrow("Published works"),
-                                        h("Books, articles and features", 3),
-                                        p("Including Rachel’s contribution to the IPA HR report."),
-                                        buttons(("See published works ↗", "/published-works/", False)),
-                                    ],
-                                    "mom-panel mom-panel--olive",
-                                ),
-                            ],
-                        ],
-                        "mom-split",
-                        ["58%", "42%"],
-                    )
-                ]
-            ),
-        ]
-    )
-
-
 def published_works():
     return join(
         [
             page_hero(
                 "Published works",
                 "Books, authored articles and features in industry publications.",
-                "Insights &amp; published work",
+                "Insights",
             ),
             section(
                 [
@@ -735,7 +693,6 @@ def collab():
                             [
                                 group(
                                     [
-                                        eyebrow("Sign up"),
                                         h("Save your seat", 3),
                                         shortcode("[mom_signup_form]"),
                                     ],
@@ -764,7 +721,6 @@ def collab():
                         "mom-with-art",
                         ["56%", "44%"],
                     ),
-                    todo("Confirm the final name (Collab or Cohort), who it is for, how often it meets and whether sessions stay free. Add each new session under Speaking in the WordPress menu and choose “People Leaders Collab session” as the type."),
                 ],
                 "mom-band-olive",
             ),
@@ -838,7 +794,6 @@ def contact():
             page_hero(
                 "Let’s talk about what’s next.",
                 "A people challenge. A strategic initiative. A new stage of growth. Start with what matters to your firm.",
-                "Let’s talk",
             ),
             section(
                 [
@@ -929,7 +884,6 @@ PAGES = {
     "services": services,
     "who-we-serve": who_we_serve,
     "speaking": speaking,
-    "thought-leadership": thought_leadership,
     "insights": lambda: "",
     "published-works": published_works,
     "people-leaders-collab": collab,

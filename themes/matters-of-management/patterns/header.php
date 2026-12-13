@@ -53,7 +53,7 @@ $mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_s
 <!-- wp:navigation-link {"label":"Events \u0026 speaking","url":"<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"People Leaders Collab","url":"<?php echo $mom_link( '/people-leaders-collab/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
-<!-- wp:navigation-submenu {"label":"Insights","url":"<?php echo $mom_link( '/thought-leadership/' ); // phpcs:ignore ?>","kind":"custom"} -->
+<!-- wp:navigation-submenu {"label":"Insights","url":"<?php echo $mom_link( '/insights/' ); // phpcs:ignore ?>","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"Articles","url":"<?php echo $mom_link( '/insights/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Published works","url":"<?php echo $mom_link( '/published-works/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
