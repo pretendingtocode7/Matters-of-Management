@@ -9,7 +9,7 @@
 	var CONFIG = window.MRA_CONFIG || {};
 	// Inside a page that already has a main heading, the tool's own headings step down one level.
 	var TOP = CONFIG.embedded ? 'h2' : 'h1';
-	var CONTACT_EMAIL = CONFIG.contactEmail || 'hello@mattersofmanagement.com';
+	var CONTACT_EMAIL = CONFIG.contactEmail || 'info@mattersofmanagement.com';
 	var CONTACT_URL = CONFIG.contactUrl || '';
 	var SHEET_ENDPOINT = CONFIG.sheetEndpoint || '';
 
