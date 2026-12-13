@@ -139,7 +139,7 @@ add_shortcode(
  */
 function mom_session_label( WP_Post $session ): string {
 	$date  = (string) get_post_meta( $session->ID, '_mom_event_date', true );
-	$time  = (string) get_post_meta( $session->ID, '_mom_event_time', true );
+	$time  = mom_event_time( $session->ID );
 	$parts = array_filter( array( $date ? wp_date( 'F j, Y', strtotime( $date . ' 12:00:00' ) ) : '', $time ) );
 	return implode( ', ', $parts ) . ': ' . get_the_title( $session );
 }

@@ -78,7 +78,7 @@ function mom_render_event( WP_Post $event ): string {
 	$session  = (string) get_post_meta( $event->ID, '_mom_event_session', true );
 	$location = (string) get_post_meta( $event->ID, '_mom_event_location', true );
 	$url      = (string) get_post_meta( $event->ID, '_mom_event_url', true );
-	$time     = (string) get_post_meta( $event->ID, '_mom_event_time', true );
+	$time     = mom_event_time( $event->ID );
 	$start_ts = strtotime( $start . ' 12:00:00' );
 	$last     = ( $end && $end > $start ) ? $end : $start;
 
@@ -122,6 +122,29 @@ function mom_render_event( WP_Post $event ): string {
 	$out .= '</div></li>';
 
 	return $out;
+}
+
+/**
+ * An event's time with the site's time zone added, e.g. "1:00 pm ET".
+ *
+ * The zone is added only when the time was typed without one, so "1:00 pm PT" is left as it is.
+ *
+ * @param int $event_id Event post ID.
+ */
+function mom_event_time( int $event_id ): string {
+	$time = trim( (string) get_post_meta( $event_id, '_mom_event_time', true ) );
+	if ( '' === $time ) {
+		return '';
+	}
+	$zone = mom_setting( 'event_timezone' );
+	if ( '' === $zone ) {
+		$zone = 'ET';
+	}
+	// Ends in a clock time (digits, or am/pm): no zone was given.
+	if ( preg_match( '/(\d|[ap]\.?m\.?)$/i', $time ) ) {
+		$time .= ' ' . $zone;
+	}
+	return $time;
 }
 
 add_shortcode(

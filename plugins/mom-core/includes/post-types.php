@@ -112,7 +112,7 @@ function mom_meta_fields(): array {
 			'_mom_event_time'     => array(
 				'label'    => 'Time',
 				'type'     => 'text',
-				'help'     => 'For example "1:00 pm ET". Optional.',
+				'help'     => 'For example "1:00 pm". Eastern Time (ET) is added automatically unless you type a different zone, such as "1:00 pm PT". Optional.',
 				'sanitize' => 'sanitize_text_field',
 			),
 			'_mom_event_kind'     => array(

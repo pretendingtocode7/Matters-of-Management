@@ -44,6 +44,11 @@ function mom_setting_fields(): array {
 			'type'  => 'embed',
 			'help'  => 'Paste the embed code from Zoho CRM (Setup → Webforms → Embed options → Source code). When this is filled in, the Contact page shows the Zoho form in place of the built-in one. Empty it to bring the built-in form back.',
 		),
+		'event_timezone' => array(
+			'label' => 'Event time zone',
+			'type'  => 'text',
+			'help'  => 'Added after event and session times that have no zone of their own. Leave empty for ET.',
+		),
 		'newsletter_off' => array(
 			'label' => 'Newsletter sign-up',
 			'type'  => 'checkbox',

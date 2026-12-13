@@ -275,6 +275,23 @@ function mom_run_setup(): void {
 		}
 	}
 
+	// The Partner network page is held back as a draft until there are partners to list. Done once; publishing it later sticks.
+	if ( empty( $seeded['partner-network-draft'] ) ) {
+		$partner_page = get_page_by_path( 'partner-network', OBJECT, 'page' );
+		if ( $partner_page ) {
+			if ( 'publish' === $partner_page->post_status ) {
+				wp_update_post(
+					array(
+						'ID'          => $partner_page->ID,
+						'post_status' => 'draft',
+					)
+				);
+				$report[] = 'Set the Partner network page to draft.';
+			}
+			$seeded['partner-network-draft'] = 1;
+		}
+	}
+
 	// Cover for Train Your Successor, from the image bundled with this plugin.
 	if ( empty( $seeded['book-tys-cover'] ) ) {
 		$books = get_posts(

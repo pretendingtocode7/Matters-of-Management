@@ -338,7 +338,7 @@ def home():
                     [
                         group([], "mom-icon mom-icon--round mom-icon--network"),
                         eyebrow("Our partner network"),
-                        h('<a href="/partner-network/">Expertise that fits together.</a>'),
+                        h("Expertise that fits together."),
                         p("Complementary fractional-service providers, connected around your firm’s priorities and a shared approach to growth."),
                     ],
                 ],
