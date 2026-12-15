@@ -31,6 +31,16 @@ function mom_aia_fields(): array {
 			'type'  => 'url',
 			'help'  => 'A Google Apps Script web app address starting with https://. When set, each completed assessment sends its role and scores there (no names or written answers), and a team dashboard link appears on the assessment. Leave empty and nothing is stored or sent.',
 		),
+		'lead_off'      => array(
+			'label' => 'Contact details',
+			'type'  => 'checkbox',
+			'help'  => 'Skip the name, firm and email step. When this is unticked, people enter those before they see their results, and their details and scores are sent to Zoho CRM as a contact tagged "AI assessment".',
+		),
+		'zoho'          => array(
+			'label' => 'Zoho CRM form',
+			'type'  => 'zoho',
+			'help'  => 'Only needed if the form changes. Paste the Source Code of the assessment web form from Zoho CRM (Setup → Webforms → the form → Publish Options → Source Code). Leave empty to keep the current form.',
+		),
 	);
 }
 
@@ -57,6 +67,12 @@ function mom_aia_sanitize( $input ): array {
 		$value = isset( $input[ $key ] ) && is_string( $input[ $key ] ) ? trim( $input[ $key ] ) : '';
 		if ( 'email' === $field['type'] ) {
 			$clean[ $key ] = sanitize_email( $value );
+		} elseif ( 'checkbox' === $field['type'] ) {
+			$clean[ $key ] = '1' === $value ? '1' : '';
+		} elseif ( 'zoho' === $field['type'] ) {
+			// A new paste replaces the saved form; an empty or unreadable box keeps it.
+			$form          = '' === $value ? null : mom_aia_parse_zoho( $value );
+			$clean[ $key ] = $form ? (string) wp_json_encode( $form ) : mom_aia_setting( $key );
 		} else {
 			$clean[ $key ] = esc_url_raw( $value, array( 'https', 'http' ) );
 		}
@@ -131,7 +147,16 @@ function mom_aia_render_settings(): void {
 					<tr>
 						<th scope="row"><label for="mom-aia-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field['label'] ); ?></label></th>
 						<td>
-							<input class="regular-text" type="<?php echo esc_attr( $field['type'] ); ?>" id="mom-aia-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( MOM_AIA_OPTION . '[' . $key . ']' ); ?>" value="<?php echo esc_attr( mom_aia_setting( $key ) ); ?>">
+							<?php $mom_aia_name = MOM_AIA_OPTION . '[' . $key . ']'; ?>
+							<?php if ( 'checkbox' === $field['type'] ) : ?>
+								<label><input type="checkbox" id="mom-aia-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $mom_aia_name ); ?>" value="1" <?php checked( '1', mom_aia_setting( $key ) ); ?>> Do not ask for contact details</label>
+							<?php elseif ( 'zoho' === $field['type'] ) : ?>
+								<?php $mom_aia_form = mom_aia_zoho(); ?>
+								<p><strong><?php echo esc_html( $mom_aia_form ? 'Connected: results go to ' . $mom_aia_form['action'] : 'Off: nothing is sent to Zoho.' ); ?></strong></p>
+								<textarea class="large-text code" rows="4" id="mom-aia-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $mom_aia_name ); ?>" placeholder="Paste new Source Code here to switch forms"></textarea>
+							<?php else : ?>
+								<input class="regular-text" type="<?php echo esc_attr( $field['type'] ); ?>" id="mom-aia-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $mom_aia_name ); ?>" value="<?php echo esc_attr( mom_aia_setting( $key ) ); ?>">
+							<?php endif; ?>
 							<p class="description"><?php echo esc_html( $field['help'] ); ?></p>
 						</td>
 					</tr>

@@ -31,6 +31,7 @@ function mom_aia_config(): array {
 		'contactEmail'  => $email,
 		'sheetEndpoint' => mom_aia_setting( 'sheet_url' ),
 		'embedded'      => true,
+		'lead'          => mom_aia_zoho(),
 	);
 }
 

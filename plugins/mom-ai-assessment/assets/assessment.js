@@ -12,6 +12,8 @@
 	var CONTACT_EMAIL = CONFIG.contactEmail || 'info@mattersofmanagement.com';
 	var CONTACT_URL = CONFIG.contactUrl || '';
 	var SHEET_ENDPOINT = CONFIG.sheetEndpoint || '';
+	/* A Zoho CRM web form. When set, name, firm and email are asked for before the results. */
+	var LEAD = CONFIG.lead && /^https:\/\/crm\.zoho\.[a-z.]+\/crm\/WebTo(Contact|Lead)Form$/.test(CONFIG.lead.action || '') ? CONFIG.lead : null;
 
 	var ALL_DIMENSIONS = D.INDIVIDUAL_DIMENSIONS.concat(D.FIRM_DIMENSIONS);
 	var ALL_QUESTIONS = D.INDIVIDUAL_QUESTIONS.concat(D.FIRM_QUESTIONS);
@@ -21,6 +23,7 @@
 	var app;
 	var state;
 	var submittedThisSession = false;
+	var leadSentThisSession = false;
 
 	function freshState() {
 		return {
@@ -29,6 +32,7 @@
 			answers: {},
 			profile: { firstName: '', role: '', experience: '', orgSize: '', companyTenure: '', roleTenure: '' },
 			reflection: { lastChange: '', feltLike: '', needs: [], meaning: '' },
+			lead: { firstName: '', lastName: '', firm: '', email: '' },
 			dashboardLoading: false,
 			dashboardRows: null,
 			dashboardError: null,
@@ -73,6 +77,11 @@
 	function profileComplete() {
 		var p = state.profile;
 		return p.firstName.trim().length > 0 && p.role && p.experience && p.orgSize && p.companyTenure && p.roleTenure;
+	}
+
+	function leadComplete() {
+		var l = state.lead;
+		return l.firstName.trim().length > 0 && l.lastName.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(l.email.trim());
 	}
 
 	function sheetConfigured() {
@@ -140,6 +149,42 @@
 				body: JSON.stringify(payload)
 			}).catch(function () {});
 		} catch (e) { /* results still show locally */ }
+	}
+
+	/* Send name, firm, email and the two scores to the Zoho CRM web form. The results show whether or not it arrives. */
+	function sendLead(result) {
+		if (leadSentThisSession || !LEAD) { return; }
+		leadSentThisSession = true;
+		var l = state.lead;
+		var overall = Math.round(((result.individualOverall + result.firmOverall) / 2 / 5) * 100);
+		var level = 'You: ' + BAND_LABEL[bandFor(result.individualOverall)] + ' (' + result.individualOverall.toFixed(1) + ') / Firm: ' +
+			BAND_LABEL[bandFor(result.firmOverall)] + ' (' + result.firmOverall.toFixed(1) + ')';
+		var fields = {
+			xnQsjsdp: LEAD.xnQsjsdp,
+			zc_gad: '',
+			xmIwtLD: LEAD.xmIwtLD,
+			actionType: LEAD.actionType,
+			returnURL: LEAD.returnURL || 'null',
+			'First Name': l.firstName.trim().slice(0, 40),
+			'Last Name': l.lastName.trim().slice(0, 80),
+			Email: l.email.trim().slice(0, 100),
+			aG9uZXlwb3Q: ''
+		};
+		if (l.firm.trim()) { fields[LEAD.firm || 'Account Name'] = l.firm.trim().slice(0, 100); }
+		if (LEAD.score) { fields[LEAD.score] = String(overall); }
+		if (LEAD.level) { fields[LEAD.level] = level.slice(0, 100); }
+		try {
+			var body = Object.keys(fields).map(function (k) {
+				return encodeURIComponent(k) + '=' + encodeURIComponent(fields[k]);
+			}).join('&');
+			fetch(LEAD.action, {
+				method: 'POST',
+				mode: 'no-cors',
+				keepalive: true,
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+				body: body
+			}).catch(function () {});
+		} catch (e) { /* results still show */ }
 	}
 
 	function loadDashboard() {
@@ -271,7 +316,25 @@
 			'<div class="mra-field"><label for="mra-meaning">What does change mean for you?</label><textarea id="mra-meaning" data-reflect="meaning" maxlength="600" placeholder="In your own words...">' + esc(r.meaning) + '</textarea></div>' +
 			'<div class="mra-nav">' +
 				'<button type="button" class="mra-btn mra-btn--ghost" id="mra-reflection-back">Back</button>' +
-				'<button type="button" class="mra-btn" id="mra-see-results">See my results</button>' +
+				'<button type="button" class="mra-btn" id="mra-see-results">' + (LEAD ? 'Continue' : 'See my results') + '</button>' +
+			'</div>';
+	}
+
+	function renderLead() {
+		var l = state.lead;
+		return '' +
+			'<p class="mra-eyebrow">Your results are ready</p>' +
+			'<h2 class="mra-screen-title">Where should we send a follow-up?</h2>' +
+			'<p style="margin-bottom:1.75rem">Enter your details to see your scores and your plan. They go to Matters of Management with your two overall scores, so Rachel can follow up. Your individual answers are not sent.</p>' +
+			'<div class="mra-pair">' +
+				'<div class="mra-field"><label for="mra-lead-first">First name</label><input type="text" id="mra-lead-first" data-lead="firstName" autocomplete="given-name" maxlength="40" required value="' + esc(l.firstName) + '"></div>' +
+				'<div class="mra-field"><label for="mra-lead-last">Last name</label><input type="text" id="mra-lead-last" data-lead="lastName" autocomplete="family-name" maxlength="80" required value="' + esc(l.lastName) + '"></div>' +
+			'</div>' +
+			'<div class="mra-field"><label for="mra-lead-firm">Firm (optional)</label><input type="text" id="mra-lead-firm" data-lead="firm" autocomplete="organization" maxlength="100" value="' + esc(l.firm) + '"></div>' +
+			'<div class="mra-field"><label for="mra-lead-email">Work email</label><input type="email" id="mra-lead-email" data-lead="email" autocomplete="email" maxlength="100" required value="' + esc(l.email) + '"></div>' +
+			'<div class="mra-nav">' +
+				'<button type="button" class="mra-btn mra-btn--ghost" data-go="reflection">Back</button>' +
+				'<button type="button" class="mra-btn" id="mra-lead-submit"' + (leadComplete() ? '' : ' disabled') + '>See my results</button>' +
 			'</div>';
 	}
 
@@ -690,6 +753,7 @@
 		else if (state.screen === 'intake') { html = renderIntake(); }
 		else if (state.screen === 'question') { html = renderQuestion(); }
 		else if (state.screen === 'reflection') { html = renderReflection(); }
+		else if (state.screen === 'lead') { html = renderLead(); }
 		else if (state.screen === 'dashboard') { html = renderDashboard(); }
 		else { html = renderResults(); }
 		app.innerHTML = html;
@@ -738,6 +802,29 @@
 				go('question');
 				break;
 			case 'mra-see-results':
+				if (LEAD && !leadSentThisSession) {
+					if (!state.lead.firstName) { state.lead.firstName = state.profile.firstName.trim(); }
+					go('lead');
+					break;
+				}
+				showResults();
+				break;
+			case 'mra-lead-submit':
+				if (!leadComplete()) { return; }
+				sendLead(computeScores());
+				showResults();
+				break;
+			case 'mra-download':
+				downloadPdf();
+				break;
+			case 'mra-restart':
+				state = freshState();
+				go('intro');
+				break;
+		}
+	}
+
+	function showResults() {
 				var result = computeScores();
 				var individualScores = {};
 				var firmScores = {};
@@ -757,15 +844,6 @@
 				});
 				state.status = '';
 				go('results');
-				break;
-			case 'mra-download':
-				downloadPdf();
-				break;
-			case 'mra-restart':
-				state = freshState();
-				go('intro');
-				break;
-		}
 	}
 
 	function onInput(event) {
@@ -774,6 +852,11 @@
 			state.profile[el.getAttribute('data-profile')] = el.value;
 			var button = document.getElementById('mra-intake-continue');
 			if (button) { button.disabled = !profileComplete(); }
+		}
+		if (el.hasAttribute('data-lead')) {
+			state.lead[el.getAttribute('data-lead')] = el.value;
+			var submit = document.getElementById('mra-lead-submit');
+			if (submit) { submit.disabled = !leadComplete(); }
 		}
 		if (el.hasAttribute('data-reflect')) {
 			state.reflection[el.getAttribute('data-reflect')] = el.value;
