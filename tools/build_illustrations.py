@@ -281,6 +281,100 @@ def ai_strategy():
     )
 
 
+def fractional_coo():
+    """Keeping the firm running: a board of work with owners ticked off, and the person who runs it."""
+    rows = []
+    for i, y in enumerate([96, 152, 208, 264]):
+        done = i < 3
+        rows.append(f'<circle cx="92" cy="{y}" r="17" fill="{GREEN if done else WHITE}" stroke="{INK}" stroke-width="2.5"/>')
+        if done:
+            rows.append(check(92, y, 17))
+        rows.append(f'<path d="M128,{y} H{[262, 236, 276, 214][i]}" stroke="{INK}" stroke-width="7" stroke-linecap="round" stroke-opacity="{1 if done else .35}"/>')
+    return (
+        "A board listing four pieces of work, three ticked off, beside the leader who runs it and two team members",
+        [
+            f'<circle cx="404" cy="140" r="100" fill="{GOLD}"/>',
+            f'<rect x="46" y="52" width="264" height="256" rx="22" fill="{SAGE}"/>',
+            *rows,
+            ground(30, 500, 350),
+            figure(372, 350, 1.2, INK),
+            figure(452, 350, 0.76, GREEN),
+        ],
+    )
+
+
+def executive_coaching():
+    """One leader, one coach: a conversation that lifts the leader a step higher."""
+    return (
+        "A coach standing beside a leader who is one step up, with a gold spark above the leader",
+        [
+            f'<circle cx="170" cy="170" r="112" fill="{SAGE}"/>',
+            f'<rect x="262" y="262" width="218" height="98" rx="8" fill="{GREEN}"/>',
+            ground(24, 500, 360),
+            dotted("M190,176 C232,120 286,104 338,112"),
+            spark(372, 84, 34),
+            figure(150, 360, 0.94, GREEN),
+            figure(372, 262, 1.12, INK),
+        ],
+    )
+
+
+def board_leadership():
+    """Governing well: the firm's leaders under one roof, each with a clear place."""
+    cols = "".join(f'<rect x="{x}" y="150" width="22" height="182" rx="4" fill="{GREEN}"/>' for x in (86, 194, 304, 412))
+    return (
+        "A building with a gold roof and four columns, with a figure standing in each of the three spaces between them",
+        [
+            f'<circle cx="260" cy="200" r="150" fill="{SAGE}"/>',
+            f'<path d="M260,34 L470,132 H50 Z" fill="{GOLD}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>',
+            f'<rect x="62" y="132" width="396" height="18" rx="4" fill="{INK}"/>',
+            cols,
+            f'<rect x="50" y="332" width="420" height="22" rx="5" fill="{INK}"/>',
+            figure(151, 332, 0.64, INK),
+            figure(260, 332, 0.74, INK),
+            figure(369, 332, 0.64, INK),
+        ],
+    )
+
+
+def mergers_pe_integration():
+    """Two firms joined: people crossing a bridge from each side and meeting in the middle."""
+    return (
+        "Two platforms joined by a gold bridge, with figures from each side walking toward one another",
+        [
+            f'<circle cx="260" cy="120" r="96" fill="{SAGE}"/>',
+            f'<path d="M150,300 Q260,196 370,300 Z" fill="{GOLD}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>',
+            f'<rect x="20" y="300" width="170" height="70" rx="8" fill="{GREEN}"/>',
+            f'<rect x="330" y="300" width="170" height="70" rx="8" fill="{INK}"/>',
+            figure(66, 300, 0.74, GREEN),
+            figure(138, 300, 0.86, GREEN),
+            figure(260, 248, 1.0, INK),
+            figure(382, 300, 0.86, INK),
+            figure(454, 300, 0.74, INK),
+        ],
+    )
+
+
+def programs():
+    """Training in the room: a facilitator at a board with a group learning together."""
+    return (
+        "A facilitator standing beside a board with a rising line, facing four seated-height figures",
+        [
+            f'<circle cx="372" cy="250" r="128" fill="{SAGE}"/>',
+            f'<rect x="40" y="56" width="230" height="150" rx="16" fill="{GREEN}"/>',
+            f'<path d="M72,168 L122,132 L166,150 L236,92" fill="none" stroke="{GOLD}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+            f'<circle cx="236" cy="92" r="10" fill="{GOLD}"/>',
+            f'<path d="M96,206 L70,262 M214,206 L240,262" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>',
+            ground(24, 500, 350),
+            figure(150, 350, 1.14, INK),
+            figure(290, 350, 0.6, GREEN),
+            figure(350, 350, 0.6, INK),
+            figure(410, 350, 0.6, GREEN),
+            figure(470, 350, 0.6, INK),
+        ],
+    )
+
+
 def home_hero():
     """The home page picture: people growing together, in the same style as the rest of the site."""
     return (
@@ -322,21 +416,25 @@ def who_we_serve():
 
 
 # Pictures that are not tied to one service: file name -> drawing.
-EXTRA = {"home-hero": home_hero, "who-we-serve": who_we_serve}
+EXTRA = {"home-hero": home_hero, "who-we-serve": who_we_serve, "programs": programs}
 
 # Service slug -> drawing. The alt text for each is the first item it returns.
 ART = {
     "fractional-hr": fractional_hr,
+    "fractional-coo": fractional_coo,
     "people-strategy": people_strategy,
     "hr-talent-advisory": hr_talent_advisory,
     "recruiting": recruiting,
     "leadership-development": leadership_development,
+    "executive-coaching": executive_coaching,
     "partner-retreats": partner_retreats,
     "cultural-alignment": cultural_alignment,
+    "board-leadership": board_leadership,
     "strategic-planning": strategic_planning,
     "business-development-training": business_development_training,
     "growth-management": growth_management,
     "value-creation": value_creation,
+    "mergers-pe-integration": mergers_pe_integration,
     "change-management": change_management,
     "ai-strategy": ai_strategy,
 }

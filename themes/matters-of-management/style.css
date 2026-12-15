@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.7.5
+Version: 1.8.0
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -231,6 +231,26 @@ h1, h2, h3, h4 {
 .mom-nav .wp-block-navigation__responsive-container.is-menu-open {
 	padding: 1.5rem;
 	font-size: 1.25rem;
+}
+
+/* Eight menu items: tighten the spacing on smaller laptops so the menu stays on one line. */
+@media (min-width: 1041px) and (max-width: 1239px) {
+	.mom-header__row {
+		gap: 1rem;
+	}
+
+	.mom-logo img {
+		height: 2.4rem;
+	}
+
+	.mom-nav {
+		gap: 0.25rem 0.95rem;
+		font-size: 0.875rem;
+	}
+
+	.mom-nav .mom-nav__cta > .wp-block-navigation-item__content {
+		padding: 0.5rem 0.8rem;
+	}
 }
 
 /* ---------- Page frames ---------- */
@@ -741,6 +761,219 @@ h1, h2, h3, h4 {
 
 .mom-cta p {
 	font-size: 1rem;
+}
+
+/* Card sets of six or nine: three to a row, then two, then one. */
+.mom-cards.mom-cards--three {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mom-cards--three > .wp-block-column {
+	width: auto;
+	margin: 0;
+}
+
+.mom-band-cream .mom-cards.mom-cards--three > .wp-block-column:nth-child(n) .mom-card {
+	--mom-text: var(--mom-stone);
+	--mom-head: var(--mom-ink);
+	background: var(--mom-paper);
+}
+
+.mom-band-cream .mom-cards.mom-cards--three > .wp-block-column:nth-child(4n + 1) .mom-card {
+	background: var(--mom-sage);
+}
+
+@media (max-width: 900px) {
+	.mom-cards.mom-cards--three {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.mom-cards.mom-cards--three {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Who it is for and format, at the foot of a program or session card. */
+.mom-program {
+	display: flex;
+	flex-direction: column;
+}
+
+.mom-meta {
+	margin: auto 0 0;
+	padding: 1rem 0 0;
+	border-top: 1px solid rgb(38 40 35 / 18%);
+	list-style: none;
+	font-size: 0.875rem;
+}
+
+.mom-meta li + li {
+	margin-top: 0.35rem;
+}
+
+/* A plain run of names: where Rachel has spoken, and the strip under the home hero. */
+.mom-proof {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mom-proof li {
+	margin: 0;
+	padding: 0.5rem 0.95rem;
+	border: 1px solid rgb(38 40 35 / 22%);
+	border-radius: 0.3rem 0.3rem 1rem 0.3rem;
+	color: var(--mom-ink);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.mom-proof-strip {
+	display: grid;
+	grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+	column-gap: 2rem;
+	align-items: center;
+}
+
+.mom-proof-strip .mom-eyebrow,
+.mom-proof-strip .mom-proof__lead {
+	grid-column: 1;
+	margin: 0;
+}
+
+.mom-proof-strip .mom-proof {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	margin: 0;
+}
+
+@media (max-width: 781px) {
+	.mom-proof-strip {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0.5rem;
+	}
+
+	.mom-proof-strip .mom-proof {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 0.5rem;
+	}
+}
+
+/* Home founder block: the headshot with a speaking photo set into its corner. */
+.mom-founder__photos {
+	position: relative;
+	padding: 0 20% 10% 0;
+}
+
+.mom-founder__photos .mom-founder__talk {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 38%;
+	margin: 0;
+}
+
+.mom-founder__talk img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border: 0.4rem solid var(--mom-cream);
+	border-radius: 0.4rem 0.4rem 2rem 0.4rem;
+}
+
+.mom-credentials {
+	margin: 0 0 1rem;
+	color: var(--mom-olive);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+/* Books on the home page. */
+.mom-books {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mom-book {
+	display: flex;
+	gap: 1.5rem;
+	align-items: flex-start;
+	margin: 0;
+	padding: 1.6rem;
+	border-radius: 0.6rem 0.6rem 2.25rem 0.6rem;
+	background: var(--mom-cream);
+}
+
+.mom-book:nth-child(even) {
+	background: var(--mom-sage);
+}
+
+.mom-book__cover {
+	flex: none;
+	width: 7.5rem;
+	height: auto;
+	border-radius: 0.25rem;
+	box-shadow: 0 0.4rem 1rem rgb(38 40 35 / 18%);
+}
+
+.mom-book__title {
+	margin: 0 0 0.5rem;
+}
+
+.mom-book p {
+	margin: 0 0 1rem;
+	color: var(--mom-stone);
+}
+
+.mom-book p:last-child {
+	margin: 0;
+}
+
+@media (max-width: 781px) {
+	.mom-books {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 480px) {
+	.mom-book {
+		flex-direction: column;
+	}
+}
+
+.mom-checks.mom-checks--one {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.mom-tiles p a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* About: credentials beside recognition, each a single column of ticks. */
+.mom-pair {
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.mom-pair .mom-checks {
+	grid-template-columns: minmax(0, 1fr);
+	margin-top: 1.25rem;
 }
 
 /* Speaker booking form: the Zoho form sits in a left-aligned card under the centred heading. */

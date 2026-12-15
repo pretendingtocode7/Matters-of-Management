@@ -57,6 +57,10 @@ $mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_s
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
+<li><a href="<?php echo $mom_link( '/programs/' ); // phpcs:ignore ?>">Programs &amp; Workshops</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><a href="<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>">Events &amp; Speaking</a></li>
 <!-- /wp:list-item -->
 

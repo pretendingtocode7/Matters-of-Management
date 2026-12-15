@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t">
+<title id="t">A coach standing beside a leader who is one step up, with a gold spark above the leader</title>
+<circle cx="170" cy="170" r="112" fill="#DFEAE3"/>
+<rect x="262" y="262" width="218" height="98" rx="8" fill="#13533E"/>
+<path d="M24,360 H500" stroke="#262823" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M190,176 C232,120 286,104 338,112" fill="none" stroke="#262823" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<path d="M372,50 L381.52,74.48 L406,84 L381.52,93.52 L372,118 L362.48,93.52 L338,84 L362.48,74.48 Z" fill="#F2B93B"/>
+<g fill="#13533E"><path d="M150.0,360.0 C152.3,310.6 125.0,299.5 104.5,250.0 C103.7,310.6 122.7,351.2 142.8,362.2 Z"/><path d="M150.0,360.0 C147.7,310.6 175.0,299.5 195.5,250.0 C196.3,310.6 177.3,351.2 157.2,362.2 Z"/><circle cx="150.0" cy="291.9" r="11.0"/></g>
+<g fill="#262823"><path d="M372.0,262.0 C374.7,203.1 342.2,189.9 317.8,131.0 C316.8,203.1 339.5,251.5 363.4,264.6 Z"/><path d="M372.0,262.0 C369.3,203.1 401.8,189.9 426.2,131.0 C427.2,203.1 404.5,251.5 380.6,264.6 Z"/><circle cx="372.0" cy="180.8" r="13.1"/></g>
+</svg>

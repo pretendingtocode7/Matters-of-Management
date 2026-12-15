@@ -4,6 +4,7 @@
  *
  * [mom_events]            Upcoming and past speaking engagements.
  * [mom_works]             Published works grouped by type.
+ * [mom_books]             Books only, with covers and a Get the book button.
  * [mom_partners]          Partner network.
  * [mom_assessment_link]   Button to the AI assessment.
  * [mom_newsletter]        Newsletter sign-up for the footer (Zoho Campaigns).
@@ -273,6 +274,61 @@ add_shortcode(
 );
 
 add_shortcode(
+	'mom_books',
+	static function (): string {
+		$books = get_posts(
+			array(
+				'post_type'   => 'mom_work',
+				'post_status' => 'publish',
+				'numberposts' => 6,
+				'meta_key'    => '_mom_work_year', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a handful of posts.
+				'orderby'     => 'meta_value',
+				'order'       => 'DESC',
+				'tax_query'   => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- a handful of posts.
+					array(
+						'taxonomy' => 'mom_work_type',
+						'field'    => 'name',
+						'terms'    => 'Books',
+					),
+				),
+			)
+		);
+		if ( ! $books ) {
+			return '';
+		}
+		// One line per book for the home page. Other books fall back to their summary.
+		$lines = array(
+			'Accounting For Times: Evolve or Dissolve' => 'With Dr. Jessica Levin. How accounting and law firms got here, and what they must change to last.',
+			'Train Your Successor'                     => 'A practical guide to training and keeping the future leaders of public accounting firms.',
+		);
+		$out = '<ul class="mom-books">';
+		foreach ( $books as $book ) {
+			$name = get_the_title( $book );
+			$url  = (string) get_post_meta( $book->ID, '_mom_work_url', true );
+			$text = has_excerpt( $book ) ? get_the_excerpt( $book ) : '';
+			foreach ( $lines as $match => $line ) {
+				if ( 0 === stripos( $name, $match ) ) {
+					$text = $line;
+				}
+			}
+			$out .= '<li class="mom-book">';
+			if ( has_post_thumbnail( $book ) ) {
+				$out .= get_the_post_thumbnail( $book, 'medium', array( 'class' => 'mom-book__cover' ) );
+			}
+			$out .= '<div class="mom-book__body"><h3 class="mom-book__title">' . esc_html( $name ) . '</h3>';
+			if ( '' !== $text ) {
+				$out .= '<p>' . esc_html( $text ) . '</p>';
+			}
+			if ( '' !== $url ) {
+				$out .= '<p><a class="wp-element-button" href="' . esc_url( $url ) . '" rel="noopener">Get the book<span class="screen-reader-text">: ' . esc_html( $name ) . '</span></a></p>';
+			}
+			$out .= '</div></li>';
+		}
+		return $out . '</ul>';
+	}
+);
+
+add_shortcode(
 	'mom_partners',
 	static function (): string {
 		$partners = get_posts(
@@ -407,7 +463,7 @@ add_filter(
 		if ( ! is_string( $html ) || ! str_contains( $html, '[mom_' ) ) {
 			return $html;
 		}
-		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form', 'mom_assessment', 'mom_newsletter' );
+		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form', 'mom_speaker_form', 'mom_books', 'mom_assessment', 'mom_newsletter' );
 		$regex = get_shortcode_regex( $tags );
 		return (string) preg_replace_callback( "/$regex/", 'do_shortcode_tag', shortcode_unautop( $html ) );
 	}

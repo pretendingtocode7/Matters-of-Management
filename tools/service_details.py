@@ -30,6 +30,30 @@ DETAILS = {
             ("Lead the work", "We join your leadership rhythm and run the people function alongside your team."),
         ],
     },
+    "fractional-coo": {
+        "lede": "Operations leadership for firms that have outgrown the managing partner doing it all.",
+        "body": [
+            "In many firms the managing partner still runs operations between client meetings. Priorities compete, projects slip and decisions wait for a free hour that never comes. The firm has grown past what one person can hold together on the side.",
+            "As your fractional COO, Rachel works a set number of days each month to run the operating rhythm: priorities, people, processes and the projects that keep slipping. Partners get time back to serve clients and grow the firm.",
+        ],
+        "signs": [
+            "The managing partner is running operations between client meetings.",
+            "Important projects keep slipping because nobody owns them.",
+            "Leadership meetings end without clear owners or dates.",
+            "A merger or fast growth has left processes and policies out of step.",
+        ],
+        "includes": [
+            ("Operating plans and scorecards", "A short list of priorities with owners, dates and the measures that show progress."),
+            ("Leadership meeting cadence", "A steady meeting rhythm where decisions get made, recorded and followed through."),
+            ("Process and policy clean-up", "Fixing the processes and policies that slow people down or no longer fit the firm."),
+            ("Integration and handoff", "Operations support after a merger, and a planned handoff to a full-time COO when the firm is ready."),
+        ],
+        "steps": [
+            ("Assess", "We look at how the firm runs today: priorities, meetings, projects and who owns what."),
+            ("Set the rhythm", "Together we agree the operating plan, the scorecard and the days needed each month."),
+            ("Run it", "Rachel leads the operating rhythm alongside your partners until the firm is ready for a full-time COO."),
+        ],
+    },
     "people-strategy": {
         "lede": "A people plan that follows from where the firm intends to go.",
         "body": [
@@ -126,6 +150,30 @@ DETAILS = {
             ("Deliver and reinforce", "We run the program, coach between sessions and report on progress."),
         ],
     },
+    "executive-coaching": {
+        "lede": "One-on-one coaching for managing partners, new partners and leaders stepping into bigger roles.",
+        "body": [
+            "The skills that earn a promotion are rarely the ones the new role demands. A new partner has to lead peers. A managing partner has to hold the whole firm in view. Most leaders are left to work that out alone.",
+            "Executive coaching gives a leader a confidential partner for that shift. Coaching draws on DISC and behavioral science to change how leaders communicate, decide and lead, and focuses on the behaviors that matter most to the firm.",
+        ],
+        "signs": [
+            "A new partner is strong technically and unsure how to lead peers.",
+            "A leader is stepping into a managing partner or practice leader role.",
+            "A hard conversation has been put off for too long.",
+            "Succession is coming and the next leader needs to be ready.",
+        ],
+        "includes": [
+            ("New-partner transitions", "Support through the first year of partnership, when expectations change fastest."),
+            ("Leadership presence", "How a leader shows up in the room, runs a meeting and earns trust."),
+            ("Difficult conversations", "Preparing for and holding the conversations leaders tend to avoid."),
+            ("Succession readiness", "Getting the next leader ready before the role changes hands."),
+        ],
+        "steps": [
+            ("Start with a profile", "A DISC profile and a conversation about the role, the goals and what is getting in the way."),
+            ("Coach", "Regular one-on-one sessions built around real situations the leader is facing."),
+            ("Review progress", "Check-ins against the goals set at the start, with the firm involved where that helps."),
+        ],
+    },
     "partner-retreats": {
         "lede": "Retreats built around the decisions your partner group needs to make.",
         "body": [
@@ -172,6 +220,30 @@ DETAILS = {
             ("Assess", "We gather candid input from across the firm."),
             ("Agree", "We share findings with leaders and settle on the priorities."),
             ("Act", "We help put the changes in place and check whether people feel the difference."),
+        ],
+    },
+    "board-leadership": {
+        "lede": "Help for boards, executive committees and partner councils to govern well.",
+        "body": [
+            "Many firms set up a board or executive committee as they grow, then find it works like a larger partner meeting. Roles overlap, agendas fill with operations and the decisions that shape the firm get too little time.",
+            "We help boards, executive committees and partner councils govern well: clear roles, productive meetings and sound decisions on leadership, compensation and succession.",
+        ],
+        "signs": [
+            "The board spends its meetings on day-to-day operations.",
+            "It is unclear which decisions belong to the board, the managing partner or the partners.",
+            "A leadership succession is coming with no agreed process.",
+            "A new committee has been formed and needs a way of working.",
+        ],
+        "includes": [
+            ("Effectiveness reviews", "A review of how the board or committee works today, with practical recommendations."),
+            ("Governance structure", "Clear roles and decision rights for the board, its committees and firm leadership."),
+            ("Better meetings", "Agendas, materials and habits that give the important decisions the time they need."),
+            ("Succession planning", "A process for choosing and preparing the firm’s next leaders."),
+        ],
+        "steps": [
+            ("Review", "Interviews, a look at recent agendas and decisions, and a clear picture of what is working."),
+            ("Agree the structure", "Roles, decision rights and a meeting rhythm, agreed with the board."),
+            ("Put it to work", "Support through the first cycles until the new way of working holds."),
         ],
     },
     "strategic-planning": {
@@ -317,5 +389,8 @@ DETAILS = {
             ("Plan", "We set priorities for roles, skills, governance and the first use cases."),
             ("Implement", "We support leaders and teams as the changes are introduced."),
         ],
+    },
+    "mergers-pe-integration": {
+        "lede": "People-first integration for private equity investors, platform firms and merging professional-services firms.",
     },
 }

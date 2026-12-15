@@ -177,10 +177,11 @@ SERVICES = {
     "people": (
         "People &amp; talent",
         "people",
-        "Fractional HR, people strategy, recruiting, and talent advisory aligned with your firm’s business goals.",
+        "Fractional HR and COO leadership, people strategy, recruiting, and talent advisory aligned with your firm’s business goals.",
         "The day-to-day and long-range people work that keeps good professionals in the firm and doing their best work.",
         [
             ("Fractional HR", "fractional-hr", "Senior HR leadership for a set number of days each month. You get someone who knows professional-services firms running your people function, without adding a full-time executive."),
+            ("Fractional COO", "fractional-coo", "Operations leadership a set number of days each month, for firms that have outgrown the managing partner doing it all."),
             ("People strategy", "people-strategy", "A plan for hiring, developing, rewarding and keeping people that follows from where the firm intends to go over the next three to five years."),
             ("HR and talent advisory", "hr-talent-advisory", "A sounding board for partners and HR leaders on the hard calls: a difficult exit, a compensation reset, a restructure, a role that keeps turning over."),
             ("Recruiting", "recruiting", "Finding and hiring the people your firm needs, from experienced professionals to future leaders. We define the role, run the search and help you make an offer that gets accepted."),
@@ -189,24 +190,27 @@ SERVICES = {
     "leadership": (
         "Leadership &amp; culture",
         "compass",
-        "Coaching, leadership development, partner retreats, and cultural alignment.",
+        "Leadership development, executive coaching, partner retreats, cultural alignment, and board leadership.",
         "Building the judgment, habits and relationships that partners and rising leaders need to run a firm together.",
         [
             ("Leadership development and coaching", "leadership-development", "Programs for new managers through to managing partners, paired with one-to-one coaching so that what is learned in the room turns into changed behavior at work."),
+            ("Executive coaching", "executive-coaching", "One-on-one coaching for managing partners, new partners and leaders stepping into bigger roles."),
             ("Partner retreats", "partner-retreats", "Retreats designed and facilitated around the decisions your partner group needs to make. Partners leave with agreements, owners and dates."),
             ("Cultural alignment", "cultural-alignment", "Finding the gaps between what the firm says it values and what people experience at their desks, then closing them. This matters most after a merger, a leadership change or fast growth."),
+            ("Board leadership", "board-leadership", "Help for boards, executive committees and partner councils to govern well."),
         ],
     ),
     "growth": (
         "Strategy &amp; growth",
         "growth",
-        "Strategic planning, business development training, growth management, and value creation.",
+        "Strategic planning, business development training, growth management, value creation, and merger integration.",
         "Setting direction and building the firm’s capacity to grow without outrunning its people.",
         [
             ("Strategic planning", "strategic-planning", "A facilitated planning process that produces a short list of priorities, each with an owner, a timeline and the people plan it depends on."),
             ("Business development training", "business-development-training", "Training in business development, cross-selling and negotiation, built around real client conversations tied to revenue goals. Technically strong professionals practice asking what is changing in a client’s business, introducing a colleague without a sales pitch, and following up when no deadline gives them a reason to call."),
             ("Growth management", "growth-management", "Keeping capacity, leadership and culture in step with revenue, so that growth does not outrun the firm’s ability to deliver."),
             ("Value creation", "value-creation", "Identifying where the firm can increase what it is worth to clients, to its people and to future owners, and building the capability to deliver it."),
+            ("Mergers, PE &amp; integration", "mergers-pe-integration", "People-first integration for private equity investors, platform firms and merging firms."),
         ],
     ),
     "change": (
@@ -243,6 +247,30 @@ def home():
         width=WIDE,
     )
 
+    proof = section(
+        [
+            group(
+                [
+                    eyebrow("Trusted by the profession"),
+                    p("Speaker and contributor at:", "mom-proof__lead"),
+                    ul(
+                        [
+                            "Accounting Today Firm Growth Forum",
+                            "NYSSCPA",
+                            "CPA Trendlines",
+                            "CPAacademy",
+                            "INSIDE Public Accounting",
+                            "NAVI",
+                        ],
+                        "mom-proof",
+                    ),
+                ],
+                "mom-proof-strip",
+            )
+        ],
+        "mom-section--tight",
+    )
+
     plan = section(
         [
             columns(
@@ -275,6 +303,7 @@ def home():
                     '<a href="/who-we-serve/#wealth-management">Wealth management &amp; RIAs</a>',
                     '<a href="/who-we-serve/#law-firms">Law firms</a>',
                     '<a href="/who-we-serve/#engineering-firms">Engineering firms</a>',
+                    '<a href="/who-we-serve/#private-equity">Private equity &amp; platform firms</a>',
                 ],
                 "mom-audience-row",
             ),
@@ -314,20 +343,31 @@ def home():
         [
             columns(
                 [
-                    [image("{{theme}}/assets/images/rachel-anevski.jpg", "Rachel Anevski, founder and CEO of Matters of Management", "mom-portrait")],
                     [
-                        eyebrow("Meet the founder"),
-                        h("Dr. Rachel Anevski"),
-                        p("Rachel has spent more than 20 years helping CPA firms hire, develop and keep the people their plans depend on. She founded Matters of Management to give firm leaders a partner who understands both the business and the people side of growth.", "mom-lede"),
+                        group(
+                            [
+                                image("{{theme}}/assets/images/rachel-anevski.jpg", "Dr. Rachel Anevski, founder and CEO of Matters of Management", "mom-portrait"),
+                                image("{{theme}}/assets/images/speaking-keynote.jpg", "Dr. Rachel Anevski speaking to a conference audience with a microphone in hand", "mom-founder__talk"),
+                            ],
+                            "mom-founder__photos",
+                        )
+                    ],
+                    [
+                        eyebrow("Founder"),
+                        h("Meet Dr. Rachel Anevski"),
+                        p("DBA · PHR · SHRM-CP · SSCM", "mom-credentials"),
+                        p("Rachel has spent more than 20 years helping CPA firms and other professional-services firms hire, develop and keep their people. She advises managing partners and HR leaders on talent, leadership and change. She is the author of two books on the future of the profession and speaks at accounting conferences nationwide.", "mom-lede"),
                         buttons(("About Rachel \u2197", "/about/", False), ("Invite Rachel to speak", "/speaking/#request", True)),
                     ],
                 ],
                 "mom-founder",
-                ["34%", "66%"],
+                ["46%", "54%"],
             )
         ],
         "mom-band-cream",
     )
+
+    books = section([h("Read Rachel’s books"), shortcode("[mom_books]")])
 
     duo = section(
         [
@@ -352,16 +392,33 @@ def home():
         [
             group(
                 [
-                    h("AI is a people decision, too."),
-                    p("Connect AI strategy with leadership alignment, changing roles, and new ways of working. Build readiness. Support adoption."),
-                    shortcode('[mom_assessment_link text="Take the AI assessment"]'),
+                    eyebrow("Free tool"),
+                    h("How ready are your people for AI?"),
+                    p("Take the free 10-minute AI readiness assessment. You’ll see where your firm stands on roles, skills and adoption, plus the first three steps to take."),
+                    shortcode('[mom_assessment_link text="Take the assessment"]'),
                 ],
                 "mom-panel",
             )
         ]
     )
 
-    return join([hero, plan, support, insights, founder, duo, ai, cta()])
+    ways = section(
+        [
+            h("Three ways to start"),
+            columns(
+                [
+                    [group([h("Fractional", 3), p("Senior HR or operations leadership a set number of days each month, without a full-time hire.")], "mom-card")],
+                    [group([h("Project", 3), p("A defined engagement with a clear scope, timeline and fee: a people strategy, a merger integration, a recruiting search.")], "mom-card")],
+                    [group([h("Session", 3), p("One facilitated workshop, retreat or keynote for your partners, leaders or teams.")], "mom-card")],
+                ],
+                "mom-cards",
+            ),
+            buttons(("Start a conversation ↗", "/contact/", False)),
+        ],
+        "mom-band-ink",
+    )
+
+    return join([hero, proof, plan, support, ai, ways, founder, books, insights, duo, cta()])
 
 
 def about():
@@ -412,6 +469,7 @@ def about():
                             eyebrow("Founder"),
                             h("Dr. Rachel Anevski, DBA, PHR, SHRM-CP"),
                             p("Dr. Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms."),
+                            p("Rachel’s work spans the whole employee lifecycle: fractional HR and operations leadership, recruiting, leadership development, executive coaching and board leadership. She also helps firms through change, from AI adoption to mergers and private-equity integration. Her training programs use DISC and behavioral science to help professionals communicate, lead and hold each other accountable."),
                             p("She holds a doctorate in business with a concentration in organizational leadership and is co-author, with Dr. Jessica Levin, of <a href=\"https://evolveordissolve.work/\">Accounting For Times: Evolve or Dissolve</a>, a book on the history of accounting and law firms and what their survival requires next, and author of <a href=\"https://www.amazon.com/dp/B0FTK3F8S1\">Train Your Successor™</a>, on training and retaining future leaders in public accounting firms. She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
                             buttons(("Invite Rachel to speak ↗", "/speaking/#request", False), ("Read her published work", "/published-works/", True)),
                             ],
@@ -421,6 +479,39 @@ def about():
                     )
                 ],
                 "mom-band-olive",
+            ),
+            section(
+                [
+                    columns(
+                        [
+                            [
+                                h("Credentials"),
+                                ul(
+                                    [
+                                        "Doctor of Business Administration (DBA), organizational leadership",
+                                        "PHR (Professional in Human Resources)",
+                                        "SHRM-CP (SHRM Certified Professional)",
+                                        "Six Sigma certified in change management (SSCM)",
+                                    ],
+                                    "mom-checks mom-checks--light",
+                                ),
+                            ],
+                            [
+                                h("In the profession"),
+                                ul(
+                                    [
+                                        "Contributor to the IPA HR report",
+                                        'Leads the <a href="/people-leaders-collab/">CPA HR People Leaders Collab</a>, a free virtual community for HR and people leaders at CPA firms',
+                                        "Speaker at the Accounting Today Firm Growth Forum, NYSSCPA, CPA Trendlines and CPAacademy",
+                                    ],
+                                    "mom-checks mom-checks--light",
+                                ),
+                            ],
+                        ],
+                        "mom-pair",
+                        ["50%", "50%"],
+                    )
+                ]
             ),
             cta(),
         ]
@@ -541,6 +632,161 @@ def service_page(area_key, title, slug):
     )
 
 
+def mergers_page():
+    """Mergers, PE & integration: its own layout, from Rachel's copy."""
+    slug = "mergers-pe-integration"
+    cards = [
+        ("Retention first", "Identify the people and relationships the deal depends on, and put retention plans, conversations and incentives in place before day one."),
+        ("Benefits and policy alignment", "Compare benefits, compensation structures, time-off and policies across firms, and build one fair, competitive package with a clear transition timeline."),
+        ("Clear communication", "Plan what people hear, from whom and when, so staff hear news from their leaders instead of the rumor mill. We partner with your marketing team so internal and client messages match."),
+        ("Culture and leadership integration", "Bring partner groups and leadership teams together around shared expectations, decision rights and ways of working."),
+        ("Change management", "Apply proven change models, backed by Six Sigma change management certification, so integration milestones stick after the announcement."),
+        ("Fractional HR and COO support", "Senior people and operations leadership during the integration period, without adding a permanent hire."),
+    ]
+    steps = [
+        ("Pre-close people review", "Key-person risk, benefits and policy gaps, and culture fit."),
+        ("Day-one plan", "Retention conversations, communication plan and leadership messaging."),
+        ("First 100 days", "Benefits alignment, role clarity, manager support and pulse surveys."),
+        ("Integration complete", "Handover to the firm’s own HR team, with a retention and engagement report."),
+    ]
+    return join(
+        [
+            page_hero(
+                "The deal closes. Then the people decide if it works.",
+                "People-first integration for private equity investors, platform firms and merging professional-services firms. We keep your best people, align how they’re paid and supported, and replace uncertainty with a clear plan.",
+                SERVICES["growth"][0],
+                AREA_TONE["growth"],
+            ),
+            section(
+                [
+                    columns(
+                        [
+                            [
+                                h("The problem"),
+                                p("Most of a professional-services firm’s value walks out the door every night. After an acquisition or merger, partners and staff are asking the same questions: Will my role change? What happens to my benefits? Who do I report to now?"),
+                                p("When those questions go unanswered, the best people leave first, and they often take clients with them."),
+                                buttons(("Talk about your integration ↗", "/contact/", False)),
+                            ],
+                            [image("{{theme}}/assets/images/service-" + slug + ".svg", ART[slug]()[0], "mom-illustration")],
+                        ],
+                        "mom-with-art",
+                        ["56%", "44%"],
+                    )
+                ]
+            ),
+            section(
+                [
+                    h("What we do"),
+                    columns([[group([h(t, 3), p(x)], "mom-card")] for t, x in cards], "mom-cards mom-cards--three"),
+                ],
+                "mom-band-cream",
+            ),
+            section(
+                [
+                    columns(
+                        [
+                            [h("Who it’s for")],
+                            [
+                                ul(
+                                    [
+                                        "Private equity firms investing in accounting, wealth management and other professional-services firms",
+                                        "Platform firms adding acquisitions",
+                                        "CPA and professional-services firms merging or merging in",
+                                    ],
+                                    "mom-checks mom-checks--one",
+                                )
+                            ],
+                        ],
+                        "mom-signs",
+                        ["34%", "66%"],
+                    )
+                ],
+                "mom-band-olive",
+            ),
+            section(
+                [
+                    h("How an engagement runs"),
+                    columns([[group([h(t, 3), p(x)], "mom-step")] for t, x in steps], "mom-steps mom-steps--path"),
+                ],
+                "mom-band-ink",
+            ),
+            cta("Protect the value", "you just bought.", "Whether you’re evaluating a deal or already integrating, we can start with a conversation about your people."),
+        ]
+    )
+
+
+PROGRAMS = [
+    ("Communication That Connects", "Help professionals adapt how they speak, write and listen to the person in front of them, using DISC styles.", "Staff through partners", "Half-day workshop or a series of shorter sessions"),
+    ("High-Performing Teams", "Build the trust, clarity and accountability that let teams take on more without burning out.", "Teams and team leaders", "Workshop or team offsite"),
+    ("Women in Leadership", "Practical skills, visibility and sponsorship for women moving into manager, director and partner roles.", "Women leaders and the firms developing them", "Cohort program or single session"),
+    ("Mentoring That Works", "A structure for mentors and mentees, from setting goals to holding useful conversations, so mentoring builds future leaders.", "Firms launching or refreshing a mentoring program", "Program design plus mentor and mentee training"),
+    ("Accountability and Psychological Safety", "Give high performers the safety to stretch and the habits to follow through, including DISC-matched accountability partners.", "Teams in public accounting and industry", "Workshop"),
+    ("Time Management for High Performers", "Help busy professionals protect focus and priorities, using DISC to match strategies to working style.", "Managers and senior staff", "Workshop"),
+    ("Business Development for Professionals", "Turn technically strong professionals into confident relationship builders who can grow the firm.", "Managers, directors and new partners", "Workshop or multi-session program"),
+    ("Judgment, Critical Thinking and Ethics", "Sharpen decision-making when change and AI make the right answer less obvious. Includes case studies.", "CPAs at every level", "50–110 minutes; CPE available"),
+    ("Leading Through Change", "Give leaders the models and language to lead people through new systems, AI adoption and firm changes.", "Partners and managers", "Session or workshop; CPE available"),
+]
+
+
+def programs():
+    def card(title, text, who, fmt):
+        return [
+            group(
+                [
+                    h(title, 3),
+                    p(text),
+                    ul([f"<strong>Who it’s for:</strong> {who}", f"<strong>Format:</strong> {fmt}"], "mom-meta"),
+                ],
+                "mom-card mom-program",
+            )
+        ]
+
+    steps = [
+        ("Conversation", "We learn your goals, your people and what you’ve tried before."),
+        ("Tailoring", "We adapt the program to your firm’s language, cases and culture."),
+        ("Delivery", "In person or virtual, as a single session or a series."),
+        ("Follow-through", "Tools, accountability check-ins and an optional measurement survey so the learning sticks."),
+    ]
+    return join(
+        [
+            page_hero(
+                "Training that changes how people work.",
+                "Ready-to-run programs for firms that want stronger communicators, leaders and teams. Each program is interactive, built on behavioral science and DISC, and tailored to your firm before we start.",
+                "Programs &amp; workshops",
+                "sage",
+            ),
+            section(
+                [
+                    columns(
+                        [
+                            [
+                                h("Nine programs, each tailored to your firm"),
+                                p("Pick one program or combine several into a series. Every program is adapted to your firm’s language, cases and culture before the first session.", "mom-lede"),
+                                buttons(("Bring a program to your firm ↗", "/contact/", False)),
+                            ],
+                            [image("{{theme}}/assets/images/programs.svg", "A facilitator standing beside a board with a rising line, facing a group of four", "mom-illustration")],
+                        ],
+                        "mom-with-art",
+                        ["56%", "44%"],
+                    )
+                ]
+            ),
+            section(
+                [h("Programs"), columns([card(*x) for x in PROGRAMS], "mom-cards mom-cards--three")],
+                "mom-band-cream",
+            ),
+            section(
+                [
+                    h("How it works"),
+                    columns([[group([h(t, 3), p(x)], "mom-step")] for t, x in steps], "mom-steps mom-steps--path"),
+                ],
+                "mom-band-ink",
+            ),
+            cta("Not sure which", "program fits?", "Tell us what you’re seeing in your people, and we’ll recommend a starting point.", "Let’s talk ↗"),
+        ]
+    )
+
+
 def who_we_serve():
     return join(
         [
@@ -584,6 +830,7 @@ def who_we_serve():
                             [h("Wealth management &amp; RIAs", 3, anchor="wealth-management"), p("Advisory firms that have grown from a founder and a few advisors into a real organization, and now need roles, career paths, leadership depth and a succession plan clients can trust.")],
                             [h("Law firms", 3, anchor="law-firms"), p("Partnerships dealing with associate retention, lateral integration, leadership transition and the cultural differences between practice groups and offices.")],
                             [h("Engineering firms", 3, anchor="engineering-firms"), p("Technical firms that promote their best engineers into management and need those new leaders to coach, delegate, develop business and plan ahead.")],
+                            [h("Private equity and platform firms", 3, anchor="private-equity"), p('Investors and platform firms acquiring accounting, wealth management and other professional-services firms, who need the people side of the deal to hold. <a href="/services/mergers-pe-integration/">See mergers, PE and integration</a>.')],
                         ],
                         "mom-tiles",
                     ),
@@ -606,49 +853,102 @@ def who_we_serve():
     )
 
 
+SESSIONS = [
+    ("Steady Judgment on Shifting Ground: Ethical Decision-Making During Change", "How professionals make sound ethical calls when processes, policies and technology change faster than the rules. Includes a case study with breakout discussion.", "CPAs and firm leaders", "110 min workshop; CPE"),
+    ("Ethics in an AI World: When to Trust the Machine and When to Trust Yourself", "What happens when AI moves faster than firm policy, who owns that gap, and how to keep revenue pressure from steering decisions.", "CPAs at every level", "50 min; 1 CPE credit"),
+    ("Leading Change in Accounting: Transforming People, Processes and Performance", "Change has an art and a science. Attendees learn the three most-used change models (Lewin, Kotter and ADKAR) and how to apply them inside a firm.", "Partners, managers, HR leaders", "35–60 min; CPE version available"),
+    ("Breaking Point: Rebuilding an AI-Supported Workforce", "What happens to the associate pipeline when AI does the entry-level work. Covers AI as a people strategy, business acumen on a budget, and the skills new hires aren’t learning in school. Includes self-assessments.", "HR and people leaders", "50 min"),
+    ("Safe to Stretch: Psychological Safety and Accountability for High Performers", "Why high performers need safety before they can change, and how to build accountability that lasts, including choosing an accountability partner.", "Teams in public accounting and industry", "Workshop, on-site"),
+    ("Judgment and Critical Thinking in the AI Era", "How to question, test and decide well when tools produce answers instantly.", "CPAs and emerging leaders", "90 min"),
+    ("From Technical Expert to Business Leader", "Leadership and followership for professionals becoming partners, mentors and advisors, with individual DISC profiles.", "New and aspiring partners", "Half-day or full-day workshop"),
+    ("The Art of Persuasion: Mastering Presentations", "How new partners present ideas, win support and lead the room.", "New partners", "60 min, small groups"),
+]
+
+
 def speaking():
+    def card(title, text, who, fmt):
+        return [
+            group(
+                [
+                    h(title, 3),
+                    p(text),
+                    ul([f"<strong>Best for:</strong> {who}", f"<strong>Format:</strong> {fmt}"], "mom-meta"),
+                ],
+                "mom-card mom-program",
+            )
+        ]
+
     return join(
         [
             page_hero(
-                "Events &amp; speaking",
-                "Keynotes, conference sessions and firm retreats that give leaders something they can use the following Monday.",
+                "Invite Rachel to speak.",
+                "Practical, research-backed sessions on people, leadership and change for accounting and professional-services audiences. Every session is interactive, and most can be delivered for CPE credit.",
+                "Speaking",
             ),
             section(
                 [
+                    buttons(("Request Rachel for your event ↗", "#request", False)),
                     group(
                         [
-                            image("{{theme}}/assets/images/speaking-firm-growth-forum.jpg", "Rachel Anevski and Dr. Jessica Levin on stage presenting Accounting For Times at the Accounting Today Firm Growth Forum", "mom-gallery__item mom-gallery__item--wide"),
-                            image("{{theme}}/assets/images/speaking-keynote.jpg", "Rachel Anevski speaking to a conference audience with a microphone in hand", "mom-gallery__item mom-gallery__item--tall"),
-                            image("{{theme}}/assets/images/speaking-panel.jpg", "Rachel Anevski speaking as one of five panelists seated on a conference stage", "mom-gallery__item"),
+                            image("{{theme}}/assets/images/speaking-firm-growth-forum.jpg", "Dr. Rachel Anevski and Dr. Jessica Levin on stage presenting Accounting For Times at the Accounting Today Firm Growth Forum", "mom-gallery__item mom-gallery__item--wide"),
+                            image("{{theme}}/assets/images/speaking-keynote.jpg", "Dr. Rachel Anevski speaking to a conference audience with a microphone in hand", "mom-gallery__item mom-gallery__item--tall"),
+                            image("{{theme}}/assets/images/speaking-panel.jpg", "Dr. Rachel Anevski speaking as one of five panelists seated on a conference stage", "mom-gallery__item"),
                         ],
                         "mom-gallery",
-                    )
+                    ),
                 ],
                 "mom-section--tight",
             ),
             section(
-                [shortcode('[mom_events heading="Upcoming events"]')],
-                width="52rem",
+                [h("Signature sessions"), columns([card(*x) for x in SESSIONS], "mom-cards mom-cards--three")],
+                "mom-band-cream",
+            ),
+            section(
+                [
+                    columns(
+                        [
+                            [h("Formats")],
+                            [
+                                ul(
+                                    [
+                                        "Keynotes",
+                                        "Breakout sessions",
+                                        "Half- and full-day workshops",
+                                        "Panels and moderated discussions",
+                                        "Partner retreats",
+                                        "Virtual webinars",
+                                    ],
+                                    "mom-checks",
+                                )
+                            ],
+                        ],
+                        "mom-signs",
+                        ["34%", "66%"],
+                    )
+                ],
+                "mom-band-olive",
             ),
             section(
                 [
                     group(
                         [
-                            h("What we speak about"),
+                            h("Where Rachel has spoken"),
                             ul(
                                 [
-                                    "<strong>Transformational leadership and talent retention.</strong> What leaders do that makes good people stay.",
-                                    "<strong>Developing the next generation of firm leaders.</strong> Building partner-ready professionals on purpose.",
-                                    "<strong>Fractional HR for CPA firms.</strong> When it makes sense, what it costs and what to expect.",
-                                    "<strong>Firm culture and engagement.</strong> Closing the gap between stated values and daily experience.",
-                                    "<strong>The people side of AI.</strong> Preparing roles, skills and leaders for AI-supported work.",
-                                ]
+                                    "Accounting Today Firm Growth Forum",
+                                    "NYSSCPA",
+                                    "CPA Trendlines",
+                                    "CPAacademy",
+                                    "DFK",
+                                    "CPA HR People Leaders Collab",
+                                ],
+                                "mom-proof",
                             ),
                         ],
-                    )
+                        "mom-panel",
+                    ),
+                    shortcode('[mom_events show="upcoming" heading="Upcoming events"]'),
                 ],
-                "mom-band-olive",
-                width="52rem",
             ),
             section(
                 [
@@ -892,6 +1192,7 @@ PAGES = {
     "services": services,
     "who-we-serve": who_we_serve,
     "speaking": speaking,
+    "programs": programs,
     "insights": lambda: "",
     "published-works": published_works,
     "people-leaders-collab": collab,
@@ -900,7 +1201,7 @@ PAGES = {
     "contact": contact,
     # One page per service, saved as services--<slug>.html and published at /services/<slug>/.
     **{
-        f"services--{slug}": (lambda a=area, t=title, sl=slug: service_page(a, t, sl))
+        f"services--{slug}": (mergers_page if slug == "mergers-pe-integration" else (lambda a=area, t=title, sl=slug: service_page(a, t, sl)))
         for area in ORDER
         for title, slug, _ in SERVICES[area][4]
     },
