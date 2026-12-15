@@ -133,7 +133,7 @@ def shortcode(code):
 
 
 def latest_posts(n=3):
-    return f"<!-- wp:latest-posts {json.dumps({'postsToShow': n, 'displayPostDate': True, 'className': 'mom-latest'}, separators=(',', ':'))} /-->"
+    return f"<!-- wp:latest-posts {json.dumps({'postsToShow': n, 'className': 'mom-latest'}, separators=(',', ':'))} /-->"
 
 
 def gold(text):
@@ -627,7 +627,7 @@ def speaking():
                 "mom-section--tight",
             ),
             section(
-                [h("Upcoming events"), shortcode("[mom_events]")],
+                [shortcode('[mom_events heading="Upcoming events"]')],
                 width="52rem",
             ),
             section(

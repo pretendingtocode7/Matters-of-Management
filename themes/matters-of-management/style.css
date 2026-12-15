@@ -1,9 +1,9 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.7.2
+Version: 1.7.3
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Author: Matters of Management
 License: GPL-2.0-or-later
@@ -1351,7 +1351,7 @@ mark.has-inline-color {
 }
 
 /* The full menu needs room. Below this width it becomes the menu button. */
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
 	.mom-nav .wp-block-navigation__responsive-container:not(.is-menu-open) {
 		display: none;
 	}
@@ -1727,7 +1727,7 @@ mark.has-inline-color {
 
 /* ---------- Services menu: one wide panel with the four areas as columns ---------- */
 
-@media (min-width: 961px) {
+@media (min-width: 1041px) {
 	/* Anchor the panel to the header row, so it spans the page width whatever the window size. */
 	.mom-header__row {
 		position: relative;

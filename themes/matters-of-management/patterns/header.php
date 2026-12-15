@@ -31,7 +31,7 @@ $mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_s
 <!-- wp:navigation-link {"label":"Recruiting","url":"<?php echo $mom_link( '/services/recruiting/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
 <!-- wp:navigation-submenu {"label":"Leadership \u0026 culture","url":"<?php echo $mom_link( '/services/#leadership' ); // phpcs:ignore ?>","kind":"custom","className":"mom-mega__group"} -->
-<!-- wp:navigation-link {"label":"Leadership development","url":"<?php echo $mom_link( '/services/leadership-development/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Leadership development and coaching","url":"<?php echo $mom_link( '/services/leadership-development/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Partner retreats","url":"<?php echo $mom_link( '/services/partner-retreats/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Cultural alignment","url":"<?php echo $mom_link( '/services/cultural-alignment/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
@@ -48,15 +48,16 @@ $mom_home      = esc_url( $mom_home_page && 'publish' === $mom_home_page->post_s
 <!-- wp:navigation-link {"label":"All services","url":"<?php echo $mom_link( '/services/' ); // phpcs:ignore ?>","kind":"custom","className":"mom-mega__all"} /-->
 <!-- /wp:navigation-submenu -->
 <!-- wp:navigation-link {"label":"Who We Serve","url":"<?php echo $mom_link( '/who-we-serve/' ); // phpcs:ignore ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"About","url":"<?php echo $mom_link( '/about/' ); // phpcs:ignore ?>","kind":"custom"} /-->
-<!-- wp:navigation-submenu {"label":"Events","url":"<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>","kind":"custom"} -->
-<!-- wp:navigation-link {"label":"Events \u0026 speaking","url":"<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"People Leaders Collab","url":"<?php echo $mom_link( '/people-leaders-collab/' ); // phpcs:ignore ?>","kind":"custom"} /-->
-<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-link {"label":"Speaking","url":"<?php echo $mom_link( '/speaking/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- wp:navigation-submenu {"label":"Insights","url":"<?php echo $mom_link( '/insights/' ); // phpcs:ignore ?>","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"Articles","url":"<?php echo $mom_link( '/insights/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Published works","url":"<?php echo $mom_link( '/published-works/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
+<!-- wp:navigation-submenu {"label":"Resources","url":"<?php echo $mom_link( '/ai-assessment/' ); // phpcs:ignore ?>","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"AI readiness assessment","url":"<?php echo $mom_link( '/ai-assessment/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"CPA HR People Leaders Collab","url":"<?php echo $mom_link( '/people-leaders-collab/' ); // phpcs:ignore ?>","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-link {"label":"About","url":"<?php echo $mom_link( '/about/' ); // phpcs:ignore ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Let\u2019s Talk","url":"<?php echo $mom_link( '/contact/' ); // phpcs:ignore ?>","kind":"custom","className":"mom-nav__cta"} /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group --></header>

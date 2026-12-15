@@ -103,11 +103,12 @@ function mom_render_event( WP_Post $event ): string {
 
 	$out  = '<li class="mom-event">';
 	$out .= sprintf(
-		'<time class="mom-event__date" datetime="%1$s"><span class="mom-event__month">%2$s</span><span class="mom-event__day">%3$s</span><span class="mom-event__year">%4$s</span></time>',
+		'<time class="mom-event__date" datetime="%1$s"><span class="screen-reader-text">%5$s</span><span class="mom-event__month" aria-hidden="true">%2$s</span><span class="mom-event__day" aria-hidden="true">%3$s</span><span class="mom-event__year" aria-hidden="true">%4$s</span></time>',
 		esc_attr( $start ),
 		esc_html( wp_date( 'M', $start_ts ) ),
 		esc_html( wp_date( 'j', $start_ts ) ),
-		esc_html( wp_date( 'Y', $start_ts ) )
+		esc_html( wp_date( 'Y', $start_ts ) ),
+		esc_html( wp_date( 'F j, Y', $start_ts ) . ' ' )
 	);
 	$out .= '<div class="mom-event__body">';
 	$out .= '<h3 class="mom-event__title">' . $title . '</h3>';
@@ -152,9 +153,10 @@ add_shortcode(
 	static function ( $atts ): string {
 		$atts = shortcode_atts(
 			array(
-				'show'  => 'all',
-				'limit' => '0',
-				'kind'  => 'all',
+				'show'    => 'all',
+				'limit'   => '0',
+				'kind'    => 'all',
+				'heading' => '',
 			),
 			$atts,
 			'mom_events'
@@ -166,13 +168,18 @@ add_shortcode(
 
 		if ( 'past' !== $show ) {
 			$upcoming = mom_get_events( 'upcoming', $limit ? $limit : -1, $kind );
+			$heading  = sanitize_text_field( $atts['heading'] );
 			if ( $upcoming ) {
+				if ( '' !== $heading ) {
+					$out .= '<h2 class="mom-events__heading">' . esc_html( $heading ) . '</h2>';
+				}
 				$out .= '<ol class="mom-event-list">' . implode( '', array_map( 'mom_render_event', $upcoming ) ) . '</ol>';
-			} else {
-				$out .= 'collab' === $kind
-					? '<p class="mom-empty">The next session date is being confirmed. Sign up below and we will send it to you.</p>'
-					: '<p class="mom-empty">No public engagements are on the calendar right now. New dates are added here as soon as they are confirmed.</p>';
+			} elseif ( 'collab' === $kind ) {
+				$out .= '<p class="mom-empty">The next session date is being confirmed. Sign up below and we will send it to you.</p>';
+			} elseif ( '' === $heading ) {
+				$out .= '<p class="mom-empty">No public engagements are on the calendar right now. New dates are added here as soon as they are confirmed.</p>';
 			}
+			// With a heading set and nothing upcoming, the whole upcoming block is left out.
 		}
 
 		if ( 'upcoming' !== $show ) {
