@@ -87,6 +87,19 @@ add_shortcode(
 );
 
 add_shortcode(
+	'mom_speaker_form',
+	static function (): string {
+		$zoho = mom_zoho_form( 'zoho_speaker' );
+		if ( $zoho ) {
+			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Zoho writes the form where this tag sits, so it cannot be moved to the footer.
+			return '<div class="mom-contact-form mom-contact-form--zoho mom-speaker-form" id="request"><script id="' . esc_attr( $zoho['id'] ) . '" src="' . esc_url( $zoho['src'], array( 'https' ) ) . '"></script></div>';
+		}
+		// No form saved: point to the Contact page instead.
+		return '<p class="mom-speaker-form" id="request"><a class="wp-element-button" href="' . esc_url( home_url( '/contact/' ) ) . '">Request a speaker</a></p>';
+	}
+);
+
+add_shortcode(
 	'mom_signup_form',
 	static function (): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only status flag.

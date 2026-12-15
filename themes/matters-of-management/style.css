@@ -1,7 +1,7 @@
 /*
 Theme Name: Matters of Management
 Description: Block theme for the Matters of Management website. Pages, header and footer are edited in the WordPress editor.
-Version: 1.7.3
+Version: 1.7.4
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -741,6 +741,23 @@ h1, h2, h3, h4 {
 
 .mom-cta p {
 	font-size: 1rem;
+}
+
+/* Speaker booking form: the Zoho form sits in a left-aligned card under the centred heading. */
+.mom-cta--form .mom-speaker-form {
+	max-width: 40rem;
+	margin: 2rem auto 0;
+	text-align: left;
+}
+
+.mom-cta--form .mom-contact-form--zoho {
+	padding: clamp(1rem, 3vw, 2rem);
+	border-radius: 0.4rem 2.5rem 0.4rem 0.4rem;
+	background: #fff;
+}
+
+.mom-cta--form p.mom-speaker-form {
+	text-align: center;
 }
 
 /* ---------- Services page ---------- */

@@ -44,6 +44,11 @@ function mom_setting_fields(): array {
 			'type'  => 'embed',
 			'help'  => 'Paste the embed code from Zoho CRM (Setup → Webforms → Embed options → Source code). When this is filled in, the Contact page shows the Zoho form in place of the built-in one. Empty it to bring the built-in form back.',
 		),
+		'zoho_speaker'   => array(
+			'label' => 'Zoho speaker booking form',
+			'type'  => 'embed',
+			'help'  => 'Paste the Embed code for the Speaker Booking form from Zoho CRM (Setup → Webforms → the form → Publish Options → Embed). It appears on the Speaking page. Empty it to show a link to the Contact page instead.',
+		),
 		'event_timezone' => array(
 			'label' => 'Event time zone',
 			'type'  => 'text',
@@ -96,12 +101,13 @@ function mom_parse_zoho_embed( string $code ): ?array {
 }
 
 /**
- * The Zoho contact form saved in settings, if there is one.
+ * A Zoho CRM form saved in settings, if there is one.
  *
+ * @param string $key Setting that holds the form: zoho_form (contact) or zoho_speaker.
  * @return array{id:string,src:string}|null
  */
-function mom_zoho_form(): ?array {
-	$saved = mom_setting( 'zoho_form' );
+function mom_zoho_form( string $key = 'zoho_form' ): ?array {
+	$saved = mom_setting( $key );
 	return '' === $saved ? null : mom_parse_zoho_embed( $saved );
 }
 

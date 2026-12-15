@@ -319,7 +319,7 @@ def home():
                         eyebrow("Meet the founder"),
                         h("Dr. Rachel Anevski"),
                         p("Rachel has spent more than 20 years helping CPA firms hire, develop and keep the people their plans depend on. She founded Matters of Management to give firm leaders a partner who understands both the business and the people side of growth.", "mom-lede"),
-                        buttons(("About Rachel \u2197", "/about/", False), ("Invite Rachel to speak", "/speaking/", True)),
+                        buttons(("About Rachel \u2197", "/about/", False), ("Invite Rachel to speak", "/speaking/#request", True)),
                     ],
                 ],
                 "mom-founder",
@@ -413,7 +413,7 @@ def about():
                             h("Dr. Rachel Anevski, DBA, PHR, SHRM-CP"),
                             p("Dr. Rachel Anevski is the founder and CEO of Matters of Management. She has spent more than 20 years in talent development, organizational leadership and fractional HR consulting, advising CPA firms that range from boutique practices to large regional firms."),
                             p("She holds a doctorate in business with a concentration in organizational leadership and is co-author, with Dr. Jessica Levin, of <a href=\"https://evolveordissolve.work/\">Accounting For Times: Evolve or Dissolve</a>, a book on the history of accounting and law firms and what their survival requires next, and author of <a href=\"https://www.amazon.com/dp/B0FTK3F8S1\">Train Your Successor™</a>, on training and retaining future leaders in public accounting firms. She works with managing partners, firm leaders and HR professionals on people-first strategies for retention, leadership development and growth, and speaks regularly at CPA conferences, leadership summits and firm retreats."),
-                            buttons(("Invite Rachel to speak ↗", "/speaking/", False), ("Read her published work", "/published-works/", True)),
+                            buttons(("Invite Rachel to speak ↗", "/speaking/#request", False), ("Read her published work", "/published-works/", True)),
                             ],
                         ],
                         "mom-founder",
@@ -650,7 +650,15 @@ def speaking():
                 "mom-band-olive",
                 width="52rem",
             ),
-            cta("Invite us", "to speak.", "Send the date, audience and theme, and we will reply with topic ideas and availability.", "Request a speaker ↗"),
+            section(
+                [
+                    h(f"Request Rachel for {olive('your event.')}"),
+                    p("Send the date, audience and theme, and we will reply with topic ideas and availability."),
+                    shortcode("[mom_speaker_form]"),
+                ],
+                "mom-cta mom-cta--form",
+                width="46rem",
+            ),
         ]
     )
 
@@ -807,7 +815,7 @@ def contact():
                                         shortcode("[mom_contact_details]"),
                                         ul(
                                             [
-                                                '<a href="/speaking/">Invite us to speak</a>',
+                                                '<a href="/speaking/#request">Invite us to speak</a>',
                                                 '<a href="/people-leaders-collab/">Ask about the People Leaders Collab</a>',
                                                 '<a href="/ai-assessment/">Take the AI assessment</a>',
                                             ],

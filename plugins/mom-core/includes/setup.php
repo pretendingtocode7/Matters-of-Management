@@ -261,6 +261,17 @@ function mom_run_setup(): void {
 		$seeded['zoho-contact-form'] = 1;
 	}
 
+	// The Zoho CRM speaker booking form, unless one has already been saved.
+	if ( empty( $seeded['zoho-speaker-form'] ) ) {
+		$settings = (array) get_option( 'mom_settings', array() );
+		if ( empty( $settings['zoho_speaker'] ) ) {
+			$settings['zoho_speaker'] = 'formScript6286550000001608107 https://crm.zoho.com/crm/WebFormServeServlet?rid=e608ddcba342def7bc16e8e6563c3145b3f6119070adb54f8b03ca3585302cda7140ebc1ebd9d66dccb1c884f3873454gid607ed074badb3a2dde36fa21434aa3aa3642b6cb2d5025dd2d47d15ec7d373cd&script=$sYG';
+			update_option( 'mom_settings', $settings );
+			$report[] = 'The Speaking page now has the Zoho speaker booking form.';
+		}
+		$seeded['zoho-speaker-form'] = 1;
+	}
+
 	// Make the Home page the site's front page, once. After that the choice under Settings → Reading is left alone.
 	if ( empty( $seeded['front-page-home'] ) ) {
 		$home_page = get_page_by_path( 'home', OBJECT, 'page' );
