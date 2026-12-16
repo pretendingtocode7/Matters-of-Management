@@ -59,6 +59,11 @@ function mom_setting_fields(): array {
 			'type'  => 'checkbox',
 			'help'  => 'Hide the Zoho Campaigns newsletter sign-up in the footer.',
 		),
+		'auto_update_off' => array(
+			'label' => 'Automatic updates',
+			'type'  => 'checkbox',
+			'help'  => 'Stop installing new versions automatically. When this is unticked, the site checks GitHub twice a day and installs any new release of the theme and both plugins. ' . ( function_exists( 'mom_auto_update_status' ) ? mom_auto_update_status() : '' ),
+		),
 		'assessment_url' => array(
 			'label' => 'AI assessment address (optional)',
 			'type'  => 'url',
