@@ -33,7 +33,10 @@ function mom_proof_orgs(): array {
 			'name' => 'CPA Trendlines',
 			'url'  => 'https://cpatrendlines.com/wp-content/themes/cpat/assets/img/cpat-header-logo.jpg',
 		),
-		'cpaacademy'       => array( 'name' => 'CPAacademy' ),
+		'cpaacademy'       => array(
+			'name' => 'CPAacademy',
+			'url'  => 'https://www.cpaacademy.org/file-asset/logo',
+		),
 		'ipa'              => array(
 			'name' => 'INSIDE Public Accounting',
 			'url'  => 'https://insidepublicaccounting.com/wp-content/uploads/2019/12/IPA-Logo-Main-Color.png',
