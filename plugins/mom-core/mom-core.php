@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Matters of Management Core
  * Description:       Speaking engagements, published works, partner network, contact form and one-time site setup for the Matters of Management website.
- * Version:           1.8.2
+ * Version:           1.8.3
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Matters of Management
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MOM_CORE_VERSION', '1.8.2' );
+define( 'MOM_CORE_VERSION', '1.8.3' );
 define( 'MOM_CORE_FILE', __FILE__ );
 define( 'MOM_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -35,6 +35,7 @@ require_once MOM_CORE_DIR . 'includes/shortcodes.php';
 require_once MOM_CORE_DIR . 'includes/contact-form.php';
 require_once MOM_CORE_DIR . 'includes/setup.php';
 require_once MOM_CORE_DIR . 'includes/updater.php';
+require_once MOM_CORE_DIR . 'includes/logos.php';
 require_once MOM_CORE_DIR . 'includes/hardening.php';
 
 register_activation_hook(
@@ -51,6 +52,7 @@ register_deactivation_hook(
 	__FILE__,
 	static function (): void {
 		wp_clear_scheduled_hook( 'mom_auto_update' );
+		wp_clear_scheduled_hook( 'mom_fetch_logos' );
 		flush_rewrite_rules();
 	}
 );

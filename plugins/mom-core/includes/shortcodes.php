@@ -463,7 +463,7 @@ add_filter(
 		if ( ! is_string( $html ) || ! str_contains( $html, '[mom_' ) ) {
 			return $html;
 		}
-		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form', 'mom_speaker_form', 'mom_books', 'mom_assessment', 'mom_newsletter' );
+		$tags  = array( 'mom_events', 'mom_works', 'mom_partners', 'mom_assessment_link', 'mom_contact_details', 'mom_contact_form', 'mom_signup_form', 'mom_speaker_form', 'mom_books', 'mom_proof', 'mom_assessment', 'mom_newsletter' );
 		$regex = get_shortcode_regex( $tags );
 		return (string) preg_replace_callback( "/$regex/", 'do_shortcode_tag', shortcode_unautop( $html ) );
 	}

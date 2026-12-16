@@ -253,17 +253,7 @@ def home():
                 [
                     eyebrow("Trusted by the profession"),
                     p("Speaker and contributor at:", "mom-proof__lead"),
-                    ul(
-                        [
-                            "Accounting Today Firm Growth Forum",
-                            "NYSSCPA",
-                            "CPA Trendlines",
-                            "CPAacademy",
-                            "INSIDE Public Accounting",
-                            "NAVI",
-                        ],
-                        "mom-proof",
-                    ),
+                    shortcode("[mom_proof]"),
                 ],
                 "mom-proof-strip",
             )
