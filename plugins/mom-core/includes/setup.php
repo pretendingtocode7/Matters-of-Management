@@ -647,12 +647,20 @@ function mom_refresh_seeded_page( WP_Post $page, string $content ): bool {
 		return false;
 	}
 
-	$hash      = (string) get_post_meta( $page->ID, '_mom_seed_hash', true );
-	$untouched = '' !== $hash
-		? md5( $page->post_content ) === $hash
-		: $page->post_date_gmt === $page->post_modified_gmt;
-	if ( ! $untouched ) {
+	// Already the same text: nothing to do.
+	if ( trim( $page->post_content ) === trim( $content ) ) {
 		return false;
+	}
+
+	// With "Page content" ticked in settings, every release replaces the page, edited or not.
+	if ( '1' !== mom_setting( 'pages_follow' ) ) {
+		$hash      = (string) get_post_meta( $page->ID, '_mom_seed_hash', true );
+		$untouched = '' !== $hash
+			? md5( $page->post_content ) === $hash
+			: $page->post_date_gmt === $page->post_modified_gmt;
+		if ( ! $untouched ) {
+			return false;
+		}
 	}
 
 	$result = wp_update_post(
@@ -742,7 +750,13 @@ function mom_render_page_status(): void {
 			$button // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above from escaped parts.
 		);
 	}
-	echo '</tbody></table><p class="description">Replacing a page overwrites its text with the latest starter version. The previous version stays in the page\'s revision history.</p>';
+	echo '</tbody></table>';
+	printf(
+		'<form method="post" action="%s" style="margin-top:1rem"><input type="hidden" name="action" value="mom_reset_all_pages" />%s<button type="submit" class="button button-primary">Replace all pages with the latest layout</button></form>',
+		esc_url( admin_url( 'admin-post.php' ) ),
+		wp_nonce_field( 'mom_reset_all_pages', '_wpnonce', true, false ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core markup.
+	);
+	echo '<p class="description">Replacing a page overwrites its text with the latest starter version. The previous version stays in the page\'s revision history.</p>';
 }
 
 add_action(
@@ -766,6 +780,46 @@ add_action(
 			update_post_meta( $page->ID, '_wp_page_template', 'page-landing' );
 			update_post_meta( $page->ID, '_mom_seeded', MOM_CORE_VERSION );
 			update_post_meta( $page->ID, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page->ID, 'raw' ) ) );
+		}
+		wp_safe_redirect( admin_url( 'options-general.php?page=mom-settings' ) );
+		exit;
+	}
+);
+
+/**
+ * Overwrite one starter page with the current starter content.
+ *
+ * @param string $slug Page slug from mom_seed_pages().
+ * @return bool Whether the page was changed.
+ */
+function mom_reset_page( string $slug ): bool {
+	$page    = get_page_by_path( $slug, OBJECT, 'page' );
+	$content = mom_starter_content( $slug );
+	if ( ! $page || '' === trim( $content ) || trim( $page->post_content ) === trim( $content ) ) {
+		return false;
+	}
+	wp_update_post(
+		array(
+			'ID'           => $page->ID,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+	update_post_meta( $page->ID, '_mom_seeded', MOM_CORE_VERSION );
+	update_post_meta( $page->ID, '_mom_seed_hash', md5( (string) get_post_field( 'post_content', $page->ID, 'raw' ) ) );
+	return true;
+}
+
+add_action(
+	'admin_post_mom_reset_all_pages',
+	static function (): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'You do not have permission to replace these pages.', 403 );
+		}
+		check_admin_referer( 'mom_reset_all_pages' );
+		foreach ( array_keys( mom_seed_pages() ) as $slug ) {
+			if ( 'insights' !== $slug ) {
+				mom_reset_page( $slug );
+			}
 		}
 		wp_safe_redirect( admin_url( 'options-general.php?page=mom-settings' ) );
 		exit;

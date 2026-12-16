@@ -59,6 +59,11 @@ function mom_setting_fields(): array {
 			'type'  => 'checkbox',
 			'help'  => 'Hide the Zoho Campaigns newsletter sign-up in the footer.',
 		),
+		'pages_follow'    => array(
+			'label' => 'Page content',
+			'type'  => 'checkbox',
+			'help'  => 'Replace the starter pages with the latest layout on every update, even when a page was edited on this site. The earlier version stays in the page\'s revision history. Leave unticked to keep hand-edited pages as they are.',
+		),
 		'auto_update_off' => array(
 			'label' => 'Automatic updates',
 			'type'  => 'checkbox',
